@@ -3,6 +3,7 @@
 	import { base } from '$app/paths';
 	import { langStore } from '$lib/lang.svelte';
 	import { themeStore } from '$lib/theme.svelte';
+	import { standMode } from '$lib/services/standMode.svelte';
 
 	let status = $derived(page.status || 404);
 	let is404 = $derived(status === 404);
@@ -128,7 +129,11 @@
 					{langStore.current === 'uk' ? 'Контакти клініки' : 'Hospital Contacts'}
 				</div>
 				<div class="emergency-links">
-					<a href="tel:+380775010101" class="emergency-btn phone-call-btn">
+					<a
+						href="tel:+380775010101"
+						class="emergency-btn phone-call-btn"
+						onclick={(e) => standMode.handleContactClick(e)}
+					>
 						<svg
 							width="18"
 							height="18"
@@ -152,6 +157,7 @@
 							rel="noopener noreferrer"
 							class="sub-btn"
 							title="Google Maps"
+							onclick={(e) => standMode.handleContactClick(e)}
 						>
 							<svg
 								width="15"
@@ -174,6 +180,7 @@
 							rel="noopener noreferrer"
 							class="sub-btn"
 							title="Instagram"
+							onclick={(e) => standMode.handleContactClick(e)}
 						>
 							<svg
 								width="15"

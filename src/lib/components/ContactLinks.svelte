@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { langStore } from '../lang.svelte';
 	import { bgStore } from '../controllers/background.svelte';
+	import { getQrStrings } from '$lib/data/qrStrings';
+	import { standMode } from '$lib/services/standMode.svelte';
 
 	interface Props {
 		isExpanded?: boolean;
@@ -8,6 +10,8 @@
 	}
 
 	let { isExpanded = false, isShiftedUp = false }: Props = $props();
+
+	const qrStrings = $derived(getQrStrings(langStore.current));
 
 	const channels = [
 		{
@@ -67,6 +71,7 @@
 				class="link-item channel-{item.id}"
 				style="--brand-color: {item.brandColor}; --brand-glow: {item.brandGlow};"
 				aria-label={item.getName()}
+				onclick={(e) => standMode.handleContactClick(e)}
 			>
 				<div class="icon-wrap">
 					<svg
@@ -87,6 +92,42 @@
 				<span class="tooltip">{item.getSublabel()}</span>
 			</a>
 		{/each}
+		<button
+			type="button"
+			class="link-item link-btn channel-qr"
+			style="--brand-color: #93c84a; --brand-glow: rgba(147, 200, 74, 0.65);"
+			aria-label={qrStrings.qrIconLabel}
+			data-testid="qr-open-btn"
+			onclick={() => standMode.openModal()}
+		>
+			<div class="icon-wrap">
+				<svg
+					class="contact-icon"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<rect width="5" height="5" x="3" y="3" rx="1" />
+					<rect width="5" height="5" x="16" y="3" rx="1" />
+					<rect width="5" height="5" x="3" y="16" rx="1" />
+					<path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+					<path d="M21 21v.01" />
+					<path d="M12 7v3a2 2 0 0 1-2 2H7" />
+					<path d="M3 12h.01" />
+					<path d="M12 3h.01" />
+					<path d="M12 16v.01" />
+					<path d="M16 12h1" />
+					<path d="M21 12v.01" />
+					<path d="M12 21v-1" />
+				</svg>
+			</div>
+			<span class="link-sublabel">{qrStrings.qrSublabel}</span>
+			<span class="tooltip">{qrStrings.qrSublabel}</span>
+		</button>
 	</nav>
 </div>
 
@@ -118,7 +159,7 @@
 
 	.contact-links {
 		display: grid;
-		grid-template-columns: repeat(4, 96px);
+		grid-template-columns: repeat(5, 88px);
 		justify-items: center;
 		align-items: center;
 		padding: 0.25rem 1rem;
@@ -143,7 +184,7 @@
 	}
 
 	.is-expanded .contact-links {
-		grid-template-columns: repeat(4, 150px);
+		grid-template-columns: repeat(5, 136px);
 	}
 
 	.is-expanded .contact-links.has-capsule {
@@ -160,6 +201,15 @@
 		text-align: center;
 		text-decoration: none;
 		outline: none;
+	}
+
+	.link-btn {
+		background: transparent;
+		border: none;
+		padding: 0;
+		font: inherit;
+		color: inherit;
+		cursor: pointer;
 	}
 
 	.icon-wrap {
@@ -279,7 +329,7 @@
 		}
 
 		.contact-links {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(5, minmax(0, 1fr));
 			gap: 0;
 			padding: 0.2rem 0.5rem;
 		}
@@ -289,7 +339,7 @@
 		}
 
 		.is-expanded .contact-links {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(5, minmax(0, 1fr));
 			gap: 0;
 			padding: 0.25rem 0.25rem;
 		}

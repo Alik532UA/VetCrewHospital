@@ -1,13 +1,14 @@
 <script lang="ts">
 	import '../app.css';
-	import { setContext } from 'svelte';
-	import { updated } from '$app/state';
+	import { onMount, setContext } from 'svelte';
+	import { page, updated } from '$app/state';
 	import { beforeNavigate, goto } from '$app/navigation';
 	import { base } from '$app/paths';
 	import { themeStore } from '$lib/theme.svelte';
 	import { langStore } from '$lib/lang.svelte';
 	import { toggleFullscreen } from '$lib/services/fullscreen';
 	import { logService } from '$lib/services/logService.svelte';
+	import { standMode } from '$lib/services/standMode.svelte';
 	import { freshLoad } from '$lib/utils/staleBuild';
 	import { HotkeyService } from '$lib/hotkeys/hotkeys';
 	import { listenForSequences } from '$lib/debug/keySequence';
@@ -60,6 +61,10 @@
 		void goto(`${base}/brandbook`);
 	});
 
+	onMount(() => {
+		standMode.applyParam(page.url.searchParams.get('stand'));
+	});
+
 	// CODE-QUALITY § 5.3: сигнал гідратації — лише в браузері після монтування
 	$effect(() => {
 		document.documentElement.dataset.hydrated = '';
@@ -94,6 +99,12 @@
 
 	<ServiceBadge />
 	<BackgroundSettingsPanel />
+
+	{#if standMode.modalOpen}
+		{#await import('$lib/components/ui/QrContactModal.svelte') then { default: QrContactModal }}
+			<QrContactModal />
+		{/await}
+	{/if}
 </div>
 
 <style>
