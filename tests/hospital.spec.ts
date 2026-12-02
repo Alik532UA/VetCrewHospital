@@ -46,6 +46,39 @@ test.describe('Vet Crew Hospital Portal E2E', () => {
 		await expect(title.first()).toBeVisible();
 	});
 
+	test('Внутрішня сторінка /favicon захищена від індексації, показує порівняння у першій секції та відповідає WCAG AA', async ({
+		page
+	}) => {
+		await page.goto('/favicon');
+
+		const robotsMeta = page.locator('meta[name="robots"]');
+		await expect(robotsMeta).toHaveAttribute('content', /noindex,\s*nofollow/i);
+
+		const title = page.locator('h1');
+		await expect(title).toBeVisible();
+
+		// Перша секція — симулятор вкладок з одночасним відображенням «Як зараз» та «Пропозиція»
+		const firstSection = page.locator('section.guide-card').first();
+		await expect(firstSection).toHaveAttribute('id', 'browser-tabs');
+		await expect(firstSection.getByText(/Як зараз|Current/i).first()).toBeVisible();
+		await expect(firstSection.getByText(/Пропозиція|Proposed/i).first()).toBeVisible();
+		await expect(page.getByText('vet-crew-store.org').first()).toBeVisible();
+
+		// Перемикання пресета в першій секції змінює активний стан
+		const monochromeBtn = firstSection.getByRole('button', {
+			name: /Монохром|Monochrome/i
+		});
+		await monochromeBtn.click();
+		await expect(monochromeBtn).toHaveClass(/is-active/);
+
+		// Перевірка доступності WCAG 2.2 AA
+		const a11yResults = await new AxeBuilder({ page })
+			.withTags(['wcag2a', 'wcag2aa'])
+			.disableRules(['color-contrast'])
+			.analyze();
+		expect(a11yResults.violations).toEqual([]);
+	});
+
 	test('Динамічний шар фону та секретна комбінація 7x S для налаштувань', async ({ page }) => {
 		await page.goto('/');
 

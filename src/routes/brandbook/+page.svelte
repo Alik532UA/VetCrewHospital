@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '$lib/styles/studio-shell.css';
 	import { base } from '$app/paths';
 	import { resolve } from '$app/paths';
 	import { langStore } from '$lib/lang.svelte';
@@ -138,23 +139,28 @@
 		<!-- HEADER -->
 		<header class="brandbook-header">
 			<div class="top-nav-bar">
-				<a href={resolve('/')} class="back-link">
-					<svg
-						width="20"
-						height="20"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<line x1="19" y1="12" x2="5" y2="12"></line>
-						<polyline points="12 19 5 12 12 5"></polyline>
-					</svg>
-					<span>{langStore.current === 'uk' ? 'На головну' : 'Back to Home'}</span>
-				</a>
+				<div class="top-nav-left">
+					<a href={resolve('/')} class="back-link">
+						<svg
+							width="20"
+							height="20"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<line x1="19" y1="12" x2="5" y2="12"></line>
+							<polyline points="12 19 5 12 12 5"></polyline>
+						</svg>
+						<span>{langStore.current === 'uk' ? 'На головну' : 'Back to Home'}</span>
+					</a>
+					<a href={resolve('/favicon')} class="back-link">
+						<span>{langStore.current === 'uk' ? 'Студія Favicon' : 'Favicon Studio'}</span>
+					</a>
+				</div>
 
 				<div class="header-actions">
 					<!-- Theme Toggle Button -->
@@ -702,240 +708,10 @@
 </main>
 
 <style>
-	:global(body:has(.brandbook-page)) {
-		overflow: visible !important;
-		height: auto !important;
-		min-height: 100% !important;
-		user-select: text !important;
-		-webkit-user-select: text !important;
-	}
-
-	.brandbook-page {
-		min-height: 100dvh;
-		padding: 2.5rem 1.5rem 6rem;
-		position: relative;
-		z-index: 10;
-	}
-
-	.brandbook-container {
-		max-width: 1280px;
-		margin: 0 auto;
-		display: flex;
-		flex-direction: column;
-		gap: 2.5rem;
-		min-width: 0;
-	}
-
-	.brandbook-header {
-		display: flex;
-		flex-direction: column;
-		gap: 1.5rem;
-		padding: 0 calc(64px + 1.5rem);
-		transition: padding 0.2s ease;
-		zoom: var(--brandbook-zoom, 1);
-	}
-
-	.top-nav-bar {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		width: 100%;
-		flex-wrap: wrap;
-	}
-
-	.header-actions {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.6rem;
-	}
-
-	.header-action-btn {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		padding: 0.42rem 0.95rem;
-		border-radius: 9999px;
-		background: var(--panel-bg);
-		border: 1px solid var(--border);
-		color: var(--fg-primary);
-		font-size: 0.85rem;
-		font-weight: 700;
-		cursor: pointer;
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
-		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-		transition: all 0.2s ease;
-	}
-
-	.header-action-btn:hover {
-		border-color: var(--border-hover);
-		color: var(--brand-leaf);
-		transform: translateY(-1px);
-		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-	}
-
-	:global([data-theme='dark']) .header-action-btn:hover,
-	:global(.dark) .header-action-btn:hover {
-		color: var(--brand-gold);
-		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-	}
-
-	.back-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		font-size: 0.88rem;
-		font-weight: 600;
-		color: var(--fg-secondary);
-		text-decoration: none;
-		padding: 0.4rem 0.85rem;
-		border-radius: 9999px;
-		background: var(--panel-bg);
-		border: 1px solid var(--border);
-		width: fit-content;
-		backdrop-filter: blur(12px);
-		transition: all 0.25s ease;
-	}
-
-	.back-link:hover {
-		color: var(--fg-primary);
-		border-color: var(--border-hover);
-		transform: translateX(-3px);
-	}
-
-	.header-titles {
-		display: flex;
-		flex-direction: column;
-		gap: 0.6rem;
-	}
-
-	.header-badge {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		font-size: 0.78rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--brand-leaf);
-	}
-
-	.badge-dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background: var(--brand-leaf);
-	}
-
-	.main-title {
-		font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.75rem);
-		font-weight: 800;
-		letter-spacing: -0.02em;
-		color: var(--fg-primary);
-		line-height: 1.2;
-	}
-
-	.main-lead {
-		font-size: 1.05rem;
-		color: var(--fg-secondary);
-		max-width: 780px;
-		line-height: 1.6;
-	}
-
-	/* 3-COLUMN BRANDBOOK LAYOUT */
-	.brandbook-layout {
-		display: grid;
-		grid-template-columns: 64px minmax(0, 1fr) 64px;
-		gap: 1.5rem;
-		align-items: start;
-		min-width: 0;
-		width: 100%;
-		max-width: 100%;
-		box-sizing: border-box;
-	}
-
-	.brandbook-sections {
-		grid-column: 2;
-		display: flex;
-		flex-direction: column;
-		gap: 2.75rem;
-		min-width: 0;
-		width: 100%;
-		max-width: 100%;
-		box-sizing: border-box;
-		zoom: var(--brandbook-zoom, 1);
-	}
-
-	/* CARDS */
-	.guide-card {
-		position: relative;
-		z-index: 1;
-		background: var(--panel-bg);
-		border: 1px solid var(--panel-border);
-		border-radius: 1.75rem;
-		padding: 2.25rem;
-		backdrop-filter: blur(20px) saturate(180%);
-		-webkit-backdrop-filter: blur(20px) saturate(180%);
-		box-shadow: var(--panel-shadow);
-		display: flex;
-		flex-direction: column;
-		gap: 2rem;
-		scroll-margin-top: 2rem;
-		min-width: 0;
-		width: 100%;
-		max-width: 100%;
-		box-sizing: border-box;
-	}
-
-	/* Elevate section with open picker or dropdown so subsequent sections (with backdrop-filter) do not cut it off */
-	.guide-card:has(:global(.is-open)),
-	.guide-card:has(:global(.picker-popover)),
-	.guide-card:has(:global(.png-menu-dropdown)),
-	.guide-card:focus-within {
-		z-index: 40;
-	}
-
-	.card-head {
-		display: flex;
-		align-items: flex-start;
-		gap: 1.25rem;
-	}
-
-	.card-head--with-action {
-		justify-content: space-between;
-		align-items: flex-end;
-		flex-wrap: wrap;
-		gap: 1.25rem;
-	}
-
-	.card-head-title-wrap {
-		display: flex;
-		align-items: flex-start;
-		gap: 1.25rem;
-		max-width: 680px;
-	}
-
-	.step-num {
-		font-size: 1.75rem;
-		font-weight: 900;
-		font-family: monospace;
-		color: var(--brand-leaf);
-		line-height: 1;
-		padding-top: 0.2rem;
-	}
-
-	.card-title {
-		font-size: 1.4rem;
-		font-weight: 800;
-		letter-spacing: -0.01em;
-		color: var(--fg-primary);
-	}
-
-	.card-desc {
-		font-size: 0.92rem;
-		color: var(--fg-secondary);
-		margin-top: 0.25rem;
+	@media (min-width: 901px) {
+		.brandbook-layout {
+			grid-template-columns: 64px minmax(0, 1fr) 64px;
+		}
 	}
 
 	/* PALETTE GRID */
@@ -1245,49 +1021,6 @@
 
 	/* RESPONSIVE */
 	@media (max-width: 900px) {
-		.brandbook-page {
-			padding: 1.25rem clamp(0.5rem, 3vw, 1rem) calc(4.5rem + 50px);
-			max-width: 100%;
-			overflow-x: clip;
-		}
-
-		.brandbook-container {
-			width: 100%;
-			max-width: 100%;
-			min-width: 0;
-		}
-
-		.brandbook-header {
-			padding: 0;
-			width: 100%;
-			min-width: 0;
-		}
-
-		.brandbook-layout {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 1rem;
-			width: 100%;
-			max-width: 100%;
-			min-width: 0;
-		}
-
-		.brandbook-sections {
-			grid-column: auto;
-			gap: 1.75rem;
-			width: 100%;
-			max-width: 100%;
-			min-width: 0;
-		}
-
-		.guide-card {
-			padding: clamp(1rem, 3.5vw, 1.5rem);
-			border-radius: 1.25rem;
-			gap: 1.5rem;
-			width: 100%;
-			max-width: 100%;
-			min-width: 0;
-		}
-
 		.palette-grid {
 			grid-template-columns: 1fr;
 		}

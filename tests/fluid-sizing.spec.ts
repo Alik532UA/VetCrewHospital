@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 /**
  * FLUID-SIZING-v10 § 9 — the narrow end of the site, measured in browser.
  */
-const PAGES = ['/', '/brandbook'];
+const PAGES = ['/', '/brandbook', '/favicon'];
 
 const SIZES = [
 	{ width: 320, height: 450, label: 'small phone' },

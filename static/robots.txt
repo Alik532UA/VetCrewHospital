@@ -1,6 +1,8 @@
 User-agent: *
 Disallow: /brandbook
 Disallow: /brandbook/
+Disallow: /favicon
+Disallow: /favicon/
 Allow: /
 
 Sitemap: https://vet-crew-hospital.org/sitemap.xml

@@ -1,7 +1,7 @@
 ---
 Назва: Контекст проєкту VetCrewHospital
 Канон: selection_criteria/v10 та product_criteria/v10
-Дата оновлення: 2026-11-11
+Дата оновлення: 2026-12-02
 ---
 
 # Vet Crew Hospital — Project Context
@@ -75,13 +75,22 @@
 - **Палітра Oracal 641 (`OracalColorPicker.svelte`, `oracal641Data.ts`)**: сертифіковані виробничі кольори та коди плівок.
 - **Архітектурні рішення**: [ADR 0003: Brandbook Studio Architecture](docs/adr/0003-brandbook-studio-architecture.md).
 
+## 5.2 Студія Favicon екосистеми (`/favicon`, `src/lib/components/favicon/`)
+
+Внутрішня лабораторія порівняння та уніфікації фавіконок для 7 сайтів екосистеми Vet Crew (`vet-crew.org`, `vet-crew-hospital.org`, `vet-crew-emergency.org`, `adoptananimal.in.ua`, `VetCrewGames`, заплановані `vet-crew-store.org` та `vet-crew-donation.org`):
+
+- **Прямий симулятор «Як зараз» vs «Пропозиція» (`BrowserTabSimulator.svelte`)**: відкривається одразу у першому екрані (`#browser-tabs`), показуючи одночасно поточні й нові іконки у вкладках світлого/темного браузера (`16×16 px`) та на екрані смартфона (`48×48 px`).
+- **Єдина модель SVG-рендера (`src/lib/data/faviconShowcase.ts` + `FaviconSvg.svelte`)**: функція `getFaviconSvgModel()` є єдиним джерелом істини як для реактивного прев'ю Svelte, так і для експорту (`buildFaviconSvg()`, SVG, PNG 180/512).
+- **Спільний каркас дизайн-студій**: навігація `SectionToc.svelte` та стилі оболонки `src/lib/styles/studio-shell.css` перевикористовуються між `/brandbook` та `/favicon`.
+- **Архітектурні рішення**: [ADR 0004: Ecosystem Favicon Studio](docs/adr/0004-ecosystem-favicon-studio.md).
+
 ## 6. Пошукова оптимізація та безпека (SEO-v10 & SECURITY-v10 § 6.3.1)
 
 - **Single Ownership метаданих (SEO-v10 § 4.1 & § 4.4)**: `app.html` містить лише глобальні OG/Theming теги, а `<title>`, `<meta name="description">`, `canonical`, `og:url`, `og:title`, `og:description` керуються суворо на рівні сторінки `src/routes/+page.svelte`.
-- **Захист внутрішнього брендбука від індексації**:
-  - `src/routes/brandbook/+page.svelte` містить `<meta name="robots" content="noindex, nofollow" />`.
-  - `static/robots.txt` блокує сканування шляхів `/brandbook` та `/brandbook/`.
-  - `static/sitemap.xml` містить виключно публічну головну сторінку госпіталю.
+- **Захист внутрішнього брендбука та дизайн-лабораторій від індексації**:
+  - `src/routes/brandbook/+page.svelte` та `src/routes/favicon/+page.svelte` містять `<meta name="robots" content="noindex, nofollow" />`.
+  - `static/robots.txt` блокує сканування шляхів `/brandbook`, `/brandbook/`, `/favicon` та `/favicon/`.
+  - `static/sitemap.xml` та `scripts/generate-sitemap.mjs` виключають сторінки з `noindex` і публікують лише індексовані маршрути.
 - **Файли індексації та AI-сумісності**:
   - `static/robots.txt`: керує правами ботів та вказує шлях до `sitemap.xml`.
   - `static/sitemap.xml`: індексує виключно публічний головний портал госпіталю.
@@ -108,13 +117,15 @@
 - **Архітектурні рішення (ADR)**:
   - `docs/adr/0001-two-stage-scroll-and-3d-logo.md` (фізика 3D-лого, стани скролу, prefers-reduced-motion).
   - `docs/adr/0002-brandbook-and-wallpaper-studio.md` (внутрішній брендбук, захист від ботів, 4K Canvas студія).
+  - `docs/adr/0003-brandbook-studio-architecture.md` (архітектура виробничої студії брендбуку, Oracal 641, векторний експорт).
+  - `docs/adr/0004-ecosystem-favicon-studio.md` (студія фавіконок екосистеми, єдина SVG-модель, спільний `SectionToc`).
 - **CI/CD Автоматизація**:
   - GitHub Actions Workflow (`.github/workflows/deploy.yml`) запускається при `push` та `pull_request` до гілки `main`.
   - Розділені завдання найменших привілеїв: `build` (`permissions: contents: read`) та `deploy` (`permissions: pages: write, id-token: write`).
   - Обов'язкові кроки перевірки: `npm run audit:ci`, `npm run check`, `npm run lint`, `npm run test:unit`, `npm run build`.
   - Автоматичне оновлення залежностей через Dependabot (`.github/dependabot.yml`).
 - **Тестування та надійність**:
-  - Юніт-тести Vitest (`npm run test:unit`): 20 файлів, 120+ тестів (перевірка CSP, доменів, сховища, hotkeys, logService).
+  - Юніт-тести Vitest (`npm run test:unit`): 25 файлів, 160+ тестів (перевірка CSP, доменів, сховища, fluid-sizing, hotkeys, logService, faviconShowcase).
   - End-to-end та доступність: Playwright (`playwright.config.ts`, `tests/hospital.spec.ts`) з інтеграцією `@axe-core/playwright` для верифікації WCAG 2.2 AA.
 
 ### Матриця перевірок якості коду
@@ -125,21 +136,7 @@
 | `npm run lint`        | GATE-ESLINT       | Повний лінтинг ESLint Flat Config та Prettier                 |
 | `npm run format`      | —                 | Автоматичне виправлення стилю коду                            |
 | `npm test`            | GATE-TEST-RUNNERS | Запуск Vitest тестів над логікою та даними                    |
-| `npm run test:unit`   | GATE-TEST-RUNNERS | Інваріантні та модульні тести (20 тестових файлів)            |
-| `npm run test:e2e`    | GATE-A11Y-AXE     | Браузерні тести Playwright з перевіркою WCAG 2.2 AA           |
-| `npm run check:build` | GATE-BUILD-OUTPUT | Перевірка цілісності артефактів `build/` та доменної політики |
-| `npm run audit:ci`    | GATE-AUDIT        | Аудит безпеки залежностей npm на наявність вразливостей       |
-| `npm run bump`        | GATE-VERSIONING   | Бамп patch-версії на коміт на чистому Node ESM                |
-
-### Матриця перевірок якості коду
-
-| Скрипт                | Гейт canon.json   | Опис перевірки                                                |
-| :-------------------- | :---------------- | :------------------------------------------------------------ |
-| `npm run check`       | GATE-SVELTE-CHECK | Сувора перевірка типів TypeScript та синтаксису Svelte        |
-| `npm run lint`        | GATE-ESLINT       | Повний лінтинг ESLint Flat Config та Prettier                 |
-| `npm run format`      | —                 | Автоматичне виправлення стилю коду                            |
-| `npm test`            | GATE-TEST-RUNNERS | Запуск Vitest тестів над логікою та даними                    |
-| `npm run test:unit`   | GATE-TEST-RUNNERS | Інваріантні та модульні тести (20 тестових файлів)            |
+| `npm run test:unit`   | GATE-TEST-RUNNERS | Інваріантні та модульні тести (25 тестових файлів)            |
 | `npm run test:e2e`    | GATE-A11Y-AXE     | Браузерні тести Playwright з перевіркою WCAG 2.2 AA           |
 | `npm run check:build` | GATE-BUILD-OUTPUT | Перевірка цілісності артефактів `build/` та доменної політики |
 | `npm run audit:ci`    | GATE-AUDIT        | Аудит безпеки залежностей npm на наявність вразливостей       |
@@ -200,7 +197,8 @@
 - **Канонічний розподіл `src/lib/`**:
   - `src/lib/controllers/`: реактивні класи стану на базі Svelte 5 Runes (`lang.svelte.ts`, `theme.svelte.ts`).
   - `src/lib/config/`: системні константи та налаштування середовища (`version.ts`).
-  - `src/lib/data/`: статичні масиви даних, реєстри та дизайн-пресети (`typography.ts`, `doorSignage.ts`, `animals.ts`, `qrShowcase.ts`, `departments.ts` — медичні відділення та специфікації обладнання), що винесені з компонентів для збереження чистоти шаблонів та легкої масштабованості.
+  - `src/lib/data/`: статичні масиви даних, реєстри та дизайн-пресети (`typography.ts`, `doorSignage.ts`, `animals.ts`, `qrShowcase.ts`, `departments.ts`, `faviconShowcase.ts` — мультисайтова колекція favicon екосистеми), що винесені з компонентів для збереження чистоти шаблонів та легкої масштабованості.
+  - `src/lib/styles/`: спільні стилі дизайн-студій (`studio-shell.css`).
   - `src/lib/security/`: безпека даних та екранування (`jsonLd.ts`).
   - `src/lib/services/`: нереактивні сервіси та адаптери (`storage.ts`, `fullscreen.ts`, `logService.svelte.ts`).
   - `src/lib/utils/`: чисті допоміжні функції (`exportPng.ts`, `staleBuild.ts`).
@@ -229,18 +227,10 @@
 
 ## 17. Прийняті рішення (Decisions)
 
-| Питання                   | Обрано                              | Причина                                                                 | Дата       |
-| :------------------------ | :---------------------------------- | :---------------------------------------------------------------------- | :--------- |
-| **Міжпроєктна навігація** | Реєстр `src/lib/siblings.ts`        | Уніфікована передача мовної локалі між 9 проєктами Vet Crew             | 2026-11-01 |
-| **Студія брендбуку**      | Ізольований контекст `ownScope`     | Запобігання витоку стилів брендбуку на основний лендінг клініки         | 2026-11-01 |
-| **Політика CSP**          | `mode: 'hash'` у `svelte.config.js` | Захист від XSS та безпека медичних контактних даних без `unsafe-inline` | 2026-11-01 |
-| **Ізоляція сховища**      | Префікс `vetcrewhospital_`          | Сувора ізоляція простору імен згідно з STORAGE-NAMESPACE-v10            | 2026-11-01 |
-
-## 17. Прийняті рішення (Decisions)
-
-| Питання                   | Обрано                              | Причина                                                                 | Дата       |
-| :------------------------ | :---------------------------------- | :---------------------------------------------------------------------- | :--------- |
-| **Міжпроєктна навігація** | Реєстр `src/lib/siblings.ts`        | Уніфікована передача мовної локалі між 9 проєктами Vet Crew             | 2026-11-01 |
-| **Студія брендбуку**      | Ізольований контекст `ownScope`     | Запобігання витоку стилів брендбуку на основний лендінг клініки         | 2026-11-01 |
-| **Політика CSP**          | `mode: 'hash'` у `svelte.config.js` | Захист від XSS та безпека медичних контактних даних без `unsafe-inline` | 2026-11-01 |
-| **Ізоляція сховища**      | Префікс `vetcrewhospital_`          | Сувора ізоляція простору імен згідно з STORAGE-NAMESPACE-v10            | 2026-11-01 |
+| Питання                   | Обрано                              | Причина                                                                    | Дата       |
+| :------------------------ | :---------------------------------- | :------------------------------------------------------------------------- | :--------- |
+| **Міжпроєктна навігація** | Реєстр `src/lib/siblings.ts`        | Уніфікована передача мовної локалі між 9 проєктами Vet Crew                | 2026-11-01 |
+| **Студія брендбуку**      | Ізольований контекст `ownScope`     | Запобігання витоку стилів брендбуку на основний лендінг клініки            | 2026-11-01 |
+| **Політика CSP**          | `mode: 'hash'` у `svelte.config.js` | Захист від XSS та безпека медичних контактних даних без `unsafe-inline`    | 2026-11-01 |
+| **Ізоляція сховища**      | Префікс `vetcrewhospital_`          | Сувора ізоляція простору імен згідно з STORAGE-NAMESPACE-v10               | 2026-11-01 |
+| **Студія Favicon**        | Єдина модель `getFaviconSvgModel()` | Гарантований збіг прев'ю та експорту SVG/PNG і пряме порівняння 16px у ТОП | 2026-12-02 |

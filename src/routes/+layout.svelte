@@ -143,6 +143,7 @@
 	}
 
 	:global(body:has(.brandbook-page)) .app-root,
+	:global(body:has(.favicon-page)) .app-root,
 	:global(body:has(.error-page-container)) .app-root {
 		height: auto !important;
 		min-height: 100dvh !important;
