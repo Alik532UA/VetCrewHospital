@@ -10,7 +10,7 @@ describe('Project Structure & Canon Gates (PROJECT-STRUCTURE-v10 & CI-CD-AND-TOO
 		'GEMINI.md',
 		'static/llms.txt',
 		'README.md',
-		'scripts/check-audit.js',
+		'scripts/check-audit.mjs',
 		'scripts/check-build.mjs'
 	];
 
