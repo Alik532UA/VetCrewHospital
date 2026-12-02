@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: 'npm'
 
       - name: Install dependencies
@@ -37,9 +37,13 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm run check
 
-      - name: Lint formatting and code
+      - name: Lint formatting
         if: ${{ !cancelled() }}
-        run: npm run lint
+        run: npm run lint:format
+
+      - name: Lint code
+        if: ${{ !cancelled() }}
+        run: npm run lint:code
 
       - name: Run unit tests
         if: ${{ !cancelled() }}
@@ -96,6 +100,13 @@ jobs:
           BASE_PATH: ${{ steps.site.outputs.base }}
           SITE_ORIGIN: ${{ steps.site.outputs.origin }}
 
+      - name: Verify build output
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run check:build
+        env:
+          BASE_PATH: ${{ steps.site.outputs.base }}
+          SITE_ORIGIN: ${{ steps.site.outputs.origin }}
+
       - name: Build does not modify tracked files
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: git diff --exit-code
@@ -107,7 +118,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
