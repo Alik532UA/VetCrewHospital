@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { base } from '$app/paths';
-	import { langStore } from '$lib/lang.svelte';
-	import { RefreshCw, Home, AlertTriangle } from 'lucide-svelte';
+	import { resolve } from '$app/paths';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { RefreshCw, Home, AlertTriangle } from '@lucide/svelte';
 
 	interface Props {
 		onretry: () => void;
@@ -44,7 +44,7 @@
 				<span>{isUk ? 'Спробувати знову' : 'Try again'}</span>
 			</button>
 
-			<a href={base || '/'} class="action-btn home-link" data-testid="render-error-home-link">
+			<a href={resolve('/')} class="action-btn home-link" data-testid="render-error-home-link">
 				<Home size={16} aria-hidden="true" />
 				<span>{isUk ? 'На головну' : 'Go Home'}</span>
 			</a>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import SectionToc, { type SectionTocItem } from '$lib/components/brand/SectionToc.svelte';
+	import SectionToc, { type SectionTocItem } from '#lib/components/brand/SectionToc.svelte';
 
 	interface TocSection extends SectionTocItem {
 		iconType: 'tabs' | 'studio' | 'variants' | 'checklist';

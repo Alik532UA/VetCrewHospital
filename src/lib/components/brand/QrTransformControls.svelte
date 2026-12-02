@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { langStore } from '$lib/lang.svelte';
-	import type { QrBgTransform } from '$lib/data/qrShowcase';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import type { QrBgTransform } from '#lib/data/qrShowcase.ts';
 
 	interface Props {
 		rotation: number;

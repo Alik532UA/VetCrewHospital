@@ -1,11 +1,12 @@
 <script lang="ts">
-	import { base } from '$app/paths';
-	import { langStore } from '$lib/lang.svelte';
-	import { downloadUrlAsPng, downloadSvgUrl, getStageBgColor } from '$lib/utils/exportPng';
-	import { logService } from '$lib/services/logService.svelte';
-	import StageBgSwitcher, { type StageTheme } from '$lib/components/brand/StageBgSwitcher.svelte';
-	import PngDownloadBtn from '$lib/components/brand/PngDownloadBtn.svelte';
-	import type { PngResolution } from '$lib/data/pngResolutions';
+	import { asset } from '$app/paths';
+	import type { AssetPath } from '$app/types';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { downloadUrlAsPng, downloadSvgUrl, getStageBgColor } from '#lib/utils/exportPng.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import StageBgSwitcher, { type StageTheme } from '#lib/components/brand/StageBgSwitcher.svelte';
+	import PngDownloadBtn from '#lib/components/brand/PngDownloadBtn.svelte';
+	import type { PngResolution } from '#lib/data/pngResolutions.ts';
 
 	interface EmblemItem {
 		id: string;
@@ -59,7 +60,7 @@
 		isDownloading = `${item.id}-svg`;
 		try {
 			await downloadSvgUrl(
-				`${base}/brand/emblems/${item.svgFile}`,
+				asset(`brand/emblems/${item.svgFile}` as AssetPath),
 				`vet-crew-${item.num}-${item.nameUk}.svg`,
 				getStageBgColor(stageTheme)
 			);
@@ -74,7 +75,7 @@
 		isDownloading = `${item.id}-png`;
 		try {
 			await downloadUrlAsPng(
-				`${base}/brand/emblems/${item.svgFile}`,
+				asset(`brand/emblems/${item.svgFile}` as AssetPath),
 				`vet-crew-${item.num}-${item.nameUk}-${res.label}.png`,
 				res.px,
 				undefined,
@@ -100,7 +101,7 @@
 			<div class="emblem-card">
 				<div class="emblem-preview-stage stage--{stageTheme}">
 					<img
-						src="{base}/brand/emblems/{item.svgFile}"
+						src={asset(`brand/emblems/${item.svgFile}` as AssetPath)}
 						alt={langStore.current === 'uk'
 							? `Комплексний логотип з тваринами (${item.num} ${item.nameUk})`
 							: `Composite logo with animals (${item.num} ${item.nameEn})`}

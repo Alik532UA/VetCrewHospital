@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { langStore } from '$lib/lang.svelte';
+	import { browser } from '$app/env';
+	import { langStore } from '#lib/lang.svelte.ts';
 	import {
 		ORACAL_641_PALETTE,
 		ORACAL_PRIORITY_COLORS,
 		ORACAL_CATEGORIES,
 		type OracalColor,
 		type OracalCategory
-	} from '$lib/data/oracal641Data';
+	} from '#lib/data/oracal641Data.ts';
 
 	interface Props {
 		selectedColor: OracalColor;
@@ -68,6 +68,7 @@
 				return false;
 			}
 			if (!q) return true;
+
 			return (
 				c.code.toLowerCase().includes(q) ||
 				c.nameEn.toLowerCase().includes(q) ||
@@ -187,9 +188,9 @@
 
 			<!-- Quick Priority Swatches -->
 			<div class="priority-swatches-box">
-				<span class="priority-label"
-					>{langStore.current === 'uk' ? 'Швидкий вибір:' : 'Quick Select:'}</span
-				>
+				<span class="priority-label">
+					{langStore.current === 'uk' ? 'Швидкий вибір:' : 'Quick Select:'}
+				</span>
 				<div class="priority-swatches-row">
 					{#each ORACAL_PRIORITY_COLORS as color (color.code)}
 						<button

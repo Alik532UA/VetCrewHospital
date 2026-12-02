@@ -2,7 +2,7 @@
 	import { focusTrap } from '../utils/focusTrap';
 	import { logService } from '../services/logService.svelte';
 	import { APP_VERSION } from '../config/version';
-	import { AlertCircle, AlertTriangle, Bug, Check, Copy, Info, Trash2, X } from 'lucide-svelte';
+	import { AlertCircle, AlertTriangle, Bug, Check, Copy, Info, Trash2, X } from '@lucide/svelte';
 	import { onDestroy } from 'svelte';
 
 	interface Props {

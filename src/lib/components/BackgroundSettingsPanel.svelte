@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { scale } from 'svelte/transition';
-	import { SlidersHorizontal, Image, X, RotateCcw, Paintbrush, Pipette } from 'lucide-svelte';
+	import { SlidersHorizontal, Image, X, RotateCcw, Paintbrush, Pipette } from '@lucide/svelte';
 	import { bgStore, BRAND_SWATCHES } from '../controllers/background.svelte';
 	import { themeStore } from '../controllers/theme.svelte';
 	import { langStore } from '../controllers/lang.svelte';
@@ -155,8 +155,10 @@
 								<span
 									class="swatch-check"
 									style:color={isBright(swatch.hex) ? '#070e09' : '#ffffff'}
-									aria-hidden="true">✓</span
+									aria-hidden="true"
 								>
+									✓
+								</span>
 							{/if}
 						</button>
 					{/each}
@@ -244,8 +246,10 @@
 								<span
 									class="swatch-check"
 									style:color={isBright(swatch.hex) ? '#070e09' : '#ffffff'}
-									aria-hidden="true">✓</span
+									aria-hidden="true"
 								>
+									✓
+								</span>
 							{/if}
 						</button>
 					{/each}

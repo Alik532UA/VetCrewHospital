@@ -1,9 +1,9 @@
 <script lang="ts" generics="T extends SectionTocItem">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import type { Snippet } from 'svelte';
-	import { langStore } from '$lib/lang.svelte';
-	import { themeStore } from '$lib/theme.svelte';
-	import { zoomStore, MIN_ZOOM, MAX_ZOOM } from '$lib/zoom.svelte';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { themeStore } from '#lib/theme.svelte.ts';
+	import { zoomStore, MIN_ZOOM, MAX_ZOOM } from '#lib/zoom.svelte.ts';
 
 	export interface SectionTocItem {
 		id: string;
@@ -170,10 +170,10 @@
 						stroke-linejoin="round"
 						aria-hidden="true"
 					>
-						<circle cx="12" cy="12" r="4" />
+						<circle cx="12" cy="12" r="4"></circle>
 						<path
 							d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-						/>
+						></path>
 					</svg>
 				{:else}
 					<svg
@@ -187,21 +187,21 @@
 						stroke-linejoin="round"
 						aria-hidden="true"
 					>
-						<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+						<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
 					</svg>
 				{/if}
 			</span>
 
 			<span class="toc-tooltip" role="tooltip">
-				<span class="tooltip-text"
-					>{themeStore.current === 'dark'
+				<span class="tooltip-text">
+					{themeStore.current === 'dark'
 						? langStore.current === 'uk'
 							? 'Світла тема'
 							: 'Light Mode'
 						: langStore.current === 'uk'
 							? 'Темна тема'
-							: 'Dark Mode'}</span
-				>
+							: 'Dark Mode'}
+				</span>
 			</span>
 		</button>
 
@@ -232,13 +232,14 @@
 					stroke-linecap="round"
 					aria-hidden="true"
 				>
-					<line x1="4" y1="12" x2="20" y2="12" />
+					<line x1="4" y1="12" x2="20" y2="12"></line>
 				</svg>
+
 				<span class="toc-tooltip" role="tooltip">
 					<span class="tooltip-num">{zoomStore.level}%</span>
-					<span class="tooltip-text"
-						>{langStore.current === 'uk' ? 'Зменшити масштаб' : 'Zoom Out'}</span
-					>
+					<span class="tooltip-text">
+						{langStore.current === 'uk' ? 'Зменшити масштаб' : 'Zoom Out'}
+					</span>
 				</span>
 			</button>
 
@@ -263,16 +264,17 @@
 					stroke-linejoin="round"
 					aria-hidden="true"
 				>
-					<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-					<path d="M3 3v5h5" />
+					<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+
+					<path d="M3 3v5h5"></path>
 				</svg>
 				<span class="toc-tooltip" role="tooltip">
 					<span class="tooltip-num">{zoomStore.level}%</span>
-					<span class="tooltip-text"
-						>{langStore.current === 'uk'
+					<span class="tooltip-text">
+						{langStore.current === 'uk'
 							? 'Скинути за замовчуванням (100%)'
-							: 'Reset to default (100%)'}</span
-					>
+							: 'Reset to default (100%)'}
+					</span>
 				</span>
 			</button>
 
@@ -295,14 +297,14 @@
 					stroke-linecap="round"
 					aria-hidden="true"
 				>
-					<line x1="12" y1="4" x2="12" y2="20" />
-					<line x1="4" y1="12" x2="20" y2="12" />
+					<line x1="12" y1="4" x2="12" y2="20"></line>
+					<line x1="4" y1="12" x2="20" y2="12"></line>
 				</svg>
 				<span class="toc-tooltip" role="tooltip">
 					<span class="tooltip-num">{zoomStore.level}%</span>
-					<span class="tooltip-text"
-						>{langStore.current === 'uk' ? 'Збільшити масштаб' : 'Zoom In'}</span
-					>
+					<span class="tooltip-text">
+						{langStore.current === 'uk' ? 'Збільшити масштаб' : 'Zoom In'}
+					</span>
 				</span>
 			</button>
 		</div>

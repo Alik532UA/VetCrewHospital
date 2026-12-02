@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { langStore } from '$lib/lang.svelte';
+	import { browser } from '$app/env';
+	import { langStore } from '#lib/lang.svelte.ts';
 	import {
 		PNG_RESOLUTIONS,
 		DEFAULT_PNG_RESOLUTION,
 		type PngResolution
-	} from '$lib/data/pngResolutions';
+	} from '#lib/data/pngResolutions.ts';
 
 	interface Props {
 		onselect: (res: PngResolution) => Promise<void> | void;

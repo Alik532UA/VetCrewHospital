@@ -6,12 +6,12 @@ import { readFileSync } from 'node:fs';
  * НОВИЙ ДЕПЛОЙ НЕ ЛАМАЄ ВІДКРИТУ ВКЛАДКУ (VERSIONING-v10 § 6).
  *
  * Оборона з трьох частин:
- * 1. `version.pollInterval` у svelte.config.js — дозволяє клієнту дізнатися про оновлення;
+ * 1. `version.pollInterval` у vite.config.ts — дозволяє клієнту дізнатися про оновлення;
  * 2. `beforeNavigate` у кореневому layout — переводить перехід на свіже завантаження ДО помилки 404;
  * 3. Запасний шар у `handleError` (hooks.client.ts) — ловить зникнення чанків і перезавантажує свіжу сторінку через sessionStore.
  */
 
-const CONFIG = 'svelte.config.js';
+const CONFIG = 'vite.config.ts';
 const LAYOUT = 'src/routes/+layout.svelte';
 const HOOKS = 'src/hooks.client.ts';
 const STALE = 'src/lib/utils/staleBuild.ts';

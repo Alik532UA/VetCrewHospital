@@ -1,11 +1,12 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { base } from '$app/paths';
-	import { langStore } from '$lib/lang.svelte';
-	import { logService } from '$lib/services/logService.svelte';
-	import logoPaths from '$lib/assets/logo-paths.json';
-	import vetcrewLogoPaths from '$lib/assets/vetcrew-logo-paths.json';
-	import { ANIMALS, type AnimalIconStyle } from '$lib/data/animals';
+	import { browser } from '$app/env';
+	import { asset } from '$app/paths';
+	import type { AssetPath } from '$app/types';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import logoPaths from '#lib/assets/logo-paths.json';
+	import vetcrewLogoPaths from '#lib/assets/vetcrew-logo-paths.json';
+	import { ANIMALS, type AnimalIconStyle } from '#lib/data/animals.ts';
 
 	interface ColorOption {
 		hex: string;
@@ -13,7 +14,6 @@
 		textColor: string;
 		rgb?: string;
 	}
-
 	interface Props {
 		brandColors: ColorOption[];
 	}
@@ -226,7 +226,8 @@
 		if (animalSvgCache[cacheKey]) return;
 
 		const sub = style === 'linear' ? 'linear/' : '';
-		fetch(`${base}/brand/animals/${sub}${encodeURIComponent(animal.file)}`)
+
+		fetch(asset(`brand/animals/${sub}${encodeURIComponent(animal.file)}` as AssetPath))
 			.then((res) => (res.ok ? res.text() : ''))
 			.then((text) => {
 				if (!text) return;
@@ -416,9 +417,9 @@
 	<div class="studio-header-card">
 		<!-- Device Segmented Control -->
 		<div class="control-group">
-			<span class="control-label"
-				>{langStore.current === 'uk' ? 'Пристрій та формат:' : 'Device & Format:'}</span
-			>
+			<span class="control-label">
+				{langStore.current === 'uk' ? 'Пристрій та формат:' : 'Device & Format:'}
+			</span>
 			<div class="pill-group" role="tablist">
 				<button
 					type="button"
@@ -438,9 +439,9 @@
 						stroke-linejoin="round"
 						aria-hidden="true"
 					>
-						<rect width="20" height="14" x="2" y="3" rx="2" />
-						<line x1="8" x2="16" y1="21" y2="21" />
-						<line x1="12" x2="12" y1="17" y2="21" />
+						<rect width="20" height="14" x="2" y="3" rx="2"></rect>
+						<line x1="8" x2="16" y1="21" y2="21"></line>
+						<line x1="12" x2="12" y1="17" y2="21"></line>
 					</svg>
 					<span>ПК / Монітор (16:9)</span>
 				</button>
@@ -463,8 +464,8 @@
 						stroke-linejoin="round"
 						aria-hidden="true"
 					>
-						<rect width="14" height="20" x="5" y="2" rx="3" />
-						<line x1="12" x2="12.01" y1="18" y2="18" />
+						<rect width="14" height="20" x="5" y="2" rx="3"></rect>
+						<line x1="12" x2="12.01" y1="18" y2="18"></line>
 					</svg>
 					<span>Смартфон (9:16)</span>
 				</button>
@@ -473,9 +474,9 @@
 
 		<!-- Resolution Selector -->
 		<div class="control-group">
-			<span class="control-label"
-				>{langStore.current === 'uk' ? 'Роздільна здатність:' : 'Resolution:'}</span
-			>
+			<span class="control-label">
+				{langStore.current === 'uk' ? 'Роздільна здатність:' : 'Resolution:'}
+			</span>
 			<div class="pill-group">
 				<button
 					type="button"
@@ -511,9 +512,9 @@
 
 		<!-- Symbol Type Selector -->
 		<div class="control-group">
-			<span class="control-label"
-				>{langStore.current === 'uk' ? 'Символ на шпалерах:' : 'Emblem on Wallpaper:'}</span
-			>
+			<span class="control-label">
+				{langStore.current === 'uk' ? 'Символ на шпалерах:' : 'Emblem on Wallpaper:'}
+			</span>
 			<div class="pill-group wrap-pills">
 				<button
 					type="button"
@@ -522,13 +523,14 @@
 					onclick={() => (symbolType = 'vetcrew')}
 				>
 					<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-						<circle cx="4.5" cy="9.5" r="2.2" />
-						<circle cx="9.2" cy="5.5" r="2.2" />
-						<circle cx="14.8" cy="5.5" r="2.2" />
-						<circle cx="19.5" cy="9.5" r="2.2" />
+						<circle cx="4.5" cy="9.5" r="2.2"></circle>
+						<circle cx="9.2" cy="5.5" r="2.2"></circle>
+						<circle cx="14.8" cy="5.5" r="2.2"></circle>
+						<circle cx="19.5" cy="9.5" r="2.2"></circle>
+
 						<path
 							d="M17.34 14.86c-.87-1.02-1.6-1.89-2.48-2.49-1.68-1.15-4.04-1.15-5.72 0-.88.6-1.61 1.47-2.48 2.49-1.22 1.43-2.16 3.16-1.44 4.88.75 1.78 2.71 2.26 4.3 1.95.8-.16 1.63-.69 2.48-.69s1.69.53 2.48.69c1.59.31 3.55-.17 4.3-1.95.72-1.72-.22-3.45-1.44-4.88z"
-						/>
+						></path>
 					</svg>
 					<span>Vet Crew</span>
 				</button>
@@ -552,9 +554,9 @@
 					>
 						<path
 							d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
-						/>
-						<path d="M12 9v4" />
-						<path d="M10 11h4" />
+						></path>
+						<path d="M12 9v4"></path>
+						<path d="M10 11h4"></path>
 					</svg>
 					<span>Vet Crew Hospital</span>
 				</button>
@@ -566,9 +568,12 @@
 					onclick={() => (symbolType = 'butterfly')}
 				>
 					<svg width="15" height="15" viewBox="0 0 260 300" fill="currentColor" aria-hidden="true">
-						<path d={BUTTERFLY_PATH_D} />
+						<path d={BUTTERFLY_PATH_D}></path>
 					</svg>
-					<span>{langStore.current === 'uk' ? 'Метелик' : 'Butterfly'}</span>
+
+					<span>
+						{langStore.current === 'uk' ? 'Метелик' : 'Butterfly'}
+					</span>
 				</button>
 
 				<button
@@ -588,16 +593,17 @@
 						stroke-linejoin="round"
 						aria-hidden="true"
 					>
-						<circle cx="11" cy="4" r="2" />
-						<circle cx="18" cy="8" r="2" />
-						<circle cx="20" cy="16" r="2" />
-						<path d="M9 10a5 5 0 0 1 5 5v4a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-4a5 5 0 0 1 5-5z" />
+						<circle cx="11" cy="4" r="2"></circle>
+						<circle cx="18" cy="8" r="2"></circle>
+						<circle cx="20" cy="16" r="2"></circle>
+
+						<path d="M9 10a5 5 0 0 1 5 5v4a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-4a5 5 0 0 1 5-5z"></path>
 					</svg>
-					<span
-						>{langStore.current === 'uk'
+					<span>
+						{langStore.current === 'uk'
 							? `Тварина: ${selectedAnimal.nameUk}`
-							: `Animal: ${selectedAnimal.nameEn}`}</span
-					>
+							: `Animal: ${selectedAnimal.nameEn}`}
+					</span>
 				</button>
 			</div>
 		</div>
@@ -628,8 +634,9 @@
 									fill="currentColor"
 									aria-hidden="true"
 								>
-									<circle cx="12" cy="12" r="9" />
+									<circle cx="12" cy="12" r="9"></circle>
 								</svg>
+
 								<span>{langStore.current === 'uk' ? 'Силует' : 'Solid'}</span>
 							</button>
 							<button
@@ -650,8 +657,9 @@
 									stroke-width="2.2"
 									aria-hidden="true"
 								>
-									<circle cx="12" cy="12" r="8" />
+									<circle cx="12" cy="12" r="8"></circle>
 								</svg>
+
 								<span>{langStore.current === 'uk' ? 'Контур' : 'Linear'}</span>
 							</button>
 						</div>
@@ -673,6 +681,7 @@
 							>
 								{langStore.current === 'uk' ? 'Птахи' : 'Birds'}
 							</button>
+
 							<button
 								type="button"
 								class="cat-chip"
@@ -727,9 +736,9 @@
 
 	<!-- 2. QUICK ONE-CLICK PRESETS -->
 	<div class="presets-bar">
-		<span class="presets-title"
-			>{langStore.current === 'uk' ? 'Швидкі пресети ролей:' : 'Quick Role Presets:'}</span
-		>
+		<span class="presets-title">
+			{langStore.current === 'uk' ? 'Швидкі пресети ролей:' : 'Quick Role Presets:'}
+		</span>
 		<div class="presets-scroll">
 			{#each PRESETS as p (p.id)}
 				<button
@@ -789,16 +798,14 @@
 							stroke-linejoin="round"
 							aria-hidden="true"
 						>
-							<circle cx="11" cy="11" r="8" />
-							<line x1="21" x2="16.65" y1="21" y2="16.65" />
-							<line x1="11" x2="11" y1="8" y2="14" />
-							<line x1="8" x2="14" y1="11" y2="11" />
+							<circle cx="11" cy="11" r="8"></circle>
+							<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+							<line x1="11" x2="11" y1="8" y2="14"></line>
+							<line x1="8" x2="14" y1="11" y2="11"></line>
 						</svg>
-						<span
-							>{langStore.current === 'uk'
-								? 'Розмір символу на екрані:'
-								: 'Emblem Scale on Screen:'}</span
-						>
+						<span>
+							{langStore.current === 'uk' ? 'Розмір символу на екрані:' : 'Emblem Scale on Screen:'}
+						</span>
 					</span>
 					<span class="scale-val-badge">{logoScale}%</span>
 				</div>
@@ -818,29 +825,35 @@
 							type="button"
 							class="scale-chip"
 							class:is-active={logoScale === 25}
-							onclick={() => (logoScale = 25)}>25% (Міні)</button
+							onclick={() => (logoScale = 25)}
 						>
+							25% (Міні)
+						</button>
 						<button
 							type="button"
 							class="scale-chip"
 							class:is-active={logoScale === 38}
-							onclick={() => (logoScale = 38)}>38% (Баланс)</button
+							onclick={() => (logoScale = 38)}
 						>
+							38% (Баланс)
+						</button>
 						<button
 							type="button"
 							class="scale-chip"
 							class:is-active={logoScale === 55}
-							onclick={() => (logoScale = 55)}>55% (Акцент)</button
+							onclick={() => (logoScale = 55)}
 						>
+							55% (Акцент)
+						</button>
 					</div>
 				</div>
 			</div>
 
 			<!-- Shape / Badge options -->
 			<div class="badge-option-bar">
-				<span class="badge-opt-label"
-					>{langStore.current === 'uk' ? 'Форма підкладки:' : 'Emblem Badge:'}</span
-				>
+				<span class="badge-opt-label">
+					{langStore.current === 'uk' ? 'Форма підкладки:' : 'Emblem Badge:'}
+				</span>
 				<div class="pill-group">
 					<button
 						type="button"
@@ -879,12 +892,12 @@
 			<!-- 1. Background Color -->
 			<div class="color-section-box">
 				<div class="color-header">
-					<span class="color-target-name"
-						>{langStore.current === 'uk' ? '1. Колір тла шпалер' : '1. Wallpaper Background'}</span
-					>
-					<span class="current-hex-tag" style="background-color: {bgWallpaperColor};"
-						>{bgWallpaperColor}</span
-					>
+					<span class="color-target-name">
+						{langStore.current === 'uk' ? '1. Колір тла шпалер' : '1. Wallpaper Background'}
+					</span>
+					<span class="current-hex-tag" style="background-color: {bgWallpaperColor};">
+						{bgWallpaperColor}
+					</span>
 				</div>
 				<div class="swatches-grid">
 					{#each brandColors as c (c.hex)}
@@ -924,14 +937,12 @@
 			{#if badgeShape !== 'none'}
 				<div class="color-section-box">
 					<div class="color-header">
-						<span class="color-target-name"
-							>{langStore.current === 'uk'
-								? '2. Колір підкладки знака'
-								: '2. Badge Background'}</span
-						>
-						<span class="current-hex-tag" style="background-color: {badgeBgColor};"
-							>{badgeBgColor}</span
-						>
+						<span class="color-target-name">
+							{langStore.current === 'uk' ? '2. Колір підкладки знака' : '2. Badge Background'}
+						</span>
+						<span class="current-hex-tag" style="background-color: {badgeBgColor};">
+							{badgeBgColor}
+						</span>
 					</div>
 					<div class="swatches-grid">
 						{#each brandColors as c (c.hex)}
@@ -973,12 +984,12 @@
 				<!-- Paw Toes -->
 				<div class="color-section-box">
 					<div class="color-header">
-						<span class="color-target-name"
-							>{langStore.current === 'uk' ? 'Пальці лапи (4 елементи)' : 'Paw Toes (4 toes)'}</span
-						>
-						<span class="current-hex-tag" style="background-color: {pawToesColor};"
-							>{pawToesColor}</span
-						>
+						<span class="color-target-name">
+							{langStore.current === 'uk' ? 'Пальці лапи (4 елементи)' : 'Paw Toes (4 toes)'}
+						</span>
+						<span class="current-hex-tag" style="background-color: {pawToesColor};">
+							{pawToesColor}
+						</span>
 					</div>
 					<div class="swatches-grid">
 						{#each brandColors as c (c.hex)}
@@ -1014,12 +1025,12 @@
 				<!-- Paw Pad -->
 				<div class="color-section-box">
 					<div class="color-header">
-						<span class="color-target-name"
-							>{langStore.current === 'uk' ? 'Подушечка лапи' : 'Paw Center Pad'}</span
-						>
-						<span class="current-hex-tag" style="background-color: {pawPadColor};"
-							>{pawPadColor}</span
-						>
+						<span class="color-target-name">
+							{langStore.current === 'uk' ? 'Подушечка лапи' : 'Paw Center Pad'}
+						</span>
+						<span class="current-hex-tag" style="background-color: {pawPadColor};">
+							{pawPadColor}
+						</span>
 					</div>
 					<div class="swatches-grid">
 						{#each brandColors as c (c.hex)}
@@ -1055,12 +1066,12 @@
 				<!-- Text VET CREW -->
 				<div class="color-section-box">
 					<div class="color-header">
-						<span class="color-target-name"
-							>{langStore.current === 'uk' ? 'Напис «VET CREW»' : 'Text «VET CREW»'}</span
-						>
-						<span class="current-hex-tag" style="background-color: {vetCrewColor};"
-							>{vetCrewColor}</span
-						>
+						<span class="color-target-name">
+							{langStore.current === 'uk' ? 'Напис «VET CREW»' : 'Text «VET CREW»'}
+						</span>
+						<span class="current-hex-tag" style="background-color: {vetCrewColor};">
+							{vetCrewColor}
+						</span>
 					</div>
 					<div class="swatches-grid">
 						{#each brandColors as c (c.hex)}
@@ -1097,12 +1108,12 @@
 				{#if symbolType === 'hospital'}
 					<div class="color-section-box">
 						<div class="color-header">
-							<span class="color-target-name"
-								>{langStore.current === 'uk' ? 'Напис «HOSPITAL»' : 'Text «HOSPITAL»'}</span
-							>
-							<span class="current-hex-tag" style="background-color: {hospitalColor};"
-								>{hospitalColor}</span
-							>
+							<span class="color-target-name">
+								{langStore.current === 'uk' ? 'Напис «HOSPITAL»' : 'Text «HOSPITAL»'}
+							</span>
+							<span class="current-hex-tag" style="background-color: {hospitalColor};">
+								{hospitalColor}
+							</span>
 						</div>
 						<div class="swatches-grid">
 							{#each brandColors as c (c.hex)}
@@ -1139,12 +1150,12 @@
 				<!-- Butterfly Color -->
 				<div class="color-section-box">
 					<div class="color-header">
-						<span class="color-target-name"
-							>{langStore.current === 'uk' ? 'Колір метелика' : 'Butterfly Color'}</span
-						>
-						<span class="current-hex-tag" style="background-color: {butterflyColor};"
-							>{butterflyColor}</span
-						>
+						<span class="color-target-name">
+							{langStore.current === 'uk' ? 'Колір метелика' : 'Butterfly Color'}
+						</span>
+						<span class="current-hex-tag" style="background-color: {butterflyColor};">
+							{butterflyColor}
+						</span>
 					</div>
 					<div class="swatches-grid">
 						{#each brandColors as c (c.hex)}
@@ -1180,14 +1191,14 @@
 				<!-- Animal Color -->
 				<div class="color-section-box">
 					<div class="color-header">
-						<span class="color-target-name"
-							>{langStore.current === 'uk'
+						<span class="color-target-name">
+							{langStore.current === 'uk'
 								? `Колір тварини (${selectedAnimal.nameUk})`
-								: `Animal Color (${selectedAnimal.nameEn})`}</span
-						>
-						<span class="current-hex-tag" style="background-color: {animalColor};"
-							>{animalColor}</span
-						>
+								: `Animal Color (${selectedAnimal.nameEn})`}
+						</span>
+						<span class="current-hex-tag" style="background-color: {animalColor};">
+							{animalColor}
+						</span>
 					</div>
 					<div class="swatches-grid">
 						{#each brandColors as c (c.hex)}
@@ -1238,9 +1249,9 @@
 					stroke-linejoin="round"
 					aria-hidden="true"
 				>
-					<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-					<polyline points="7 10 12 15 17 10" />
-					<line x1="12" x2="12" y1="15" y2="3" />
+					<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+					<polyline points="7 10 12 15 17 10"></polyline>
+					<line x1="12" x2="12" y1="15" y2="3"></line>
 				</svg>
 			</div>
 			<div class="summary-meta">
@@ -1271,8 +1282,9 @@
 					stroke-linejoin="round"
 					aria-hidden="true"
 				>
-					<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-					<polyline points="14 2 14 8 20 8" />
+					<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+
+					<polyline points="14 2 14 8 20 8"></polyline>
 				</svg>
 				<span>SVG (Вектор)</span>
 			</button>
@@ -1313,15 +1325,15 @@
 						stroke-linejoin="round"
 						aria-hidden="true"
 					>
-						<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-						<polyline points="7 10 12 15 17 10" />
-						<line x1="12" x2="12" y1="15" y2="3" />
+						<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+						<polyline points="7 10 12 15 17 10"></polyline>
+						<line x1="12" x2="12" y1="15" y2="3"></line>
 					</svg>
-					<span
-						>{langStore.current === 'uk'
+					<span>
+						{langStore.current === 'uk'
 							? `Завантажити PNG (${resolution.toUpperCase()})`
-							: `Download PNG (${resolution.toUpperCase()})`}</span
-					>
+							: `Download PNG (${resolution.toUpperCase()})`}
+					</span>
 				{/if}
 			</button>
 		</div>

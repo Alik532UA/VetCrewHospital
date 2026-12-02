@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { browser, dev } from '$app/environment';
+	import { browser, dev } from '$app/env';
 	import { page } from '$app/state';
-	import { Bug, Check, Copy, EyeOff, RefreshCw, Trash2 } from 'lucide-svelte';
+	import { Bug, Check, Copy, EyeOff, RefreshCw, Trash2 } from '@lucide/svelte';
 	import { APP_VERSION } from '../config/version';
 	import { logService } from '../services/logService.svelte';
 	import { debugMode } from '../debug/debugMode.svelte';
@@ -111,8 +111,10 @@
 	<div class="service-report-fallback-wrapper">
 		<div class="fallback-header">
 			<span>Діагностичний звіт</span>
-			<button type="button" class="fallback-close" onclick={() => (fallbackReport = null)}>✕</button
-			>
+
+			<button type="button" class="fallback-close" onclick={() => (fallbackReport = null)}>
+				✕
+			</button>
 		</div>
 		<textarea class="service-report-fallback" readonly value={fallbackReport}></textarea>
 	</div>
@@ -207,9 +209,9 @@
 			{/if}
 			<span class="version-text">v{APP_VERSION}</span>
 			{#if hasUpdate}
-				<span class="update-badge" title="Доступна нова версія: v{logService.servedVersion}"
-					>upd</span
-				>
+				<span class="update-badge" title="Доступна нова версія: v{logService.servedVersion}">
+					upd
+				</span>
 			{/if}
 		</button>
 	</div>

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { themeStore } from '$lib/theme.svelte';
-	import SectionToc, { type SectionTocItem } from '$lib/components/brand/SectionToc.svelte';
+	import { themeStore } from '#lib/theme.svelte.ts';
+	import SectionToc, { type SectionTocItem } from '#lib/components/brand/SectionToc.svelte';
 
 	interface TocSection extends SectionTocItem {
 		iconType:

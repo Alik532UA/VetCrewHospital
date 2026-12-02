@@ -1,23 +1,22 @@
 <script lang="ts">
-	import '$lib/styles/studio-shell.css';
-	import { base } from '$app/paths';
-	import { resolve } from '$app/paths';
-	import { langStore } from '$lib/lang.svelte';
-	import { themeStore } from '$lib/theme.svelte';
-	import LogoCustomizer from '$lib/components/LogoCustomizer.svelte';
-	import { downloadUrlAsPng, downloadSvgUrl, getStageBgColor } from '$lib/utils/exportPng';
-	import BrandToc from '$lib/components/brand/BrandToc.svelte';
-	import BrandSlogan from '$lib/components/brand/BrandSlogan.svelte';
-	import AnimalGallery from '$lib/components/brand/AnimalGallery.svelte';
-	import QrShowcase from '$lib/components/brand/QrShowcase.svelte';
-	import BrandTypography from '$lib/components/brand/BrandTypography.svelte';
-	import DoorSignage from '$lib/components/brand/DoorSignage.svelte';
-	import BrandColorNav from '$lib/components/brand/BrandColorNav.svelte';
-	import PhotoLogos from '$lib/components/brand/PhotoLogos.svelte';
-	import WallpaperStudio from '$lib/components/brand/WallpaperStudio.svelte';
-	import BusinessCardStudio from '$lib/components/brand/BusinessCardStudio.svelte';
-	import StageBgSwitcher, { type StageTheme } from '$lib/components/brand/StageBgSwitcher.svelte';
-	import PngDownloadBtn from '$lib/components/brand/PngDownloadBtn.svelte';
+	import '#lib/styles/studio-shell.css';
+	import { asset, resolve } from '$app/paths';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { themeStore } from '#lib/theme.svelte.ts';
+	import LogoCustomizer from '#lib/components/LogoCustomizer.svelte';
+	import { downloadUrlAsPng, downloadSvgUrl, getStageBgColor } from '#lib/utils/exportPng.ts';
+	import BrandToc from '#lib/components/brand/BrandToc.svelte';
+	import BrandSlogan from '#lib/components/brand/BrandSlogan.svelte';
+	import AnimalGallery from '#lib/components/brand/AnimalGallery.svelte';
+	import QrShowcase from '#lib/components/brand/QrShowcase.svelte';
+	import BrandTypography from '#lib/components/brand/BrandTypography.svelte';
+	import DoorSignage from '#lib/components/brand/DoorSignage.svelte';
+	import BrandColorNav from '#lib/components/brand/BrandColorNav.svelte';
+	import PhotoLogos from '#lib/components/brand/PhotoLogos.svelte';
+	import WallpaperStudio from '#lib/components/brand/WallpaperStudio.svelte';
+	import BusinessCardStudio from '#lib/components/brand/BusinessCardStudio.svelte';
+	import StageBgSwitcher, { type StageTheme } from '#lib/components/brand/StageBgSwitcher.svelte';
+	import PngDownloadBtn from '#lib/components/brand/PngDownloadBtn.svelte';
 
 	let copiedVal = $state<string | null>(null);
 	let namingStage = $state<StageTheme>('checker');
@@ -157,8 +156,11 @@
 						</svg>
 						<span>{langStore.current === 'uk' ? 'На головну' : 'Back to Home'}</span>
 					</a>
-					<a href={resolve('/favicon')} class="back-link">
-						<span>{langStore.current === 'uk' ? 'Студія Favicon' : 'Favicon Studio'}</span>
+
+					<a href={resolve('favicon')} class="back-link">
+						<span>
+							{langStore.current === 'uk' ? 'Студія Favicon' : 'Favicon Studio'}
+						</span>
 					</a>
 				</div>
 
@@ -195,10 +197,10 @@
 								stroke-linejoin="round"
 								aria-hidden="true"
 							>
-								<circle cx="12" cy="12" r="4" />
+								<circle cx="12" cy="12" r="4"></circle>
 								<path
 									d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-								/>
+								></path>
 							</svg>
 							<span>{langStore.current === 'uk' ? 'Світла тема' : 'Light'}</span>
 						{:else}
@@ -213,7 +215,7 @@
 								stroke-linejoin="round"
 								aria-hidden="true"
 							>
-								<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+								<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
 							</svg>
 							<span>{langStore.current === 'uk' ? 'Темна тема' : 'Dark'}</span>
 						{/if}
@@ -240,11 +242,11 @@
 							stroke-linejoin="round"
 							aria-hidden="true"
 						>
-							<circle cx="12" cy="12" r="10" />
-							<line x1="2" y1="12" x2="22" y2="12" />
+							<circle cx="12" cy="12" r="10"></circle>
+							<line x1="2" y1="12" x2="22" y2="12"></line>
 							<path
 								d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-							/>
+							></path>
 						</svg>
 						<span>{langStore.current === 'uk' ? 'UA' : 'EN'}</span>
 					</button>
@@ -364,13 +366,13 @@
 													<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
 												{/if}
 											</svg>
-											<span
-												>{copiedVal === c.hex
+											<span>
+												{copiedVal === c.hex
 													? langStore.current === 'uk'
 														? 'Скопійовано!'
 														: 'Copied!'
-													: c.hex}</span
-											>
+													: c.hex}
+											</span>
 										</button>
 
 										<button
@@ -400,13 +402,13 @@
 													<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
 												{/if}
 											</svg>
-											<span
-												>{copiedVal === `rgb(${c.rgb})`
+											<span>
+												{copiedVal === `rgb(${c.rgb})`
 													? langStore.current === 'uk'
 														? 'Скопійовано!'
 														: 'Copied!'
-													: `RGB: ${c.rgb}`}</span
-											>
+													: `RGB: ${c.rgb}`}
+											</span>
 										</button>
 									</div>
 								</div>
@@ -459,7 +461,7 @@
 						<div class="branding-card">
 							<div class="branding-preview-stage stage--{namingStage}">
 								<img
-									src="{base}/brand/naming/vet-crew-hospital-ua.svg"
+									src={asset('brand/naming/vet-crew-hospital-ua.svg')}
 									alt="ВЕТ КРЮ ХОСПІТАЛ"
 									class="branding-svg-img"
 								/>
@@ -474,7 +476,7 @@
 										class="download-brand-btn svg-btn"
 										onclick={() =>
 											downloadNamingSvg(
-												`${base}/brand/naming/vet-crew-hospital-ua.svg`,
+												asset('brand/naming/vet-crew-hospital-ua.svg'),
 												'vet-crew-hospital-ua.svg'
 											)}
 									>
@@ -495,7 +497,7 @@
 									<PngDownloadBtn
 										onselect={(res) =>
 											downloadUrlAsPng(
-												`${base}/brand/naming/vet-crew-hospital-ua.svg`,
+												asset('brand/naming/vet-crew-hospital-ua.svg'),
 												`vet-crew-hospital-ua-${res.label}.png`,
 												res.px,
 												undefined,
@@ -511,7 +513,7 @@
 						<div class="branding-card">
 							<div class="branding-preview-stage stage--{namingStage}">
 								<img
-									src="{base}/brand/subbrands/vet-crew-shop.svg"
+									src={asset('brand/subbrands/vet-crew-shop.svg')}
 									alt="VET CREW SHOP"
 									class="branding-svg-img"
 								/>
@@ -524,7 +526,7 @@
 										class="download-brand-btn svg-btn"
 										onclick={() =>
 											downloadNamingSvg(
-												`${base}/brand/subbrands/vet-crew-shop.svg`,
+												asset('brand/subbrands/vet-crew-shop.svg'),
 												'vet-crew-shop.svg'
 											)}
 									>
@@ -545,7 +547,7 @@
 									<PngDownloadBtn
 										onselect={(res) =>
 											downloadUrlAsPng(
-												`${base}/brand/subbrands/vet-crew-shop.svg`,
+												asset('brand/subbrands/vet-crew-shop.svg'),
 												`vet-crew-shop-${res.label}.png`,
 												res.px,
 												undefined,

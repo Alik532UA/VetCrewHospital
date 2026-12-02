@@ -3,20 +3,20 @@
 	import { onMount, setContext } from 'svelte';
 	import { page, updated } from '$app/state';
 	import { beforeNavigate, goto } from '$app/navigation';
-	import { base } from '$app/paths';
-	import { themeStore } from '$lib/theme.svelte';
-	import { langStore } from '$lib/lang.svelte';
-	import { toggleFullscreen } from '$lib/services/fullscreen';
-	import { logService } from '$lib/services/logService.svelte';
-	import { standMode } from '$lib/services/standMode.svelte';
-	import { freshLoad } from '$lib/utils/staleBuild';
-	import { HotkeyService } from '$lib/hotkeys/hotkeys';
-	import { listenForSequences } from '$lib/debug/keySequence';
-	import { createBrandbookSequence } from '$lib/hotkeys/brandbookSequence';
-	import ServiceBadge from '$lib/components/ServiceBadge.svelte';
-	import ErrorFallback from '$lib/components/ErrorFallback.svelte';
-	import BackgroundLayer from '$lib/components/BackgroundLayer.svelte';
-	import BackgroundSettingsPanel from '$lib/components/BackgroundSettingsPanel.svelte';
+	import { resolve } from '$app/paths';
+	import { themeStore } from '#lib/theme.svelte.ts';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { toggleFullscreen } from '#lib/services/fullscreen.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import { standMode } from '#lib/services/standMode.svelte.ts';
+	import { freshLoad } from '#lib/utils/staleBuild.ts';
+	import { HotkeyService } from '#lib/hotkeys/hotkeys.ts';
+	import { listenForSequences } from '#lib/debug/keySequence.ts';
+	import { createBrandbookSequence } from '#lib/hotkeys/brandbookSequence.ts';
+	import ServiceBadge from '#lib/components/ServiceBadge.svelte';
+	import ErrorFallback from '#lib/components/ErrorFallback.svelte';
+	import BackgroundLayer from '#lib/components/BackgroundLayer.svelte';
+	import BackgroundSettingsPanel from '#lib/components/BackgroundSettingsPanel.svelte';
 	import type { Snippet } from 'svelte';
 
 	interface Props {
@@ -30,6 +30,7 @@
 	 * опубліковано новий деплой (VERSIONING-v10 § 6).
 	 */
 	beforeNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === 'goto') return;
 		if (!updated.current || navigation.willUnload || !navigation.to?.url) return;
 		logService.info('app', 'new build - full navigation', { to: navigation.to.url.pathname });
 		navigation.cancel();
@@ -58,7 +59,7 @@
 			return;
 		}
 		logService.info('hotkeys', 'Navigating to brandbook via secret 7xB shortcut');
-		void goto(`${base}/brandbook`);
+		void goto(resolve(`brandbook`));
 	});
 
 	onMount(() => {
@@ -101,7 +102,7 @@
 	<BackgroundSettingsPanel />
 
 	{#if standMode.modalOpen}
-		{#await import('$lib/components/ui/QrContactModal.svelte') then { default: QrContactModal }}
+		{#await import('#lib/components/ui/QrContactModal.svelte') then { default: QrContactModal }}
 			<QrContactModal />
 		{/await}
 	{/if}

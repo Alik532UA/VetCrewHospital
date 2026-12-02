@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { base } from '$app/paths';
-	import { langStore } from '$lib/lang.svelte';
+	import { asset } from '$app/paths';
+	import { langStore } from '#lib/lang.svelte.ts';
 	import {
 		downloadSvgAsPng,
 		downloadUrlAsPng,
 		downloadSvgUrl,
 		downloadSvgText,
 		getStageBgColor
-	} from '$lib/utils/exportPng';
-	import type { StageTheme } from '$lib/components/brand/StageBgSwitcher.svelte';
-	import PngDownloadBtn from '$lib/components/brand/PngDownloadBtn.svelte';
-	import type { PngResolution } from '$lib/data/pngResolutions';
+	} from '#lib/utils/exportPng.ts';
+	import type { StageTheme } from '#lib/components/brand/StageBgSwitcher.svelte';
+	import PngDownloadBtn from '#lib/components/brand/PngDownloadBtn.svelte';
+	import type { PngResolution } from '#lib/data/pngResolutions.ts';
 
 	interface Props {
 		stageTheme?: StageTheme;
@@ -24,7 +24,7 @@
 
 	async function downloadSloganSvg() {
 		await downloadSvgUrl(
-			`${base}/brand/slogan/exotic-wild-special-important.svg`,
+			asset('brand/slogan/exotic-wild-special-important.svg'),
 			'vet-crew-slogan-values.svg',
 			getStageBgColor(stageTheme)
 		);
@@ -64,7 +64,7 @@
 	<div class="slogan-container">
 		<div class="slogan-visual stage--{stageTheme}">
 			<img
-				src="{base}/brand/slogan/exotic-wild-special-important.svg"
+				src={asset('brand/slogan/exotic-wild-special-important.svg')}
 				alt="Екзотичні Дикі Особливі Важливі"
 				class="slogan-svg-hero"
 				loading="lazy"
@@ -110,7 +110,7 @@
 				<PngDownloadBtn
 					onselect={(res) =>
 						downloadUrlAsPng(
-							`${base}/brand/slogan/exotic-wild-special-important.svg`,
+							asset('brand/slogan/exotic-wild-special-important.svg'),
 							`vet-crew-slogan-values-${res.label}.png`,
 							res.px,
 							undefined,
@@ -126,8 +126,9 @@
 	<div class="slogan-container">
 		<div class="slogan-visual butterfly-visual stage--{stageTheme}">
 			<!-- Live SVG Viewport: pure butterfly vector -->
+
 			<svg viewBox="0 0 260 300" class="butterfly-svg-live" aria-label="Фірмовий метелик Vet Crew">
-				<path fill={butterflyColor} d={BUTTERFLY_PATH_D} />
+				<path fill={butterflyColor} d={BUTTERFLY_PATH_D}></path>
 			</svg>
 		</div>
 

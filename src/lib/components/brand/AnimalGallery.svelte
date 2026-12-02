@@ -1,21 +1,22 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { base } from '$app/paths';
-	import { langStore } from '$lib/lang.svelte';
-	import { themeStore } from '$lib/theme.svelte';
-	import { downloadUrlAsPng, getStageBgColor, injectSvgBackground } from '$lib/utils/exportPng';
-	import { portal } from '$lib/utils/portal';
-	import { logService } from '$lib/services/logService.svelte';
-	import StageBgSwitcher, { type StageTheme } from '$lib/components/brand/StageBgSwitcher.svelte';
-	import PngDownloadBtn from '$lib/components/brand/PngDownloadBtn.svelte';
-	import type { PngResolution } from '$lib/data/pngResolutions';
+	import { browser } from '$app/env';
+	import { asset } from '$app/paths';
+	import type { AssetPath } from '$app/types';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { themeStore } from '#lib/theme.svelte.ts';
+	import { downloadUrlAsPng, getStageBgColor, injectSvgBackground } from '#lib/utils/exportPng.ts';
+	import { portal } from '#lib/utils/portal.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import StageBgSwitcher, { type StageTheme } from '#lib/components/brand/StageBgSwitcher.svelte';
+	import PngDownloadBtn from '#lib/components/brand/PngDownloadBtn.svelte';
+	import type { PngResolution } from '#lib/data/pngResolutions.ts';
 
 	import {
 		ANIMALS,
 		type AnimalItem,
 		type AnimalCategory,
 		type AnimalIconStyle
-	} from '$lib/data/animals';
+	} from '#lib/data/animals.ts';
 
 	interface Props {
 		customSelectedColor?: string | null;
@@ -36,7 +37,7 @@
 
 	function getIconUrl(animal: AnimalItem, style: AnimalIconStyle = iconStyle): string {
 		const sub = style === 'linear' ? 'linear/' : '';
-		return `${base}/brand/animals/${sub}${encodeURIComponent(animal.file)}`;
+		return asset(`brand/animals/${sub}${encodeURIComponent(animal.file)}` as AssetPath);
 	}
 
 	let currentAnimalIndex = $derived.by(() => {
@@ -289,8 +290,9 @@
 						title={langStore.current === 'uk' ? 'Суцільний силует' : 'Solid silhouette'}
 					>
 						<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-							<circle cx="12" cy="12" r="9" />
+							<circle cx="12" cy="12" r="9"></circle>
 						</svg>
+
 						<span>{langStore.current === 'uk' ? 'Силует' : 'Solid'}</span>
 					</button>
 					<button
@@ -311,8 +313,9 @@
 							stroke-width="2.2"
 							aria-hidden="true"
 						>
-							<circle cx="12" cy="12" r="8" />
+							<circle cx="12" cy="12" r="8"></circle>
 						</svg>
+
 						<span>{langStore.current === 'uk' ? 'Контур' : 'Linear'}</span>
 					</button>
 				</div>
@@ -375,8 +378,8 @@
 					stroke-width="2"
 					class="search-icon"
 				>
-					<circle cx="11" cy="11" r="8" />
-					<line x1="21" y1="21" x2="16.65" y2="16.65" />
+					<circle cx="11" cy="11" r="8"></circle>
+					<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
 				</svg>
 				<input
 					type="text"
@@ -402,8 +405,8 @@
 							stroke-linejoin="round"
 							aria-hidden="true"
 						>
-							<line x1="18" y1="6" x2="6" y2="18" />
-							<line x1="6" y1="6" x2="18" y2="18" />
+							<line x1="18" y1="6" x2="6" y2="18"></line>
+							<line x1="6" y1="6" x2="18" y2="18"></line>
 						</svg>
 					</button>
 				{/if}
@@ -558,8 +561,9 @@
 										fill="currentColor"
 										aria-hidden="true"
 									>
-										<circle cx="12" cy="12" r="9" />
+										<circle cx="12" cy="12" r="9"></circle>
 									</svg>
+
 									<span>{langStore.current === 'uk' ? 'Силует' : 'Solid'}</span>
 								</button>
 								<button
@@ -580,8 +584,9 @@
 										stroke-width="2.2"
 										aria-hidden="true"
 									>
-										<circle cx="12" cy="12" r="8" />
+										<circle cx="12" cy="12" r="8"></circle>
 									</svg>
+
 									<span>{langStore.current === 'uk' ? 'Контур' : 'Linear'}</span>
 								</button>
 							</div>
@@ -609,8 +614,8 @@
 								stroke-linejoin="round"
 								aria-hidden="true"
 							>
-								<line x1="18" y1="6" x2="6" y2="18" />
-								<line x1="6" y1="6" x2="18" y2="18" />
+								<line x1="18" y1="6" x2="6" y2="18"></line>
+								<line x1="6" y1="6" x2="18" y2="18"></line>
 							</svg>
 						</button>
 					</div>
@@ -638,7 +643,7 @@
 							stroke-linejoin="round"
 							aria-hidden="true"
 						>
-							<polyline points="15 18 9 12 15 6" />
+							<polyline points="15 18 9 12 15 6"></polyline>
 						</svg>
 					</button>
 
@@ -673,7 +678,7 @@
 							stroke-linejoin="round"
 							aria-hidden="true"
 						>
-							<polyline points="9 18 15 12 9 6" />
+							<polyline points="9 18 15 12 9 6"></polyline>
 						</svg>
 					</button>
 				</div>

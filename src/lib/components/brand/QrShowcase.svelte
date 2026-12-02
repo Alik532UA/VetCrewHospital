@@ -1,23 +1,24 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { base } from '$app/paths';
-	import { langStore } from '$lib/lang.svelte';
-	import { downloadSvgAsPng, getStageBgColor, injectSvgBackground } from '$lib/utils/exportPng';
-	import { portal } from '$lib/utils/portal';
-	import { logService } from '$lib/services/logService.svelte';
-	import StageBgSwitcher, { type StageTheme } from '$lib/components/brand/StageBgSwitcher.svelte';
-	import PngDownloadBtn from '$lib/components/brand/PngDownloadBtn.svelte';
-	import OracalColorPicker from '$lib/components/brand/OracalColorPicker.svelte';
-	import QrShapePicker from '$lib/components/brand/QrShapePicker.svelte';
-	import QrTransformControls from '$lib/components/brand/QrTransformControls.svelte';
-	import IosToggle from '$lib/components/IosToggle.svelte';
-	import type { PngResolution } from '$lib/data/pngResolutions';
+	import { browser } from '$app/env';
+	import { asset } from '$app/paths';
+	import type { AssetPath } from '$app/types';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { downloadSvgAsPng, getStageBgColor, injectSvgBackground } from '#lib/utils/exportPng.ts';
+	import { portal } from '#lib/utils/portal.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import StageBgSwitcher, { type StageTheme } from '#lib/components/brand/StageBgSwitcher.svelte';
+	import PngDownloadBtn from '#lib/components/brand/PngDownloadBtn.svelte';
+	import OracalColorPicker from '#lib/components/brand/OracalColorPicker.svelte';
+	import QrShapePicker from '#lib/components/brand/QrShapePicker.svelte';
+	import QrTransformControls from '#lib/components/brand/QrTransformControls.svelte';
+	import IosToggle from '#lib/components/IosToggle.svelte';
+	import type { PngResolution } from '#lib/data/pngResolutions.ts';
 	import {
 		getOracalColorByCode,
 		type OracalColor,
 		ORACAL_641_PALETTE
-	} from '$lib/data/oracal641Data';
-	import { getQrBgShapeById } from '$lib/data/qrBackgroundShapes';
+	} from '#lib/data/oracal641Data.ts';
+	import { getQrBgShapeById } from '#lib/data/qrBackgroundShapes.ts';
 
 	import {
 		REVIEW_FILES,
@@ -36,7 +37,7 @@
 		type QrShowcaseConfig,
 		type QrParsedConfig,
 		type QrBgTransform
-	} from '$lib/data/qrShowcase';
+	} from '#lib/data/qrShowcase.ts';
 
 	// Signage mode: with background container vs transparent
 	let withBg = $state(DEFAULT_QR_CONFIG.withBg);
@@ -418,7 +419,7 @@
 			const results = await Promise.all(
 				fgFiles.map(async (file) => {
 					try {
-						const res = await fetch(`${base}/brand/qr/${file}`);
+						const res = await fetch(asset(`brand/qr/${file}` as AssetPath));
 						const text = await res.text();
 						const inner = text
 							.replace(/<svg[^>]*>/i, '')
@@ -570,7 +571,7 @@
 						class="pill-icon"
 						aria-hidden="true"
 					>
-						<rect x="4" y="2.5" width="16" height="19" rx="3.5" />
+						<rect x="4" y="2.5" width="16" height="19" rx="3.5"></rect>
 					</svg>
 					<span>
 						{langStore.current === 'uk' ? 'З фірмовим контейнером' : 'With Background Plaque'}
@@ -594,7 +595,7 @@
 						class="pill-icon"
 						aria-hidden="true"
 					>
-						<rect x="4" y="2.5" width="16" height="19" rx="3.5" />
+						<rect x="4" y="2.5" width="16" height="19" rx="3.5"></rect>
 					</svg>
 					<span>
 						{langStore.current === 'uk'
@@ -942,9 +943,9 @@
 				<h3 class="services-heading">
 					{langStore.current === 'uk' ? 'Таблички сервісів' : 'Service Plaques'}
 				</h3>
-				<span class="services-count-badge"
-					>4 {langStore.current === 'uk' ? 'макети' : 'mockups'}</span
-				>
+				<span class="services-count-badge">
+					4 {langStore.current === 'uk' ? 'макети' : 'mockups'}
+				</span>
 			</div>
 			<span class="reorder-tip">
 				{langStore.current === 'uk'

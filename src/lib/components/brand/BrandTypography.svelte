@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { base } from '$app/paths';
-	import { langStore } from '$lib/lang.svelte';
+	import { asset } from '$app/paths';
+	import type { AssetPath } from '$app/types';
+	import { langStore } from '#lib/lang.svelte.ts';
 
 	import {
 		FONTS,
@@ -8,7 +9,7 @@
 		TYPOGRAPHY_PRESETS as PRESETS,
 		type FontId,
 		type FontInfo
-	} from '$lib/data/typography';
+	} from '#lib/data/typography.ts';
 
 	let activeTesterFont = $state<FontId>('inglobal');
 	let fontSize = $state<number>(36);
@@ -40,9 +41,9 @@
 			>
 				<div class="specimen-header">
 					<div class="specimen-titles">
-						<span class="specimen-category"
-							>{langStore.current === 'uk' ? f.categoryUk : f.categoryEn}</span
-						>
+						<span class="specimen-category">
+							{langStore.current === 'uk' ? f.categoryUk : f.categoryEn}
+						</span>
 						<h3 class="specimen-name">{f.name}</h3>
 					</div>
 					<span class="specimen-weights">{f.weights}</span>
@@ -85,15 +86,16 @@
 							stroke-linejoin="round"
 							aria-hidden="true"
 						>
-							<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-							<circle cx="12" cy="12" r="3" />
+							<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+							<circle cx="12" cy="12" r="3"></circle>
 						</svg>
-						<span>{langStore.current === 'uk' ? 'Спробувати в тестері' : 'Test in Playground'}</span
-						>
+						<span>
+							{langStore.current === 'uk' ? 'Спробувати в тестері' : 'Test in Playground'}
+						</span>
 					</button>
 
 					<a
-						href="{base}/fonts/{f.file}"
+						href={asset(`fonts/${f.file}` as AssetPath)}
 						download={f.file}
 						class="download-font-btn"
 						title={langStore.current === 'uk' ? 'Завантажити шрифт (.ttf)' : 'Download font (.ttf)'}
@@ -134,8 +136,10 @@
 					>
 						<span
 							class="tab-font-indicator"
-							style:font-family="var(--ff-{f.id}, '{f.fontFamily}', sans-serif)">Aa</span
+							style:font-family="var(--ff-{f.id}, '{f.fontFamily}', sans-serif)"
 						>
+							Aa
+						</span>
 						<span>{f.name}</span>
 					</button>
 				{/each}
@@ -172,9 +176,9 @@
 
 		<!-- PRESET SAMPLES -->
 		<div class="tester-presets-bar">
-			<span class="presets-label"
-				>{langStore.current === 'uk' ? 'Швидкі зразки:' : 'Quick samples:'}</span
-			>
+			<span class="presets-label">
+				{langStore.current === 'uk' ? 'Швидкі зразки:' : 'Quick samples:'}
+			</span>
 			<div class="preset-chips">
 				{#each PRESETS as p (p.labelEn)}
 					<button
@@ -203,8 +207,8 @@
 							stroke-linejoin="round"
 							aria-hidden="true"
 						>
-							<line x1="18" y1="6" x2="6" y2="18" />
-							<line x1="6" y1="6" x2="18" y2="18" />
+							<line x1="18" y1="6" x2="6" y2="18"></line>
+							<line x1="6" y1="6" x2="18" y2="18"></line>
 						</svg>
 						<span>{langStore.current === 'uk' ? 'Скинути' : 'Reset'}</span>
 					</button>

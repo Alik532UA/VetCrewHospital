@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { fade } from 'svelte/transition';
-	import { langStore } from '$lib/lang.svelte';
-	import { themeStore } from '$lib/theme.svelte';
-	import { SIGNAGE_BRAND_COLORS, type SignColor } from '$lib/data/doorSignage';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { themeStore } from '#lib/theme.svelte.ts';
+	import { SIGNAGE_BRAND_COLORS, type SignColor } from '#lib/data/doorSignage.ts';
 	import {
 		ORACAL_PRIORITY_COLORS,
 		ORACAL_641_PALETTE,
 		type OracalCategory
-	} from '$lib/data/oracal641Data';
+	} from '#lib/data/oracal641Data.ts';
 
 	interface Props {
 		activeSection?: string;
@@ -44,6 +44,7 @@
 			if (!matchesCat) return false;
 			if (!oracalSearch.trim()) return true;
 			const q = oracalSearch.toLowerCase().trim();
+
 			return (
 				c.code.toLowerCase().includes(q) ||
 				c.nameEn.toLowerCase().includes(q) ||
@@ -260,24 +261,25 @@
 				stroke-linejoin="round"
 				aria-hidden="true"
 			>
-				<circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
-				<circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
-				<circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
-				<circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+				<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+				<circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+				<circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+				<circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
 				<path
 					d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"
-				/>
+				></path>
 			</svg>
 			<span class="color-tooltip" role="tooltip">
 				<span class="tooltip-text">
 					{currentSectionTitle}:
-					<strong
-						>{activeHex === 'transparent'
+
+					<strong>
+						{activeHex === 'transparent'
 							? langStore.current === 'uk'
 								? 'Прозорий'
 								: 'Transparent'
-							: (activeHex ?? '')}</strong
-					>
+							: (activeHex ?? '')}
+					</strong>
 				</span>
 			</span>
 		</button>
@@ -312,14 +314,15 @@
 									stroke-linejoin="round"
 									aria-hidden="true"
 								>
-									<polyline points="20 6 9 17 4 12" />
+									<polyline points="20 6 9 17 4 12"></polyline>
 								</svg>
 							{/if}
 
 							<span class="color-tooltip" role="tooltip">
-								<span class="tooltip-text"
-									>{c.code} {langStore.current === 'uk' ? c.nameUk : c.nameEn}</span
-								>
+								<span class="tooltip-text">
+									{c.code}
+									{langStore.current === 'uk' ? c.nameUk : c.nameEn}
+								</span>
 								<span class="tooltip-hex">{c.hex}</span>
 							</span>
 						</button>
@@ -353,14 +356,15 @@
 									stroke-linejoin="round"
 									aria-hidden="true"
 								>
-									<polyline points="20 6 9 17 4 12" />
+									<polyline points="20 6 9 17 4 12"></polyline>
 								</svg>
 							{/if}
 
 							<span class="color-tooltip" role="tooltip">
-								<span class="tooltip-text"
-									>{c.code} {langStore.current === 'uk' ? c.nameUk : c.nameEn}</span
-								>
+								<span class="tooltip-text">
+									{c.code}
+									{langStore.current === 'uk' ? c.nameUk : c.nameEn}
+								</span>
 								<span class="tooltip-hex">{c.hex}</span>
 							</span>
 						</button>
@@ -387,16 +391,17 @@
 								stroke-linejoin="round"
 								aria-hidden="true"
 							>
-								<polyline points="20 6 9 17 4 12" />
+								<polyline points="20 6 9 17 4 12"></polyline>
 							</svg>
 						{/if}
 
 						<span class="color-tooltip" role="tooltip">
-							<span class="tooltip-text"
-								>{langStore.current === 'uk' ? 'Прозорий' : 'Transparent'}</span
-							>
-							<span class="tooltip-hex">{langStore.current === 'uk' ? 'Шахівниця' : 'Checker'}</span
-							>
+							<span class="tooltip-text">
+								{langStore.current === 'uk' ? 'Прозорий' : 'Transparent'}
+							</span>
+							<span class="tooltip-hex">
+								{langStore.current === 'uk' ? 'Шахівниця' : 'Checker'}
+							</span>
 						</span>
 					</button>
 
@@ -426,14 +431,15 @@
 									stroke-linejoin="round"
 									aria-hidden="true"
 								>
-									<polyline points="20 6 9 17 4 12" />
+									<polyline points="20 6 9 17 4 12"></polyline>
 								</svg>
 							{/if}
 
 							<span class="color-tooltip" role="tooltip">
-								<span class="tooltip-text"
-									>{c.code} {langStore.current === 'uk' ? c.nameUk : c.nameEn}</span
-								>
+								<span class="tooltip-text">
+									{c.code}
+									{langStore.current === 'uk' ? c.nameUk : c.nameEn}
+								</span>
 								<span class="tooltip-hex">{c.hex}</span>
 							</span>
 						</button>
@@ -471,9 +477,9 @@
 								<rect x="3" y="14" width="7" height="7"></rect>
 							</svg>
 							<span class="color-tooltip" role="tooltip">
-								<span class="tooltip-text"
-									>{langStore.current === 'uk' ? 'Всі 59 плівок' : 'All 59 Films'}</span
-								>
+								<span class="tooltip-text">
+									{langStore.current === 'uk' ? 'Всі 59 плівок' : 'All 59 Films'}
+								</span>
 								<span class="tooltip-hex">ORACAL 641</span>
 							</span>
 						</button>
@@ -498,8 +504,10 @@
 										type="button"
 										class="flyout-close-btn"
 										onclick={() => (isOracalPopoverOpen = false)}
-										aria-label="Close">✕</button
+										aria-label="Close"
 									>
+										✕
+									</button>
 								</div>
 
 								<div class="flyout-search-row">
@@ -566,7 +574,7 @@
 									stroke-linejoin="round"
 									aria-hidden="true"
 								>
-									<polyline points="20 6 9 17 4 12" />
+									<polyline points="20 6 9 17 4 12"></polyline>
 								</svg>
 							{/if}
 
@@ -605,7 +613,7 @@
 									stroke-linejoin="round"
 									aria-hidden="true"
 								>
-									<polyline points="20 6 9 17 4 12" />
+									<polyline points="20 6 9 17 4 12"></polyline>
 								</svg>
 							{/if}
 
@@ -637,17 +645,17 @@
 									stroke-linejoin="round"
 									aria-hidden="true"
 								>
-									<polyline points="20 6 9 17 4 12" />
+									<polyline points="20 6 9 17 4 12"></polyline>
 								</svg>
 							{/if}
 
 							<span class="color-tooltip" role="tooltip">
-								<span class="tooltip-text"
-									>{langStore.current === 'uk' ? 'Прозорий' : 'Transparent'}</span
-								>
-								<span class="tooltip-hex"
-									>{langStore.current === 'uk' ? 'Шахівниця' : 'Checker'}</span
-								>
+								<span class="tooltip-text">
+									{langStore.current === 'uk' ? 'Прозорий' : 'Transparent'}
+								</span>
+								<span class="tooltip-hex">
+									{langStore.current === 'uk' ? 'Шахівниця' : 'Checker'}
+								</span>
 							</span>
 						</button>
 					{/if}
@@ -678,18 +686,18 @@
 							class="picker-icon"
 							aria-hidden="true"
 						>
-							<circle cx="13.5" cy="6.5" r=".5" fill="#ffffff" />
-							<circle cx="17.5" cy="10.5" r=".5" fill="#ffffff" />
-							<circle cx="8.5" cy="7.5" r=".5" fill="#ffffff" />
-							<circle cx="6.5" cy="12.5" r=".5" fill="#ffffff" />
+							<circle cx="13.5" cy="6.5" r=".5" fill="#ffffff"></circle>
+							<circle cx="17.5" cy="10.5" r=".5" fill="#ffffff"></circle>
+							<circle cx="8.5" cy="7.5" r=".5" fill="#ffffff"></circle>
+							<circle cx="6.5" cy="12.5" r=".5" fill="#ffffff"></circle>
 							<path
 								d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"
-							/>
+							></path>
 						</svg>
 						<span class="color-tooltip" role="tooltip">
-							<span class="tooltip-text"
-								>{langStore.current === 'uk' ? 'Власний колір' : 'Custom color'}</span
-							>
+							<span class="tooltip-text">
+								{langStore.current === 'uk' ? 'Власний колір' : 'Custom color'}
+							</span>
 							<span class="tooltip-hex">{activeHex}</span>
 						</span>
 					</label>

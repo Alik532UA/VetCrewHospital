@@ -1,13 +1,14 @@
 <script lang="ts">
-	import '$lib/styles/studio-shell.css';
-	import { base, resolve } from '$app/paths';
-	import { langStore } from '$lib/lang.svelte';
-	import { themeStore } from '$lib/theme.svelte';
-	import { downloadSvgAsPng, downloadSvgText } from '$lib/utils/exportPng';
-	import StageBgSwitcher, { type StageTheme } from '$lib/components/brand/StageBgSwitcher.svelte';
-	import FaviconToc from '$lib/components/favicon/FaviconToc.svelte';
-	import FaviconSvg from '$lib/components/favicon/FaviconSvg.svelte';
-	import BrowserTabSimulator from '$lib/components/favicon/BrowserTabSimulator.svelte';
+	import '#lib/styles/studio-shell.css';
+	import { asset, resolve } from '$app/paths';
+	import type { AssetPath } from '$app/types';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { themeStore } from '#lib/theme.svelte.ts';
+	import { downloadSvgAsPng, downloadSvgText } from '#lib/utils/exportPng.ts';
+	import StageBgSwitcher, { type StageTheme } from '#lib/components/brand/StageBgSwitcher.svelte';
+	import FaviconToc from '#lib/components/favicon/FaviconToc.svelte';
+	import FaviconSvg from '#lib/components/favicon/FaviconSvg.svelte';
+	import BrowserTabSimulator from '#lib/components/favicon/BrowserTabSimulator.svelte';
 	import {
 		BADGE_OPTIONS,
 		CONTAINER_SHAPE_CHOICES,
@@ -22,7 +23,7 @@
 		type PresetId,
 		type ProjectColors,
 		type ShowcaseVariantTemplate
-	} from '$lib/data/faviconShowcase';
+	} from '#lib/data/faviconShowcase.ts';
 
 	let activeSection = $state<string>('browser-tabs');
 	let studioStage = $state<StageTheme>('checker');
@@ -214,8 +215,10 @@
 						<span>{langStore.current === 'uk' ? 'На головну' : 'Back to Home'}</span>
 					</a>
 
-					<a href={resolve('/brandbook')} class="back-link">
-						<span>{langStore.current === 'uk' ? 'Брендбук' : 'BrandBook'}</span>
+					<a href={resolve('brandbook')} class="back-link">
+						<span>
+							{langStore.current === 'uk' ? 'Брендбук' : 'BrandBook'}
+						</span>
 					</a>
 				</div>
 
@@ -244,10 +247,10 @@
 								stroke-linejoin="round"
 								aria-hidden="true"
 							>
-								<circle cx="12" cy="12" r="4" />
+								<circle cx="12" cy="12" r="4"></circle>
 								<path
 									d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-								/>
+								></path>
 							</svg>
 							<span>{langStore.current === 'uk' ? 'Світла тема' : 'Light'}</span>
 						{:else}
@@ -262,7 +265,7 @@
 								stroke-linejoin="round"
 								aria-hidden="true"
 							>
-								<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+								<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
 							</svg>
 							<span>{langStore.current === 'uk' ? 'Темна тема' : 'Dark'}</span>
 						{/if}
@@ -287,11 +290,11 @@
 							stroke-linejoin="round"
 							aria-hidden="true"
 						>
-							<circle cx="12" cy="12" r="10" />
-							<line x1="2" y1="12" x2="22" y2="12" />
+							<circle cx="12" cy="12" r="10"></circle>
+							<line x1="2" y1="12" x2="22" y2="12"></line>
 							<path
 								d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-							/>
+							></path>
 						</svg>
 						<span>{langStore.current === 'uk' ? 'UA' : 'EN'}</span>
 					</button>
@@ -509,7 +512,7 @@
 										<div class="stage-icon-wrap">
 											{#if proj.currentIconPath}
 												<img
-													src="{base}{proj.currentIconPath}"
+													src={asset(proj.currentIconPath.replace(/^\//, '') as AssetPath)}
 													alt="{proj.domain} current"
 													width="52"
 													height="52"
@@ -865,9 +868,11 @@
 										>
 											{langStore.current === 'uk' ? 'Обрати' : 'Apply'}
 										</button>
+
 										<button type="button" class="dl-mini-btn" onclick={() => downloadVariantSvg(v)}>
 											SVG
 										</button>
+
 										<button
 											type="button"
 											class="dl-mini-btn"

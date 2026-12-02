@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { langStore } from '$lib/lang.svelte';
+	import { browser } from '$app/env';
+	import { langStore } from '#lib/lang.svelte.ts';
 	import {
 		QR_BACKGROUND_SHAPES,
 		getQrBgShapeById,
 		type QrBgShape
-	} from '$lib/data/qrBackgroundShapes';
+	} from '#lib/data/qrBackgroundShapes.ts';
 
 	interface Props {
 		selectedShapeId: string;
@@ -121,7 +121,7 @@
 	>
 		<div class="trigger-preview-box" style="--shape-color: {colorHex}">
 			<svg viewBox="0 0 800 800" class="trigger-svg-icon" aria-hidden="true">
-				<path d={currentShape.d} fill="currentColor" />
+				<path d={currentShape.d} fill="currentColor"></path>
 			</svg>
 		</div>
 
@@ -162,9 +162,10 @@
 							? 'Форма підкладки (18 варіантів)'
 							: 'Plaque Silhouette (18 Shapes)'}
 					</h4>
-					<span class="popover-count"
-						>{filteredShapes.length} {langStore.current === 'uk' ? 'форм' : 'shapes'}</span
-					>
+					<span class="popover-count">
+						{filteredShapes.length}
+						{langStore.current === 'uk' ? 'форм' : 'shapes'}
+					</span>
 				</div>
 				<button
 					type="button"
@@ -228,7 +229,7 @@
 					>
 						<div class="tile-preview-stage" style="--tile-color: {colorHex}">
 							<svg viewBox="0 0 800 800" class="tile-svg" aria-hidden="true">
-								<path d={shape.d} fill="currentColor" />
+								<path d={shape.d} fill="currentColor"></path>
 							</svg>
 
 							{#if isSelected}

@@ -6,7 +6,7 @@
 		type MicroBadgeId,
 		type PawRenderStyle,
 		type ProjectColors
-	} from '$lib/data/faviconShowcase';
+	} from '#lib/data/faviconShowcase.ts';
 
 	interface Props {
 		style: PawRenderStyle;

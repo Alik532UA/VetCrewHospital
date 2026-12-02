@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { langStore } from '$lib/lang.svelte';
-	import { downloadSvgText, downloadSvgAsPng, getStageBgColor } from '$lib/utils/exportPng';
-	import StageBgSwitcher, { type StageTheme } from '$lib/components/brand/StageBgSwitcher.svelte';
-	import PngDownloadBtn from '$lib/components/brand/PngDownloadBtn.svelte';
+	import { browser } from '$app/env';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { downloadSvgText, downloadSvgAsPng, getStageBgColor } from '#lib/utils/exportPng.ts';
+	import StageBgSwitcher, { type StageTheme } from '#lib/components/brand/StageBgSwitcher.svelte';
+	import PngDownloadBtn from '#lib/components/brand/PngDownloadBtn.svelte';
 	import {
 		CARD_DIMENSIONS,
 		CARD_INFO,
@@ -15,7 +15,7 @@
 		type FrostedInk,
 		type SolidTheme,
 		type EmblemVariantId
-	} from '$lib/data/businessCardData';
+	} from '#lib/data/businessCardData.ts';
 
 	// Studio States
 	let material = $state<CardMaterial>('frosted');
@@ -121,8 +121,8 @@
 						stroke="currentColor"
 						stroke-width="2"
 					>
-						<rect x="3" y="3" width="18" height="18" rx="3" />
-						<path d="M3 9h18M9 21V9" stroke-dasharray="2,2" />
+						<rect x="3" y="3" width="18" height="18" rx="3"></rect>
+						<path d="M3 9h18M9 21V9" stroke-dasharray="2,2"></path>
 					</svg>
 					<span>{langStore.current === 'uk' ? 'Прозорий пластик' : 'Frosted Acrylic'}</span>
 				</button>
@@ -140,8 +140,8 @@
 						stroke="currentColor"
 						stroke-width="2"
 					>
-						<rect x="2" y="5" width="20" height="14" rx="2" />
-						<path d="M12 5v14" />
+						<rect x="2" y="5" width="20" height="14" rx="2"></rect>
+						<path d="M12 5v14"></path>
 					</svg>
 					<span>{langStore.current === 'uk' ? 'Двостороння' : 'Double-Sided'}</span>
 				</button>
@@ -159,7 +159,7 @@
 						stroke="currentColor"
 						stroke-width="2"
 					>
-						<rect x="2" y="5" width="20" height="14" rx="2" />
+						<rect x="2" y="5" width="20" height="14" rx="2"></rect>
 					</svg>
 					<span>{langStore.current === 'uk' ? 'Одностороння' : 'Single-Sided'}</span>
 				</button>
@@ -274,8 +274,10 @@
 						class:active={emblemVariant === variant.id}
 						onclick={() => (emblemVariant = variant.id)}
 					>
-						<span>{variant.num} {langStore.current === 'uk' ? variant.nameUk : variant.nameEn}</span
-						>
+						<span>
+							{variant.num}
+							{langStore.current === 'uk' ? variant.nameUk : variant.nameEn}
+						</span>
 					</button>
 				{/each}
 			</div>
@@ -313,12 +315,12 @@
 						stroke="currentColor"
 						stroke-width="2"
 					>
-						<circle cx="12" cy="12" r="10" />
-						<path d="M12 6v6l4 2" />
+						<circle cx="12" cy="12" r="10"></circle>
+						<path d="M12 6v6l4 2"></path>
 					</svg>
-					<span
-						>{langStore.current === 'uk' ? 'Лицьова сторона (Бренд)' : 'Front Side (Brand)'}</span
-					>
+					<span>
+						{langStore.current === 'uk' ? 'Лицьова сторона (Бренд)' : 'Front Side (Brand)'}
+					</span>
 				</button>
 				<button
 					type="button"
@@ -334,16 +336,16 @@
 						stroke="currentColor"
 						stroke-width="2"
 					>
-						<rect x="3" y="3" width="7" height="7" />
-						<rect x="14" y="3" width="7" height="7" />
-						<rect x="14" y="14" width="7" height="7" />
-						<rect x="3" y="14" width="7" height="7" />
+						<rect x="3" y="3" width="7" height="7"></rect>
+						<rect x="14" y="3" width="7" height="7"></rect>
+						<rect x="14" y="14" width="7" height="7"></rect>
+						<rect x="3" y="14" width="7" height="7"></rect>
 					</svg>
-					<span
-						>{langStore.current === 'uk'
+					<span>
+						{langStore.current === 'uk'
 							? 'Зворотна сторона (Контакти & QR)'
-							: 'Back Side (Contacts & QR)'}</span
-					>
+							: 'Back Side (Contacts & QR)'}
+					</span>
 				</button>
 			</div>
 			<span class="side-hint">
@@ -409,13 +411,13 @@
 					>
 						<path
 							d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-						/>
+						></path>
 					</svg>
 					<span>{CARD_INFO.phoneDisplay}</span>
 					{#if copiedPhone}
-						<span class="copied-badge"
-							>{langStore.current === 'uk' ? 'Скопійовано!' : 'Copied!'}</span
-						>
+						<span class="copied-badge">
+							{langStore.current === 'uk' ? 'Скопійовано!' : 'Copied!'}
+						</span>
 					{/if}
 				</button>
 			</div>
@@ -430,8 +432,8 @@
 						stroke="currentColor"
 						stroke-width="2"
 					>
-						<circle cx="12" cy="12" r="10" />
-						<polyline points="12 6 12 12 16 14" />
+						<circle cx="12" cy="12" r="10"></circle>
+						<polyline points="12 6 12 12 16 14"></polyline>
 					</svg>
 					<span>{langStore.current === 'uk' ? CARD_INFO.scheduleUk : CARD_INFO.scheduleEn}</span>
 				</span>
@@ -453,9 +455,8 @@
 						stroke="currentColor"
 						stroke-width="2"
 					>
-						<path
-							d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"
-						/>
+						<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"
+						></path>
 					</svg>
 				</a>
 			</div>

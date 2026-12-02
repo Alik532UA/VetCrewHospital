@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { storage } from './storage';
 
 export type ContactMode = 'messengers' | 'adaptive' | 'qr';
@@ -90,6 +90,7 @@ class StandModeState {
 	 */
 	handleContactClick(event: MouseEvent, channelId?: string): boolean {
 		if (!this.shouldInterceptChannel(channelId)) return false;
+
 		if (
 			event.metaKey ||
 			event.ctrlKey ||

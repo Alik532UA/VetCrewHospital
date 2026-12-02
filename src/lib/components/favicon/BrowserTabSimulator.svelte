@@ -1,14 +1,15 @@
 <script lang="ts">
-	import { base } from '$app/paths';
-	import { langStore } from '$lib/lang.svelte';
-	import FaviconSvg from '$lib/components/favicon/FaviconSvg.svelte';
+	import { asset } from '$app/paths';
+	import type { AssetPath } from '$app/types';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import FaviconSvg from '#lib/components/favicon/FaviconSvg.svelte';
 	import type {
 		ContainerShape,
 		FaviconProjectMeta,
 		MicroBadgeId,
 		PawRenderStyle,
 		ProjectColors
-	} from '$lib/data/faviconShowcase';
+	} from '#lib/data/faviconShowcase.ts';
 
 	interface Props {
 		projects: readonly FaviconProjectMeta[];
@@ -109,7 +110,12 @@
 							>
 								<span class="tab-icon-16">
 									{#if proj.currentIconPath}
-										<img src="{base}{proj.currentIconPath}" alt="" width="16" height="16" />
+										<img
+											src={asset(proj.currentIconPath.replace(/^\//, '') as AssetPath)}
+											alt=""
+											width="16"
+											height="16"
+										/>
 									{:else}
 										<span class="empty-16" aria-hidden="true">?</span>
 									{/if}
@@ -195,7 +201,12 @@
 								>
 									<span class="app-icon-box">
 										{#if proj.currentIconPath}
-											<img src="{base}{proj.currentIconPath}" alt="" width="40" height="40" />
+											<img
+												src={asset(proj.currentIconPath.replace(/^\//, '') as AssetPath)}
+												alt=""
+												width="40"
+												height="40"
+											/>
 										{:else}
 											<span class="empty-40" aria-hidden="true">?</span>
 										{/if}

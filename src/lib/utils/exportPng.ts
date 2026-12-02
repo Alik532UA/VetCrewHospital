@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 /**
  * Stage Theme background hex colors matching StageBgSwitcher and app.css

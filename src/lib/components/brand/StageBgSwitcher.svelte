@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { langStore } from '$lib/lang.svelte';
+	import { langStore } from '#lib/lang.svelte.ts';
 
 	export type StageTheme =
 		| 'checker'
@@ -173,8 +173,9 @@
 	aria-label={langStore.current === 'uk' ? 'Тло прев’ю' : 'Preview background'}
 >
 	{#if label}
-		<span class="bg-switch-label">{langStore.current === 'uk' ? 'Тло прев’ю:' : 'Preview Bg:'}</span
-		>
+		<span class="bg-switch-label">
+			{langStore.current === 'uk' ? 'Тло прев’ю:' : 'Preview Bg:'}
+		</span>
 	{/if}
 
 	<div class="bg-switch-track">

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { langStore } from '../lang.svelte';
 	import { bgStore } from '../controllers/background.svelte';
-	import { standMode } from '$lib/services/standMode.svelte';
+	import { standMode } from '#lib/services/standMode.svelte.ts';
 
 	interface Props {
 		isExpanded?: boolean;

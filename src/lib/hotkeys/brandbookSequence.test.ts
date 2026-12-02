@@ -1,7 +1,7 @@
 // src/lib/hotkeys/brandbookSequence.test.ts — тести пасхалки 7xB для брендбука
 import { describe, expect, it, vi } from 'vitest';
 import { createBrandbookSequence, BRANDBOOK_KEY, BRANDBOOK_THRESHOLD } from './brandbookSequence';
-import type { KeyStroke } from '$lib/debug/keySequence';
+import type { KeyStroke } from '#lib/debug/keySequence.ts';
 
 const press = (letter: string | null = 'b', extra: Partial<KeyStroke> = {}): KeyStroke => ({
 	letter,

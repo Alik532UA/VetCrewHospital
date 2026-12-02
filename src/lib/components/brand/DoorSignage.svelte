@@ -1,12 +1,13 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { base } from '$app/paths';
-	import { langStore } from '$lib/lang.svelte';
-	import { themeStore } from '$lib/theme.svelte';
-	import { downloadUrlAsPng, getStageBgColor, injectSvgBackground } from '$lib/utils/exportPng';
-	import { logService } from '$lib/services/logService.svelte';
-	import StageBgSwitcher, { type StageTheme } from '$lib/components/brand/StageBgSwitcher.svelte';
-	import DirectoryStele from '$lib/components/brand/DirectoryStele.svelte';
+	import { browser } from '$app/env';
+	import { asset } from '$app/paths';
+	import type { AssetPath } from '$app/types';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { themeStore } from '#lib/theme.svelte.ts';
+	import { downloadUrlAsPng, getStageBgColor, injectSvgBackground } from '#lib/utils/exportPng.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import StageBgSwitcher, { type StageTheme } from '#lib/components/brand/StageBgSwitcher.svelte';
+	import DirectoryStele from '#lib/components/brand/DirectoryStele.svelte';
 
 	import {
 		COMPOSITE_PLAQUES,
@@ -14,8 +15,8 @@
 		ICON_PLAQUES,
 		type SignFormat,
 		type SignItem
-	} from '$lib/data/doorSignage';
-	import { formatSteleTitle, type SteleTextCase } from '$lib/data/directorySteleData';
+	} from '#lib/data/doorSignage.ts';
+	import { formatSteleTitle, type SteleTextCase } from '#lib/data/directorySteleData.ts';
 
 	// Unified controls state
 	let currentFormat = $state<SignFormat>('composite');
@@ -59,7 +60,7 @@
 		PNG_RESOLUTIONS,
 		DEFAULT_PNG_RESOLUTION,
 		type PngResolution
-	} from '$lib/data/pngResolutions';
+	} from '#lib/data/pngResolutions.ts';
 
 	let currentResId = $state<string>('1080p');
 	let currentResolution = $derived(
@@ -115,15 +116,15 @@
 	function getAssetUrl(item: SignItem, tc: SteleTextCase = textCase): string {
 		if (currentFormat === 'composite') {
 			return tc === 'titlecase'
-				? `${base}/brand/signage/composite/titlecase/${item.file}`
-				: `${base}/brand/signage/composite/${item.file}`;
+				? asset(`brand/signage/composite/titlecase/${item.file}` as AssetPath)
+				: asset(`brand/signage/composite/${item.file}` as AssetPath);
 		} else if (currentFormat === 'text') {
 			return tc === 'titlecase'
-				? `${base}/brand/signage/text/titlecase/${item.file}`
-				: `${base}/brand/signage/text/${item.file}`;
+				? asset(`brand/signage/text/titlecase/${item.file}` as AssetPath)
+				: asset(`brand/signage/text/${item.file}` as AssetPath);
 		} else {
 			// For icon, clean 13371B master icon
-			return `${base}/brand/signage/icons/13371B/${item.file}`;
+			return asset(`brand/signage/icons/13371B/${item.file}` as AssetPath);
 		}
 	}
 
@@ -212,7 +213,7 @@
 		e.preventDefault();
 		isDownloading = 'arrow-svg';
 		try {
-			const url = `${base}/brand/signage/arrow-right.svg`;
+			const url = asset('brand/signage/arrow-right.svg');
 			const res = await fetch(url);
 			let svgText = await res.text();
 
@@ -255,7 +256,7 @@
 	async function downloadArrowPng(res: PngResolution = currentResolution) {
 		isDownloading = `arrow-png-${res.id}`;
 		try {
-			const url = `${base}/brand/signage/arrow-right.svg`;
+			const url = asset('brand/signage/arrow-right.svg');
 			const dirLabel = currentArrowDir
 				? langStore.current === 'uk'
 					? currentArrowDir.labelUk
@@ -299,9 +300,9 @@
 		<!-- Unified Controls: Format Selector & Stage Background Switcher -->
 		<div class="control-row format-row">
 			<div class="control-label-group">
-				<span class="control-title"
-					>{langStore.current === 'uk' ? 'Формат навігації:' : 'Signage Layout:'}</span
-				>
+				<span class="control-title">
+					{langStore.current === 'uk' ? 'Формат навігації:' : 'Signage Layout:'}
+				</span>
 			</div>
 
 			<div class="format-pill-tabs">
@@ -322,9 +323,9 @@
 						stroke-linejoin="round"
 						aria-hidden="true"
 					>
-						<rect width="18" height="18" x="3" y="3" rx="2" />
-						<circle cx="9" cy="9" r="2" />
-						<path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+						<rect width="18" height="18" x="3" y="3" rx="2"></rect>
+						<circle cx="9" cy="9" r="2"></circle>
+						<path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
 					</svg>
 					<span>{langStore.current === 'uk' ? 'Іконка + Напис' : 'Icon + Text'}</span>
 				</button>
@@ -346,8 +347,8 @@
 						stroke-linejoin="round"
 						aria-hidden="true"
 					>
-						<circle cx="12" cy="12" r="10" />
-						<path d="m10 15 5-3-5-3v6Z" fill="currentColor" />
+						<circle cx="12" cy="12" r="10"></circle>
+						<path d="m10 15 5-3-5-3v6Z" fill="currentColor"></path>
 					</svg>
 					<span>{langStore.current === 'uk' ? 'Тільки іконка' : 'Icon Only'}</span>
 				</button>
@@ -369,9 +370,9 @@
 						stroke-linejoin="round"
 						aria-hidden="true"
 					>
-						<polyline points="4 7 4 4 20 4 20 7" />
-						<line x1="9" x2="15" y1="20" y2="20" />
-						<line x1="12" x2="12" y1="4" y2="20" />
+						<polyline points="4 7 4 4 20 4 20 7"></polyline>
+						<line x1="9" x2="15" y1="20" y2="20"></line>
+						<line x1="12" x2="12" y1="4" y2="20"></line>
 					</svg>
 					<span>{langStore.current === 'uk' ? 'Тільки напис' : 'Text Only'}</span>
 				</button>
@@ -382,9 +383,9 @@
 				class="case-switcher-wrap"
 				title={langStore.current === 'uk' ? 'Регістр тексту' : 'Text Case'}
 			>
-				<span class="case-switcher-title"
-					>{langStore.current === 'uk' ? 'Регістр тексту:' : 'Text Case:'}</span
-				>
+				<span class="case-switcher-title">
+					{langStore.current === 'uk' ? 'Регістр тексту:' : 'Text Case:'}
+				</span>
 				<div class="case-toggle-group">
 					<button
 						type="button"
@@ -411,8 +412,9 @@
 				class="res-switcher-wrap"
 				title={langStore.current === 'uk' ? 'Роздільна здатність PNG' : 'PNG Resolution'}
 			>
-				<span class="res-switcher-title">{langStore.current === 'uk' ? 'PNG якість:' : 'PNG:'}</span
-				>
+				<span class="res-switcher-title">
+					{langStore.current === 'uk' ? 'PNG якість:' : 'PNG:'}
+				</span>
 				<div class="res-pills">
 					{#each PNG_RESOLUTIONS as res (res.id)}
 						<button
@@ -558,11 +560,9 @@
 								}}
 							>
 								<div class="png-menu-header">
-									<span
-										>{langStore.current === 'uk'
-											? 'Роздільна здатність PNG:'
-											: 'PNG Resolution:'}</span
-									>
+									<span>
+										{langStore.current === 'uk' ? 'Роздільна здатність PNG:' : 'PNG Resolution:'}
+									</span>
 								</div>
 								{#each PNG_RESOLUTIONS as res (res.id)}
 									<button
@@ -638,9 +638,9 @@
 								title="{langStore.current === 'uk' ? d.labelUk : d.labelEn} ({d.deg}°)"
 							>
 								<span class="dir-arrow-symbol">{d.icon}</span>
-								<span class="dir-pill-text"
-									>{langStore.current === 'uk' ? d.labelUk : d.labelEn}</span
-								>
+								<span class="dir-pill-text">
+									{langStore.current === 'uk' ? d.labelUk : d.labelEn}
+								</span>
 							</button>
 						{/each}
 					</div>
@@ -651,9 +651,9 @@
 							? 'Власний кут обертання (0° - 360°)'
 							: 'Custom rotation angle (0° - 360°)'}
 					>
-						<label for="arrow-angle-input" class="angle-label"
-							>{langStore.current === 'uk' ? 'Кут:' : 'Angle:'}</label
-						>
+						<label for="arrow-angle-input" class="angle-label">
+							{langStore.current === 'uk' ? 'Кут:' : 'Angle:'}
+						</label>
 						<div class="angle-input-box">
 							<input
 								id="arrow-angle-input"
@@ -697,7 +697,7 @@
 					<div
 						class="arrow-svg-mask"
 						style:background-color={signColor}
-						style:--mask-url="url('{base}/brand/signage/arrow-right.svg')"
+						style:--mask-url="url('{asset('brand/signage/arrow-right.svg')}')"
 						style:transform="rotate({arrowAngle}deg)"
 					></div>
 				</div>
@@ -788,11 +788,9 @@
 								}}
 							>
 								<div class="png-menu-header">
-									<span
-										>{langStore.current === 'uk'
-											? 'Роздільна здатність PNG:'
-											: 'PNG Resolution:'}</span
-									>
+									<span>
+										{langStore.current === 'uk' ? 'Роздільна здатність PNG:' : 'PNG Resolution:'}
+									</span>
 								</div>
 								{#each PNG_RESOLUTIONS as res (res.id)}
 									<button

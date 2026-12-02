@@ -1,16 +1,17 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { langStore } from '$lib/lang.svelte';
-	import { logService } from '$lib/services/logService.svelte';
-	import { downloadUrlAsPng } from '$lib/utils/exportPng';
-	import { portal } from '$lib/utils/portal';
-	import StageBgSwitcher from '$lib/components/brand/StageBgSwitcher.svelte';
-	import IosToggle from '$lib/components/IosToggle.svelte';
+	import { browser } from '$app/env';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import { downloadUrlAsPng } from '#lib/utils/exportPng.ts';
+	import { portal } from '#lib/utils/portal.ts';
+	import StageBgSwitcher from '#lib/components/brand/StageBgSwitcher.svelte';
+	import IosToggle from '#lib/components/IosToggle.svelte';
 	import {
 		PNG_RESOLUTIONS,
 		DEFAULT_PNG_RESOLUTION,
 		type PngResolution
-	} from '$lib/data/pngResolutions';
+	} from '#lib/data/pngResolutions.ts';
+
 	import {
 		STELE_DEPARTMENTS,
 		STELE_ARROW_PATH,
@@ -31,7 +32,7 @@
 		type SteleParsedConfig,
 		type OracalColor,
 		type SteleOracalPreset
-	} from '$lib/data/directorySteleData';
+	} from '#lib/data/directorySteleData.ts';
 
 	interface Props {
 		customSelectedColor?: string | null;
@@ -42,7 +43,6 @@
 	let {
 		customSelectedColor = $bindable(null),
 		textCase = $bindable('titlecase'),
-		// eslint-disable-next-line no-useless-assignment
 		activeTargetName = $bindable('')
 	}: Props = $props();
 
@@ -857,9 +857,9 @@
 
 				<div class="slider-field">
 					<div class="field-info">
-						<label for="stele-width-slider"
-							>{langStore.current === 'uk' ? 'Плавне регулювання ширини:' : 'Width range:'}</label
-						>
+						<label for="stele-width-slider">
+							{langStore.current === 'uk' ? 'Плавне регулювання ширини:' : 'Width range:'}
+						</label>
 						<span class="field-range">350 — 750 мм</span>
 					</div>
 					<div class="range-with-input">
@@ -945,9 +945,9 @@
 				<!-- Icon Size Slider -->
 				<div class="slider-field">
 					<div class="field-info">
-						<label for="stele-icon-slider"
-							>{langStore.current === 'uk' ? 'Розмір іконок:' : 'Icon Size:'}</label
-						>
+						<label for="stele-icon-slider">
+							{langStore.current === 'uk' ? 'Розмір іконок:' : 'Icon Size:'}
+						</label>
 						<span class="val-pill">{iconSize} мм</span>
 					</div>
 					<input
@@ -966,9 +966,9 @@
 				<!-- Font Size Slider -->
 				<div class="slider-field">
 					<div class="field-info">
-						<label for="stele-font-slider"
-							>{langStore.current === 'uk' ? 'Розмір шрифту:' : 'Font Size:'}</label
-						>
+						<label for="stele-font-slider">
+							{langStore.current === 'uk' ? 'Розмір шрифту:' : 'Font Size:'}
+						</label>
 						<span class="val-pill">{fontSize} мм</span>
 					</div>
 					<input
@@ -987,9 +987,9 @@
 				<!-- Text Case Toggle (UPPERCASE vs Titlecase) -->
 				<div class="slider-field">
 					<div class="field-info">
-						<span class="field-label"
-							>{langStore.current === 'uk' ? 'Регістр тексту:' : 'Text Case:'}</span
-						>
+						<span class="field-label">
+							{langStore.current === 'uk' ? 'Регістр тексту:' : 'Text Case:'}
+						</span>
 					</div>
 					<div class="case-toggle-group">
 						<button
@@ -1055,9 +1055,9 @@
 				<!-- Border thickness slider -->
 				<div class="slider-field">
 					<div class="field-info">
-						<label for="stele-border-thickness-slider"
-							>{langStore.current === 'uk' ? 'Товщина бордера:' : 'Border thickness:'}</label
-						>
+						<label for="stele-border-thickness-slider">
+							{langStore.current === 'uk' ? 'Товщина бордера:' : 'Border thickness:'}
+						</label>
 						<span class="val-pill">{borderThickness} мм</span>
 					</div>
 					<div class="range-with-input">
@@ -1089,9 +1089,9 @@
 				<!-- Border offset slider -->
 				<div class="slider-field">
 					<div class="field-info">
-						<label for="stele-border-offset-slider"
-							>{langStore.current === 'uk' ? 'Відступ від краю (втяжка):' : 'Border inset:'}</label
-						>
+						<label for="stele-border-offset-slider">
+							{langStore.current === 'uk' ? 'Відступ від краю (втяжка):' : 'Border inset:'}
+						</label>
 						<span class="val-pill">{borderOffset} мм</span>
 					</div>
 					<input
@@ -1116,9 +1116,9 @@
 				<!-- Line thickness -->
 				<div class="slider-field">
 					<div class="field-info">
-						<label for="stele-thickness-slider"
-							>{langStore.current === 'uk' ? 'Товщина лінії:' : 'Line thickness:'}</label
-						>
+						<label for="stele-thickness-slider">
+							{langStore.current === 'uk' ? 'Товщина лінії:' : 'Line thickness:'}
+						</label>
 						<span class="val-pill">{dividerThickness} мм</span>
 					</div>
 					<input
@@ -1136,9 +1136,9 @@
 				<!-- Line insets from edges -->
 				<div class="slider-field">
 					<div class="field-info">
-						<label for="stele-inset-slider"
-							>{langStore.current === 'uk' ? 'Втяжка лінії з боків:' : 'Divider inset:'}</label
-						>
+						<label for="stele-inset-slider">
+							{langStore.current === 'uk' ? 'Втяжка лінії з боків:' : 'Divider inset:'}
+						</label>
 						<span class="val-pill">{dividerInset} мм</span>
 					</div>
 					<input
@@ -1156,9 +1156,9 @@
 				<!-- Side padding -->
 				<div class="slider-field">
 					<div class="field-info">
-						<label for="stele-side-padding-slider"
-							>{langStore.current === 'uk' ? 'Боковий відступ:' : 'Side padding:'}</label
-						>
+						<label for="stele-side-padding-slider">
+							{langStore.current === 'uk' ? 'Боковий відступ:' : 'Side padding:'}
+						</label>
 						<span class="val-pill">{sidePadding} мм</span>
 					</div>
 					<input
@@ -1240,9 +1240,9 @@
 
 				<!-- Quick Oracal Presets -->
 				<div class="section-micro-header">
-					<span
-						>{langStore.current === 'uk' ? 'Готові поєднання плівок:' : 'Curated Film Pairs:'}</span
-					>
+					<span>
+						{langStore.current === 'uk' ? 'Готові поєднання плівок:' : 'Curated Film Pairs:'}
+					</span>
 				</div>
 				<div class="color-preset-pills">
 					{#each STELE_ORACAL_PRESETS as p (p.id)}
@@ -1299,17 +1299,20 @@
 					<div class="spec-items">
 						<div class="spec-row">
 							<span class="spec-tag">{langStore.current === 'uk' ? 'Фон стели:' : 'Base:'}</span>
-							<strong class="spec-val"
-								>ORACAL® 641 {bgOracal.code} {bgOracal.nameEn} ({bgOracal.nameUk})</strong
-							>
+							<strong class="spec-val">
+								ORACAL® 641 {bgOracal.code}
+								{bgOracal.nameEn} ({bgOracal.nameUk})
+							</strong>
 							<span class="spec-hex">{bgOracal.hex}</span>
 						</div>
 						<div class="spec-row">
-							<span class="spec-tag">{langStore.current === 'uk' ? 'Графіка:' : 'Text/Icons:'}</span
-							>
-							<strong class="spec-val"
-								>ORACAL® 641 {fgOracal.code} {fgOracal.nameEn} ({fgOracal.nameUk})</strong
-							>
+							<span class="spec-tag">
+								{langStore.current === 'uk' ? 'Графіка:' : 'Text/Icons:'}
+							</span>
+							<strong class="spec-val">
+								ORACAL® 641 {fgOracal.code}
+								{fgOracal.nameEn} ({fgOracal.nameUk})
+							</strong>
 							<span class="spec-hex">{fgOracal.hex}</span>
 						</div>
 						<div class="spec-row">
@@ -1416,7 +1419,7 @@
 									selectTarget('bg');
 								}
 							}}
-						/>
+						></path>
 						{#if activeColorTarget === 'bg'}
 							<path
 								d={outerPath}
@@ -1426,7 +1429,7 @@
 								stroke-dasharray="10 6"
 								class="stele-selection-ring"
 								pointer-events="none"
-							/>
+							></path>
 						{/if}
 
 						<!-- Inner Decorative Frame (Interactive Border) -->
@@ -1453,7 +1456,7 @@
 									selectTarget('border');
 								}
 							}}
-						/>
+						></path>
 						{#if activeColorTarget === 'border'}
 							<path
 								d={innerPath}
@@ -1464,7 +1467,7 @@
 								stroke-linejoin="round"
 								class="stele-selection-ring"
 								pointer-events="none"
-							/>
+							></path>
 						{/if}
 
 						<!-- Graphics Layer (Lines, Icons, Text, Arrows) -->
@@ -1498,7 +1501,7 @@
 									stroke={customFg}
 									stroke-width={dividerThickness}
 									stroke-linecap="round"
-								/>
+								></line>
 							{/each}
 
 							<!-- 7 Department Rows -->
@@ -1514,7 +1517,7 @@
 									<!-- Department Icon -->
 									<g transform="translate({iconX}, {iconY}) scale({iconScale})">
 										{#each dep.paths as p, pIdx (pIdx)}
-											<path d={p} fill={customFg} />
+											<path d={p} fill={customFg}></path>
 										{/each}
 									</g>
 
@@ -1561,7 +1564,7 @@
 											stroke-width="2.2"
 											stroke-linecap="round"
 											stroke-linejoin="round"
-										/>
+										></path>
 									</g>
 								</g>
 							{/each}
@@ -1612,15 +1615,15 @@
 								: `Graphics: ORACAL ${fgOracal.code} ${fgOracal.nameEn}`}
 						>
 							<span class="film-swatch" style:background-color={fgOracal.hex}></span>
-							<span class="layer-role-name"
-								>{langStore.current === 'uk'
+							<span class="layer-role-name">
+								{langStore.current === 'uk'
 									? isBorderLinked
 										? 'Графіка/рамка:'
 										: 'Графіка:'
 									: isBorderLinked
 										? 'Graphics/border:'
-										: 'Graphics:'}</span
-							>
+										: 'Graphics:'}
+							</span>
 							<strong class="layer-oracal-code">{fgOracal.code}</strong>
 							<span class="layer-oracal-name">{fgOracal.nameEn}</span>
 						</button>
@@ -1641,9 +1644,9 @@
 									: `Frame border: ORACAL ${borderOracal.code} ${borderOracal.nameEn}`}
 							>
 								<span class="film-swatch" style:background-color={borderOracal.hex}></span>
-								<span class="layer-role-name"
-									>{langStore.current === 'uk' ? 'Рамка:' : 'Border:'}</span
-								>
+								<span class="layer-role-name">
+									{langStore.current === 'uk' ? 'Рамка:' : 'Border:'}
+								</span>
 								<strong class="layer-oracal-code">{borderOracal.code}</strong>
 								<span class="layer-oracal-name">{borderOracal.nameEn}</span>
 							</button>
@@ -1670,9 +1673,9 @@
 								<span class="film-swatch" style:background-color={activeStageBgHex ?? '#f0f3ef'}
 								></span>
 							{/if}
-							<span class="layer-role-name"
-								>{langStore.current === 'uk' ? 'Тло прев’ю:' : 'Stage:'}</span
-							>
+							<span class="layer-role-name">
+								{langStore.current === 'uk' ? 'Тло прев’ю:' : 'Stage:'}
+							</span>
 							<strong class="layer-oracal-code">{stageTheme.toUpperCase()}</strong>
 						</button>
 
