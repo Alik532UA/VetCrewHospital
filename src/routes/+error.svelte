@@ -132,7 +132,7 @@
 					<a
 						href="tel:+380775010101"
 						class="emergency-btn phone-call-btn"
-						onclick={(e) => standMode.handleContactClick(e)}
+						onclick={(e) => standMode.handleContactClick(e, 'phone')}
 					>
 						<svg
 							width="18"
@@ -157,7 +157,7 @@
 							rel="noopener noreferrer"
 							class="sub-btn"
 							title="Google Maps"
-							onclick={(e) => standMode.handleContactClick(e)}
+							onclick={(e) => standMode.handleContactClick(e, 'map')}
 						>
 							<svg
 								width="15"
@@ -180,7 +180,7 @@
 							rel="noopener noreferrer"
 							class="sub-btn"
 							title="Instagram"
-							onclick={(e) => standMode.handleContactClick(e)}
+							onclick={(e) => standMode.handleContactClick(e, 'instagram')}
 						>
 							<svg
 								width="15"

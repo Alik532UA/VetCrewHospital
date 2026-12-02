@@ -9,8 +9,6 @@ export interface QrStrings {
 	modeLabel: string;
 	modeOptions: Record<ContactMode, string>;
 	modeHints: Record<ContactMode, string>;
-	qrIconLabel: string;
-	qrSublabel: string;
 }
 
 const uk: QrStrings = {
@@ -26,12 +24,11 @@ const uk: QrStrings = {
 		qr: 'QR-код'
 	},
 	modeHints: {
-		messengers: 'На всіх пристроях спочатку відкриваються канали зв’язку та кнопка QR',
-		adaptive: 'На комп’ютері одразу відкривається QR-код, на телефоні — канали зв’язку',
-		qr: 'На всіх пристроях одразу відкривається QR-код (режим стенда)'
-	},
-	qrIconLabel: 'QR-код для іншого пристрою',
-	qrSublabel: 'QR-код'
+		messengers: 'На всіх пристроях усі канали зв’язку відкриваються напряму',
+		adaptive:
+			'На комп’ютері QR-код відкривається при натисканні на Telegram «Написати», інші кнопки ведуть напряму',
+		qr: 'На всіх пристроях усі кнопки відкривають QR-код (режим стенда)'
+	}
 };
 
 const en: QrStrings = {
@@ -47,12 +44,10 @@ const en: QrStrings = {
 		qr: 'QR code'
 	},
 	modeHints: {
-		messengers: 'Always opens contact channels first with a QR button on all devices',
-		adaptive: 'Opens QR code first on desktop, contact channels on mobile',
-		qr: 'Always opens QR code first on all devices (demo stand mode)'
-	},
-	qrIconLabel: 'QR code for another device',
-	qrSublabel: 'QR code'
+		messengers: 'All contact channels open directly on every device',
+		adaptive: 'On desktop, clicking Telegram “Message” opens QR while other channels open directly',
+		qr: 'All contact buttons open the QR code on every device (demo stand mode)'
+	}
 };
 
 export function getQrStrings(lang: Lang): QrStrings {
