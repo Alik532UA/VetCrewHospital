@@ -5,8 +5,22 @@ export type ContainerShape = 'transparent' | 'circle' | 'squircle' | 'ring' | 's
 export type MicroBadgeId =
 	'none' | 'globe' | 'cross' | 'bolt' | 'heart' | 'gamepad' | 'bag' | 'coin';
 
+export type SiteMarkId =
+	| 'paw'
+	| 'medical-cross'
+	| 'stethoscope'
+	| 'emergency-siren'
+	| 'emergency-bolt'
+	| 'house'
+	| 'gamepad'
+	| 'tshirt'
+	| 'coin';
+
+export type FaviconMarkMode = 'paw' | 'site-icon';
+
 export type PresetId =
 	| 'brand-filled'
+	| 'green-gold-icons'
 	| 'transparent-colored'
 	| 'light-tiles'
 	| 'dark-unified'
@@ -37,6 +51,7 @@ export interface FaviconProjectMeta {
 	currentNoteEn: string;
 	currentDimensions: string;
 	defaultBadge: MicroBadgeId;
+	defaultMark: SiteMarkId;
 	isPlanned?: boolean;
 }
 
@@ -49,6 +64,7 @@ export interface PresetDefinition {
 	recommendedStyle: PawRenderStyle;
 	recommendedShape: ContainerShape;
 	recommendedUseBadge: boolean;
+	recommendedMarkMode: FaviconMarkMode;
 	colors: Record<string, ProjectColors>;
 }
 
@@ -57,6 +73,7 @@ export interface FaviconRenderConfig {
 	shape: ContainerShape;
 	colors: ProjectColors;
 	badge: MicroBadgeId;
+	mark?: SiteMarkId;
 }
 
 /**
@@ -123,7 +140,8 @@ export const FAVICON_PROJECTS: readonly FaviconProjectMeta[] = [
 		currentNoteEn:
 			'Green circle #598F3A with #FFB327 paw and «VET CREW» text. Text is unreadable at 16px.',
 		currentDimensions: '970.62×970.62 (7.8 KB)',
-		defaultBadge: 'globe'
+		defaultBadge: 'globe',
+		defaultMark: 'paw'
 	},
 	{
 		id: 'vet-crew-hospital',
@@ -141,7 +159,8 @@ export const FAVICON_PROJECTS: readonly FaviconProjectMeta[] = [
 		currentNoteEn:
 			'Emerald circle #13371B with both «VET CREW» and «HOSPITAL» texts. Heavy 25 KB due to brush font trace.',
 		currentDimensions: '970.62×970.62 (25.1 KB)',
-		defaultBadge: 'cross'
+		defaultBadge: 'cross',
+		defaultMark: 'stethoscope'
 	},
 	{
 		id: 'vet-crew-emergency',
@@ -159,7 +178,8 @@ export const FAVICON_PROJECTS: readonly FaviconProjectMeta[] = [
 		currentNoteEn:
 			'Simplified geometric paw on dark crimson square #66100A. High contrast, but different paw shape.',
 		currentDimensions: '32×32 (2.3 KB)',
-		defaultBadge: 'bolt'
+		defaultBadge: 'bolt',
+		defaultMark: 'emergency-bolt'
 	},
 	{
 		id: 'adopt-an-animal',
@@ -177,7 +197,8 @@ export const FAVICON_PROJECTS: readonly FaviconProjectMeta[] = [
 		currentNoteEn:
 			'Same simplified paw as Emergency on green #3F6B28 tile. Feels detached from the core Vet Crew emblem.',
 		currentDimensions: '32×32 (0.6 KB)',
-		defaultBadge: 'heart'
+		defaultBadge: 'heart',
+		defaultMark: 'house'
 	},
 	{
 		id: 'vet-crew-games',
@@ -195,7 +216,8 @@ export const FAVICON_PROJECTS: readonly FaviconProjectMeta[] = [
 		currentNoteEn:
 			'Cartoon bear mascot (#795548). Completely off-brand visually, though PWA PNG icons are properly configured.',
 		currentDimensions: '200×200 (0.9 KB)',
-		defaultBadge: 'gamepad'
+		defaultBadge: 'gamepad',
+		defaultMark: 'gamepad'
 	},
 	{
 		id: 'vet-crew-store',
@@ -214,6 +236,7 @@ export const FAVICON_PROJECTS: readonly FaviconProjectMeta[] = [
 			'Upcoming site (VET CREW SHOP sub-brand exists in BrandBook). Added now for full ecosystem consistency.',
 		currentDimensions: '—',
 		defaultBadge: 'bag',
+		defaultMark: 'tshirt',
 		isPlanned: true
 	},
 	{
@@ -233,9 +256,19 @@ export const FAVICON_PROJECTS: readonly FaviconProjectMeta[] = [
 			'Domain is linked from vet-crew.org. Separate local repository is not present in this workspace.',
 		currentDimensions: '—',
 		defaultBadge: 'coin',
+		defaultMark: 'coin',
 		isPlanned: true
 	}
 ];
+
+const GREEN_GOLD_SITE_PALETTE: ProjectColors = {
+	bg: '#598F3A',
+	toes: '#FFB327',
+	pad: '#FFB327',
+	innerFill: '#FFFFFF',
+	badgeBg: '#13371B',
+	badgeFg: '#FFB327'
+};
 
 export const FAVICON_PRESETS: readonly PresetDefinition[] = [
 	{
@@ -249,6 +282,7 @@ export const FAVICON_PRESETS: readonly PresetDefinition[] = [
 		recommendedStyle: 'solid',
 		recommendedShape: 'squircle',
 		recommendedUseBadge: false,
+		recommendedMarkMode: 'paw',
 		colors: {
 			'vet-crew': {
 				bg: '#598F3A',
@@ -309,6 +343,22 @@ export const FAVICON_PRESETS: readonly PresetDefinition[] = [
 		}
 	},
 	{
+		id: 'green-gold-icons',
+		nameUk: 'Зелений фон + Жовті іконки',
+		nameEn: 'Green Tile + Gold Site Icons',
+		descUk:
+			'Спільний зелений фон Vet Crew (#598F3A) і яскраві жовті іконки (#FFB327) під роль кожного сайту: лапка, медхрест, маячок 112, дім, геймпад, футболка, монета.',
+		descEn:
+			'Unified Vet Crew green background (#598F3A) with distinct gold (#FFB327) symbols per site: paw, medical cross, 112 siren, house, gamepad, t-shirt, and coin.',
+		recommendedStyle: 'solid',
+		recommendedShape: 'circle',
+		recommendedUseBadge: false,
+		recommendedMarkMode: 'site-icon',
+		colors: Object.fromEntries(
+			FAVICON_PROJECTS.map((proj) => [proj.id, { ...GREEN_GOLD_SITE_PALETTE }])
+		)
+	},
+	{
 		id: 'transparent-colored',
 		nameUk: 'Прозорі (Ідея автора)',
 		nameEn: 'Transparent (Author Concept)',
@@ -319,6 +369,7 @@ export const FAVICON_PRESETS: readonly PresetDefinition[] = [
 		recommendedStyle: 'outline',
 		recommendedShape: 'transparent',
 		recommendedUseBadge: false,
+		recommendedMarkMode: 'paw',
 		colors: {
 			'vet-crew': {
 				bg: '#FFFFFF',
@@ -389,6 +440,7 @@ export const FAVICON_PRESETS: readonly PresetDefinition[] = [
 		recommendedStyle: 'solid',
 		recommendedShape: 'circle',
 		recommendedUseBadge: false,
+		recommendedMarkMode: 'paw',
 		colors: {
 			'vet-crew': {
 				bg: '#F3F8F1',
@@ -458,6 +510,7 @@ export const FAVICON_PRESETS: readonly PresetDefinition[] = [
 		recommendedStyle: 'duotone-inner',
 		recommendedShape: 'circle',
 		recommendedUseBadge: true,
+		recommendedMarkMode: 'paw',
 		colors: {
 			'vet-crew': {
 				bg: '#101E14',
@@ -527,6 +580,7 @@ export const FAVICON_PRESETS: readonly PresetDefinition[] = [
 		recommendedStyle: 'solid',
 		recommendedShape: 'squircle',
 		recommendedUseBadge: false,
+		recommendedMarkMode: 'paw',
 		colors: {
 			'vet-crew': {
 				bg: '#13371B',
@@ -597,6 +651,7 @@ export const FAVICON_PRESETS: readonly PresetDefinition[] = [
 		recommendedStyle: 'solid',
 		recommendedShape: 'squircle',
 		recommendedUseBadge: true,
+		recommendedMarkMode: 'paw',
 		colors: {
 			'vet-crew': {
 				bg: '#1F2937',
@@ -656,6 +711,35 @@ export const FAVICON_PRESETS: readonly PresetDefinition[] = [
 			}
 		}
 	}
+];
+
+export const MARK_MODE_CHOICES: readonly {
+	id: FaviconMarkMode;
+	labelUk: string;
+	labelEn: string;
+}[] = [
+	{ id: 'paw', labelUk: 'Єдина лапа Vet Crew', labelEn: 'Unified Vet Crew Paw' },
+	{ id: 'site-icon', labelUk: 'Індивідуальні іконки сайтів', labelEn: 'Per-Site Individual Icons' }
+];
+
+export const SITE_MARK_OPTIONS: readonly { id: SiteMarkId; labelUk: string; labelEn: string }[] = [
+	{ id: 'paw', labelUk: 'Лапка (Vet Crew)', labelEn: 'Paw (Vet Crew)' },
+	{
+		id: 'medical-cross',
+		labelUk: 'Медичний хрест (Hospital)',
+		labelEn: 'Medical Cross (Hospital)'
+	},
+	{ id: 'stethoscope', labelUk: 'Стетоскоп (Hospital alt)', labelEn: 'Stethoscope (Hospital alt)' },
+	{ id: 'emergency-siren', labelUk: 'Маячок 112 (Emergency)', labelEn: 'Siren Beacon (Emergency)' },
+	{
+		id: 'emergency-bolt',
+		labelUk: 'Блискавка 112 (Emergency alt)',
+		labelEn: 'Bolt (Emergency alt)'
+	},
+	{ id: 'house', labelUk: 'Дім (Adopt an Animal)', labelEn: 'House (Adopt an Animal)' },
+	{ id: 'gamepad', labelUk: 'Геймпад (Games)', labelEn: 'Gamepad (Games)' },
+	{ id: 'tshirt', labelUk: 'Футболка (Store)', labelEn: 'T-Shirt (Store)' },
+	{ id: 'coin', labelUk: 'Монета (Donation)', labelEn: 'Coin (Donation)' }
 ];
 
 export const BADGE_OPTIONS: readonly { id: MicroBadgeId; labelUk: string; labelEn: string }[] = [
@@ -896,6 +980,7 @@ export type SvgPrimitive =
 			stroke?: string;
 			strokeWidth?: number;
 			strokeLinecap?: 'round';
+			strokeLinejoin?: 'round';
 	  }
 	| {
 			tag: 'ellipse';
@@ -929,6 +1014,7 @@ export interface FaviconSvgModel {
 	container: SvgPrimitive | null;
 	pawTransform: string;
 	pawLayers: readonly FaviconSvgLayer[];
+	siteMarkPrimitives: readonly SvgPrimitive[];
 	badgeCircle: {
 		cx: number;
 		cy: number;
@@ -1032,10 +1118,223 @@ export function getBadgeGlyphPrimitives(badge: MicroBadgeId, fg: string): SvgPri
 }
 
 /**
+ * Generates a rotated smooth oval path (4 cubic Bezier segments) with no SVG transform attribute needed.
+ */
+function ovalPath(cx: number, cy: number, rx: number, ry: number, angleDeg: number): string {
+	const k = 0.55228475;
+	const rad = (angleDeg * Math.PI) / 180;
+	const cos = Math.cos(rad);
+	const sin = Math.sin(rad);
+	const pt = (lx: number, ly: number) =>
+		`${(cx + lx * cos - ly * sin).toFixed(1)} ${(cy + lx * sin + ly * cos).toFixed(1)}`;
+	const mx = rx * k;
+	const my = ry * k;
+
+	return [
+		`M${pt(0, -ry)}`,
+		`C${pt(mx, -ry)} ${pt(rx, -my)} ${pt(rx, 0)}`,
+		`C${pt(rx, my)} ${pt(mx, ry)} ${pt(0, ry)}`,
+		`C${pt(-mx, ry)} ${pt(-rx, my)} ${pt(-rx, 0)}`,
+		`C${pt(-rx, -my)} ${pt(-mx, -ry)} ${pt(0, -ry)}`,
+		'Z'
+	].join(' ');
+}
+
+/**
+ * Generates a compact, high-legibility Vet Crew miniature paw (4 rounded toes + cushioned pad)
+ * used inside icon marks such as House and Coin.
+ */
+function buildMiniPawPrimitives(
+	cx: number,
+	cy: number,
+	scale: number,
+	fill: string
+): SvgPrimitive[] {
+	const p = (nx: number, ny: number) =>
+		`${(cx + nx * scale).toFixed(1)} ${(cy + ny * scale).toFixed(1)}`;
+
+	const toes: [number, number, number, number, number][] = [
+		[-0.66, -0.06, 0.21, 0.3, -22],
+		[-0.24, -0.52, 0.22, 0.33, -8],
+		[0.24, -0.52, 0.22, 0.33, 8],
+		[0.66, -0.06, 0.21, 0.3, 22]
+	];
+
+	const padPath = [
+		`M${p(0, -0.08)}`,
+		`C${p(0.28, -0.08)} ${p(0.62, 0.24)} ${p(0.62, 0.48)}`,
+		`C${p(0.62, 0.7)} ${p(0.42, 0.82)} ${p(0.22, 0.76)}`,
+		`C${p(0.1, 0.72)} ${p(0.04, 0.64)} ${p(0, 0.64)}`,
+		`C${p(-0.04, 0.64)} ${p(-0.1, 0.72)} ${p(-0.22, 0.76)}`,
+		`C${p(-0.42, 0.82)} ${p(-0.62, 0.7)} ${p(-0.62, 0.48)}`,
+		`C${p(-0.62, 0.24)} ${p(-0.28, -0.08)} ${p(0, -0.08)}`,
+		'Z'
+	].join(' ');
+
+	return [
+		...toes.map(([nx, ny, rx, ry, ang]) => ({
+			tag: 'path' as const,
+			d: ovalPath(cx + nx * scale, cy + ny * scale, rx * scale, ry * scale, ang),
+			fill
+		})),
+		{ tag: 'path', d: padPath, fill }
+	];
+}
+
+/**
+ * Centered 512×512 vector primitives for individual per-site icons (distinct from the unified paw).
+ * Sized inside the safe-zone (~100..412) with consistently rounded corners across every shape.
+ */
+export function getSiteMarkPrimitives(
+	mark: Exclude<SiteMarkId, 'paw'>,
+	fg: string,
+	cutBg: string
+): SvgPrimitive[] {
+	switch (mark) {
+		case 'medical-cross':
+			return [
+				{ tag: 'rect', x: 210, y: 110, width: 92, height: 292, rx: 28, fill: fg },
+				{ tag: 'rect', x: 110, y: 210, width: 292, height: 92, rx: 28, fill: fg }
+			];
+		case 'stethoscope':
+			return [
+				{
+					tag: 'path',
+					d: 'M149 142 V222 C149 288 269 288 269 222 V142',
+					fill: 'none',
+					stroke: fg,
+					strokeWidth: 32,
+					strokeLinecap: 'round',
+					strokeLinejoin: 'round'
+				},
+				{ tag: 'circle', cx: 161, cy: 136, r: 18, fill: fg },
+				{ tag: 'circle', cx: 257, cy: 136, r: 18, fill: fg },
+				{
+					tag: 'path',
+					d: 'M209 272 V340 C209 394 333 394 333 334 V280',
+					fill: 'none',
+					stroke: fg,
+					strokeWidth: 32,
+					strokeLinecap: 'round',
+					strokeLinejoin: 'round'
+				},
+				{ tag: 'circle', cx: 333, cy: 254, r: 46, fill: fg },
+				{ tag: 'circle', cx: 333, cy: 254, r: 18, fill: cutBg }
+			];
+		case 'emergency-siren':
+			return [
+				{
+					tag: 'path',
+					d: 'M256 96 V136',
+					fill: 'none',
+					stroke: fg,
+					strokeWidth: 32,
+					strokeLinecap: 'round'
+				},
+				{
+					tag: 'path',
+					d: 'M136 144 L168 176',
+					fill: 'none',
+					stroke: fg,
+					strokeWidth: 32,
+					strokeLinecap: 'round'
+				},
+				{
+					tag: 'path',
+					d: 'M376 144 L344 176',
+					fill: 'none',
+					stroke: fg,
+					strokeWidth: 32,
+					strokeLinecap: 'round'
+				},
+				{
+					tag: 'path',
+					d: 'M186 306 V246 A70 70 0 0 1 326 246 V306 Z',
+					fill: fg,
+					stroke: fg,
+					strokeWidth: 24,
+					strokeLinejoin: 'round'
+				},
+				{
+					tag: 'path',
+					d: 'M210 250 A48 48 0 0 1 246 204',
+					fill: 'none',
+					stroke: cutBg,
+					strokeWidth: 20,
+					strokeLinecap: 'round'
+				},
+				{ tag: 'rect', x: 132, y: 334, width: 248, height: 54, rx: 27, fill: fg }
+			];
+		case 'emergency-bolt':
+			return [
+				{
+					tag: 'path',
+					d: 'M278 112 L156 268 H248 L222 400 L356 238 H264 Z',
+					fill: fg,
+					stroke: fg,
+					strokeWidth: 28,
+					strokeLinejoin: 'round',
+					strokeLinecap: 'round'
+				}
+			];
+		case 'house':
+			return [
+				{
+					tag: 'path',
+					d: 'M256 130 L124 238 H158 V390 H354 V238 H388 Z',
+					fill: fg,
+					stroke: fg,
+					strokeWidth: 28,
+					strokeLinejoin: 'round'
+				},
+				...buildMiniPawPrimitives(256, 294, 60, cutBg)
+			];
+		case 'gamepad':
+			return [
+				{
+					tag: 'path',
+					d: 'M166 168 H346 C390 168 418 208 412 264 L400 344 C396 372 372 388 346 388 C326 388 314 376 300 352 Q294 336 278 336 H234 Q218 336 212 352 C198 376 186 388 166 388 C140 388 116 372 112 344 L100 264 C94 208 122 168 166 168 Z',
+					fill: fg
+				},
+				{ tag: 'rect', x: 175, y: 214, width: 22, height: 70, rx: 8, fill: cutBg },
+				{ tag: 'rect', x: 151, y: 238, width: 70, height: 22, rx: 8, fill: cutBg },
+				{ tag: 'circle', cx: 344, cy: 232, r: 17, fill: cutBg },
+				{ tag: 'circle', cx: 306, cy: 268, r: 17, fill: cutBg }
+			];
+		case 'tshirt':
+			return [
+				{
+					tag: 'path',
+					d: 'M190 132 C210 162 232 172 256 172 C280 172 302 162 322 132 L352 138 L408 188 L378 242 L338 220 V384 H174 V220 L134 242 L104 188 L160 138 Z',
+					fill: fg,
+					stroke: fg,
+					strokeWidth: 24,
+					strokeLinejoin: 'round',
+					strokeLinecap: 'round'
+				}
+			];
+		case 'coin':
+			return [
+				{ tag: 'circle', cx: 256, cy: 256, r: 168, fill: fg },
+				{
+					tag: 'circle',
+					cx: 256,
+					cy: 256,
+					r: 132,
+					fill: 'none',
+					stroke: cutBg,
+					strokeWidth: 16
+				},
+				...buildMiniPawPrimitives(256, 260, 74, cutBg)
+			];
+	}
+}
+
+/**
  * Single source of truth for favicon SVG geometry consumed by both `FaviconSvg.svelte` and `buildFaviconSvg()`.
  */
 export function getFaviconSvgModel(config: FaviconRenderConfig): FaviconSvgModel {
-	const { style, shape, colors, badge } = config;
+	const { style, shape, colors, badge, mark = 'paw' } = config;
 
 	let container: SvgPrimitive | null = null;
 	if (shape === 'circle') {
@@ -1061,26 +1360,33 @@ export function getFaviconSvgModel(config: FaviconRenderConfig): FaviconSvgModel
 			? PAW_CONTAINER_TRANSFORMS.transparent
 			: PAW_CONTAINER_TRANSFORMS.framed;
 
+	const hasSolidBg = shape === 'circle' || shape === 'squircle' || shape === 'square';
 	const pawLayers: FaviconSvgLayer[] = [];
-	if (style === 'solid' || style === 'duotone-inner') {
-		pawLayers.push({
-			toesFill: style === 'duotone-inner' ? colors.innerFill : colors.toes,
-			padFill: style === 'duotone-inner' ? colors.innerFill : colors.pad,
-			toes: SOLID_TOE_PATHS,
-			pad: SOLID_PAD_PATH
-		});
-	}
-	if (style === 'outline' || style === 'duotone-inner') {
-		pawLayers.push({
-			toesFill: colors.toes,
-			padFill: colors.pad,
-			fillRule: 'evenodd',
-			toes: OUTLINE_TOE_PATHS,
-			pad: OUTLINE_PAD_PATH
-		});
+	let siteMarkPrimitives: SvgPrimitive[] = [];
+
+	if (mark === 'paw') {
+		if (style === 'solid' || style === 'duotone-inner') {
+			pawLayers.push({
+				toesFill: style === 'duotone-inner' ? colors.innerFill : colors.toes,
+				padFill: style === 'duotone-inner' ? colors.innerFill : colors.pad,
+				toes: SOLID_TOE_PATHS,
+				pad: SOLID_PAD_PATH
+			});
+		}
+		if (style === 'outline' || style === 'duotone-inner') {
+			pawLayers.push({
+				toesFill: colors.toes,
+				padFill: colors.pad,
+				fillRule: 'evenodd',
+				toes: OUTLINE_TOE_PATHS,
+				pad: OUTLINE_PAD_PATH
+			});
+		}
+	} else {
+		const cutBg = hasSolidBg ? colors.bg : '#13371B';
+		siteMarkPrimitives = getSiteMarkPrimitives(mark, colors.toes, cutBg);
 	}
 
-	const hasSolidBg = shape === 'circle' || shape === 'squircle' || shape === 'square';
 	const badgeCircle =
 		badge !== 'none'
 			? {
@@ -1096,6 +1402,7 @@ export function getFaviconSvgModel(config: FaviconRenderConfig): FaviconSvgModel
 		container,
 		pawTransform,
 		pawLayers,
+		siteMarkPrimitives,
 		badgeCircle,
 		badgeGlyphs: badge !== 'none' ? getBadgeGlyphPrimitives(badge, colors.badgeFg) : []
 	};
@@ -1116,7 +1423,7 @@ function serializePrimitive(p: SvgPrimitive): string {
 		}
 		case 'path': {
 			const stroke = p.stroke
-				? ` stroke="${escapeXmlAttr(p.stroke)}" stroke-width="${p.strokeWidth ?? 1}"${p.strokeLinecap ? ` stroke-linecap="${p.strokeLinecap}"` : ''}`
+				? ` stroke="${escapeXmlAttr(p.stroke)}" stroke-width="${p.strokeWidth ?? 1}"${p.strokeLinecap ? ` stroke-linecap="${p.strokeLinecap}"` : ''}${p.strokeLinejoin ? ` stroke-linejoin="${p.strokeLinejoin}"` : ''}`
 				: '';
 			return `<path d="${p.d}" fill="${escapeXmlAttr(p.fill)}"${stroke}/>`;
 		}
@@ -1145,6 +1452,11 @@ export function buildFaviconSvg(config: FaviconRenderConfig, title = 'Vet Crew F
 		})
 		.join('');
 
+	const markMarkup =
+		model.siteMarkPrimitives.length > 0
+			? `<g id="site-mark">${model.siteMarkPrimitives.map(serializePrimitive).join('')}</g>`
+			: `<g transform="${model.pawTransform}">${pawMarkup}</g>`;
+
 	let badgeMarkup = '';
 	if (model.badgeCircle) {
 		const circleSvg = serializePrimitive({ tag: 'circle', ...model.badgeCircle });
@@ -1152,5 +1464,5 @@ export function buildFaviconSvg(config: FaviconRenderConfig, title = 'Vet Crew F
 		badgeMarkup = `<g id="subbrand-badge">${circleSvg}${glyphsSvg}</g>`;
 	}
 
-	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><title>${safeTitle}</title>${bgMarkup}<g transform="${model.pawTransform}">${pawMarkup}</g>${badgeMarkup}</svg>`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><title>${safeTitle}</title>${bgMarkup}${markMarkup}${badgeMarkup}</svg>`;
 }
