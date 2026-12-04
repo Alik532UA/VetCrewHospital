@@ -64,7 +64,14 @@ test.describe('Vet Crew Hospital Portal E2E', () => {
 		await expect(firstSection.getByText(/Пропозиція|Proposed/i).first()).toBeVisible();
 		await expect(page.getByText('vet-crew-store.org').first()).toBeVisible();
 
-		// Перемикання пресета в першій секції змінює активний стан
+		// Перемикання пресета в першій секції змінює активний стан і рендерить індивідуальні іконки
+		const greenGoldBtn = firstSection.getByRole('button', {
+			name: /Зелений фон \+ Жовті іконки|Green Tile \+ Gold Site Icons/i
+		});
+		await greenGoldBtn.click();
+		await expect(greenGoldBtn).toHaveClass(/is-active/);
+		await expect(firstSection.locator('g#site-mark').first()).toBeVisible();
+
 		const monochromeBtn = firstSection.getByRole('button', {
 			name: /Монохром|Monochrome/i
 		});

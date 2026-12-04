@@ -5,16 +5,20 @@
 	import FaviconSvg from '#lib/components/favicon/FaviconSvg.svelte';
 	import type {
 		ContainerShape,
+		FaviconMarkMode,
 		FaviconProjectMeta,
 		MicroBadgeId,
 		PawRenderStyle,
-		ProjectColors
+		ProjectColors,
+		SiteMarkId
 	} from '#lib/data/faviconShowcase.ts';
 
 	interface Props {
 		projects: readonly FaviconProjectMeta[];
 		projectColors: Record<string, ProjectColors>;
 		projectBadges?: Record<string, MicroBadgeId>;
+		projectMarks?: Record<string, SiteMarkId>;
+		markMode?: FaviconMarkMode;
 		style: PawRenderStyle;
 		shape: ContainerShape;
 		useBadges: boolean;
@@ -26,6 +30,8 @@
 		projects,
 		projectColors,
 		projectBadges = {},
+		projectMarks = {},
+		markMode = 'paw',
 		style,
 		shape,
 		useBadges,
@@ -49,6 +55,11 @@
 	function getBadge(p: FaviconProjectMeta): MicroBadgeId {
 		if (!useBadges) return 'none';
 		return projectBadges[p.id] ?? p.defaultBadge;
+	}
+
+	function getMark(p: FaviconProjectMeta): SiteMarkId {
+		if (markMode === 'paw') return 'paw';
+		return projectMarks[p.id] ?? p.defaultMark;
 	}
 </script>
 
@@ -149,6 +160,7 @@
 										{shape}
 										colors={getColors(proj.id)}
 										badge={getBadge(proj)}
+										mark={getMark(proj)}
 										size={16}
 										decorative
 									/>
@@ -236,6 +248,7 @@
 											{shape}
 											colors={getColors(proj.id)}
 											badge={getBadge(proj)}
+											mark={getMark(proj)}
 											size={40}
 											decorative
 										/>

@@ -5,7 +5,9 @@
 		type ContainerShape,
 		type MicroBadgeId,
 		type PawRenderStyle,
-		type ProjectColors
+		type ProjectColors,
+		type SiteMarkId,
+		type SvgPrimitive
 	} from '#lib/data/faviconShowcase.ts';
 
 	interface Props {
@@ -13,6 +15,7 @@
 		shape: ContainerShape;
 		colors: ProjectColors;
 		badge?: MicroBadgeId;
+		mark?: SiteMarkId;
 		size?: number;
 		title?: string;
 		className?: string;
@@ -24,14 +27,65 @@
 		shape,
 		colors,
 		badge = 'none',
+		mark = 'paw',
 		size = 64,
 		title = 'Vet Crew Favicon',
 		className = '',
 		decorative = false
 	}: Props = $props();
 
-	let model = $derived(getFaviconSvgModel({ style, shape, colors, badge }));
+	let model = $derived(getFaviconSvgModel({ style, shape, colors, badge, mark }));
 </script>
+
+{#snippet renderPrimitive(glyph: SvgPrimitive)}
+	{#if glyph.tag === 'rect'}
+		<rect
+			x={glyph.x}
+			y={glyph.y}
+			width={glyph.width}
+			height={glyph.height}
+			rx={glyph.rx}
+			fill={glyph.fill}
+		/>
+	{:else if glyph.tag === 'path'}
+		<path
+			d={glyph.d}
+			fill={glyph.fill}
+			stroke={glyph.stroke}
+			stroke-width={glyph.strokeWidth}
+			stroke-linecap={glyph.strokeLinecap}
+			stroke-linejoin={glyph.strokeLinejoin}
+		/>
+	{:else if glyph.tag === 'circle'}
+		<circle
+			cx={glyph.cx}
+			cy={glyph.cy}
+			r={glyph.r}
+			fill={glyph.fill}
+			stroke={glyph.stroke}
+			stroke-width={glyph.strokeWidth}
+		/>
+	{:else if glyph.tag === 'ellipse'}
+		<ellipse
+			cx={glyph.cx}
+			cy={glyph.cy}
+			rx={glyph.rx}
+			ry={glyph.ry}
+			fill={glyph.fill}
+			stroke={glyph.stroke}
+			stroke-width={glyph.strokeWidth}
+		/>
+	{:else if glyph.tag === 'line'}
+		<line
+			x1={glyph.x1}
+			y1={glyph.y1}
+			x2={glyph.x2}
+			y2={glyph.y2}
+			stroke={glyph.stroke}
+			stroke-width={glyph.strokeWidth}
+		/>
+	{/if}
+{/snippet}
 
 <svg
 	xmlns="http://www.w3.org/2000/svg"
@@ -69,18 +123,26 @@
 		{/if}
 	{/if}
 
-	<g transform={model.pawTransform}>
-		{#each model.pawLayers as layer, i (`${layer.fillRule ?? 'solid'}-${i}`)}
-			<g fill={layer.toesFill} fill-rule={layer.fillRule}>
-				{#each layer.toes as d (d)}
-					<path {d} />
-				{/each}
-			</g>
-			<g transform={PAD_IN_PAW_TRANSFORM} fill={layer.padFill} fill-rule={layer.fillRule}>
-				<path d={layer.pad} />
-			</g>
-		{/each}
-	</g>
+	{#if model.siteMarkPrimitives.length > 0}
+		<g id="site-mark">
+			{#each model.siteMarkPrimitives as glyph, idx (`mark-${idx}`)}
+				{@render renderPrimitive(glyph)}
+			{/each}
+		</g>
+	{:else}
+		<g transform={model.pawTransform}>
+			{#each model.pawLayers as layer, i (`${layer.fillRule ?? 'solid'}-${i}`)}
+				<g fill={layer.toesFill} fill-rule={layer.fillRule}>
+					{#each layer.toes as d (d)}
+						<path {d} />
+					{/each}
+				</g>
+				<g transform={PAD_IN_PAW_TRANSFORM} fill={layer.padFill} fill-rule={layer.fillRule}>
+					<path d={layer.pad} />
+				</g>
+			{/each}
+		</g>
+	{/if}
 
 	{#if model.badgeCircle}
 		<g id="subbrand-badge">
@@ -93,52 +155,7 @@
 				stroke-width={model.badgeCircle.strokeWidth ?? 0}
 			/>
 			{#each model.badgeGlyphs as glyph, idx (`glyph-${idx}`)}
-				{#if glyph.tag === 'rect'}
-					<rect
-						x={glyph.x}
-						y={glyph.y}
-						width={glyph.width}
-						height={glyph.height}
-						rx={glyph.rx}
-						fill={glyph.fill}
-					/>
-				{:else if glyph.tag === 'path'}
-					<path
-						d={glyph.d}
-						fill={glyph.fill}
-						stroke={glyph.stroke}
-						stroke-width={glyph.strokeWidth}
-						stroke-linecap={glyph.strokeLinecap}
-					/>
-				{:else if glyph.tag === 'circle'}
-					<circle
-						cx={glyph.cx}
-						cy={glyph.cy}
-						r={glyph.r}
-						fill={glyph.fill}
-						stroke={glyph.stroke}
-						stroke-width={glyph.strokeWidth}
-					/>
-				{:else if glyph.tag === 'ellipse'}
-					<ellipse
-						cx={glyph.cx}
-						cy={glyph.cy}
-						rx={glyph.rx}
-						ry={glyph.ry}
-						fill={glyph.fill}
-						stroke={glyph.stroke}
-						stroke-width={glyph.strokeWidth}
-					/>
-				{:else if glyph.tag === 'line'}
-					<line
-						x1={glyph.x1}
-						y1={glyph.y1}
-						x2={glyph.x2}
-						y2={glyph.y2}
-						stroke={glyph.stroke}
-						stroke-width={glyph.strokeWidth}
-					/>
-				{/if}
+				{@render renderPrimitive(glyph)}
 			{/each}
 		</g>
 	{/if}

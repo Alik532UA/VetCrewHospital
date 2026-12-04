@@ -14,23 +14,28 @@
 		CONTAINER_SHAPE_CHOICES,
 		FAVICON_PRESETS,
 		FAVICON_PROJECTS,
+		MARK_MODE_CHOICES,
 		PAW_STYLE_CHOICES,
+		SITE_MARK_OPTIONS,
 		buildClientShowcaseVariants,
 		buildFaviconSvg,
 		type ContainerShape,
+		type FaviconMarkMode,
 		type MicroBadgeId,
 		type PawRenderStyle,
 		type PresetId,
 		type ProjectColors,
-		type ShowcaseVariantTemplate
+		type ShowcaseVariantTemplate,
+		type SiteMarkId
 	} from '#lib/data/faviconShowcase.ts';
 
 	let activeSection = $state<string>('browser-tabs');
 	let studioStage = $state<StageTheme>('checker');
-	let activePresetId = $state<PresetId>('brand-filled');
+	let activePresetId = $state<PresetId>('green-gold-icons');
 	let activeStyle = $state<PawRenderStyle>('solid');
-	let activeShape = $state<ContainerShape>('squircle');
+	let activeShape = $state<ContainerShape>('circle');
 	let useBadges = $state<boolean>(false);
+	let markMode = $state<FaviconMarkMode>('site-icon');
 
 	function clonePresetColors(presetId: PresetId): Record<string, ProjectColors> {
 		const preset = FAVICON_PRESETS.find((p) => p.id === presetId) ?? FAVICON_PRESETS[0]!;
@@ -49,9 +54,12 @@
 		return copy;
 	}
 
-	let projectColors = $state<Record<string, ProjectColors>>(clonePresetColors('brand-filled'));
+	let projectColors = $state<Record<string, ProjectColors>>(clonePresetColors('green-gold-icons'));
 	let projectBadges = $state<Record<string, MicroBadgeId>>(
 		Object.fromEntries(FAVICON_PROJECTS.map((p) => [p.id, p.defaultBadge]))
+	);
+	let projectMarks = $state<Record<string, SiteMarkId>>(
+		Object.fromEntries(FAVICON_PROJECTS.map((p) => [p.id, p.defaultMark]))
 	);
 	let matrixProjectId = $state<string>('vet-crew-hospital');
 	let selectedTabProjectId = $state<string>('vet-crew-hospital');
@@ -72,6 +80,7 @@
 		activeStyle = preset.recommendedStyle;
 		activeShape = preset.recommendedShape;
 		useBadges = preset.recommendedUseBadge;
+		markMode = preset.recommendedMarkMode;
 		projectColors = clonePresetColors(preset.id);
 	}
 
@@ -93,15 +102,26 @@
 		return projectBadges[id] ?? 'none';
 	}
 
+	function getMarkFor(id: string): SiteMarkId {
+		if (markMode === 'paw') return 'paw';
+		return projectMarks[id] ?? 'paw';
+	}
+
 	function updateColor(projectId: string, key: keyof ProjectColors, value: string) {
 		const prev = getColorsFor(projectId);
 		projectColors[projectId] = { ...prev, [key]: value };
+	}
+
+	function updateSiteIconColor(projectId: string, value: string) {
+		const prev = getColorsFor(projectId);
+		projectColors[projectId] = { ...prev, toes: value, pad: value };
 	}
 
 	function applyVariantToProject(variant: ShowcaseVariantTemplate) {
 		activeStyle = variant.style;
 		activeShape = variant.shape;
 		useBadges = variant.useDefaultBadge;
+		markMode = 'paw';
 		projectColors[matrixProjectId] = { ...variant.colors };
 	}
 
@@ -111,7 +131,8 @@
 				style: activeStyle,
 				shape: activeShape,
 				colors: getColorsFor(projectId),
-				badge: getBadgeFor(projectId)
+				badge: getBadgeFor(projectId),
+				mark: getMarkFor(projectId)
 			},
 			`${domain} Favicon`
 		);
@@ -124,7 +145,8 @@
 				style: activeStyle,
 				shape: activeShape,
 				colors: getColorsFor(projectId),
-				badge: getBadgeFor(projectId)
+				badge: getBadgeFor(projectId),
+				mark: getMarkFor(projectId)
 			},
 			`${domain} Favicon`
 		);
@@ -374,21 +396,83 @@
 						<div class="toolbar-controls-grid">
 							<div class="control-group">
 								<span class="toolbar-label">
-									{langStore.current === 'uk' ? 'Стиль лапи' : 'Paw Style'}
+									{langStore.current === 'uk' ? 'Головний знак' : 'Icon Subject'}
 								</span>
 								<div class="seg-group">
-									{#each PAW_STYLE_CHOICES as sc (sc.id)}
+									{#each MARK_MODE_CHOICES as mc (mc.id)}
 										<button
 											type="button"
 											class="seg-btn"
-											class:is-active={activeStyle === sc.id}
-											onclick={() => (activeStyle = sc.id)}
+											class:is-active={markMode === mc.id}
+											onclick={() => (markMode = mc.id)}
 										>
-											{langStore.current === 'uk' ? sc.labelUk : sc.labelEn}
+											{langStore.current === 'uk' ? mc.labelUk : mc.labelEn}
 										</button>
 									{/each}
 								</div>
 							</div>
+
+							{#if markMode === 'paw'}
+								<div class="control-group">
+									<span class="toolbar-label">
+										{langStore.current === 'uk' ? 'Стиль лапи' : 'Paw Style'}
+									</span>
+									<div class="seg-group">
+										{#each PAW_STYLE_CHOICES as sc (sc.id)}
+											<button
+												type="button"
+												class="seg-btn"
+												class:is-active={activeStyle === sc.id}
+												onclick={() => (activeStyle = sc.id)}
+											>
+												{langStore.current === 'uk' ? sc.labelUk : sc.labelEn}
+											</button>
+										{/each}
+									</div>
+								</div>
+							{:else}
+								<div class="control-group">
+									<span class="toolbar-label">
+										{langStore.current === 'uk'
+											? 'Варіанти Hospital та Emergency'
+											: 'Hospital & Emergency Options'}
+									</span>
+									<div class="seg-group">
+										<button
+											type="button"
+											class="seg-btn"
+											class:is-active={projectMarks['vet-crew-hospital'] === 'medical-cross'}
+											onclick={() => (projectMarks['vet-crew-hospital'] = 'medical-cross')}
+										>
+											{langStore.current === 'uk' ? 'Hospital: Хрест' : 'Hospital: Cross'}
+										</button>
+										<button
+											type="button"
+											class="seg-btn"
+											class:is-active={projectMarks['vet-crew-hospital'] === 'stethoscope'}
+											onclick={() => (projectMarks['vet-crew-hospital'] = 'stethoscope')}
+										>
+											{langStore.current === 'uk' ? 'Hospital: Стетоскоп' : 'Hospital: Stethoscope'}
+										</button>
+										<button
+											type="button"
+											class="seg-btn"
+											class:is-active={projectMarks['vet-crew-emergency'] === 'emergency-siren'}
+											onclick={() => (projectMarks['vet-crew-emergency'] = 'emergency-siren')}
+										>
+											{langStore.current === 'uk' ? 'Emergency: Маячок' : 'Emergency: Siren'}
+										</button>
+										<button
+											type="button"
+											class="seg-btn"
+											class:is-active={projectMarks['vet-crew-emergency'] === 'emergency-bolt'}
+											onclick={() => (projectMarks['vet-crew-emergency'] = 'emergency-bolt')}
+										>
+											{langStore.current === 'uk' ? 'Emergency: Блискавка' : 'Emergency: Bolt'}
+										</button>
+									</div>
+								</div>
+							{/if}
 
 							<div class="control-group">
 								<span class="toolbar-label">
@@ -438,6 +522,8 @@
 						projects={FAVICON_PROJECTS}
 						{projectColors}
 						{projectBadges}
+						{projectMarks}
+						{markMode}
 						style={activeStyle}
 						shape={activeShape}
 						{useBadges}
@@ -474,6 +560,7 @@
 						{#each FAVICON_PROJECTS as proj (proj.id)}
 							{@const cols = getColorsFor(proj.id)}
 							{@const badge = getBadgeFor(proj.id)}
+							{@const mark = getMarkFor(proj.id)}
 							<article class="project-studio-card" class:is-planned={proj.isPlanned}>
 								<div class="project-card-header">
 									<div class="proj-head-meta">
@@ -535,6 +622,7 @@
 												shape={activeShape}
 												colors={cols}
 												{badge}
+												{mark}
 												size={64}
 												title="{proj.domain} 64px"
 											/>
@@ -544,6 +632,7 @@
 													shape={activeShape}
 													colors={cols}
 													{badge}
+													{mark}
 													size={32}
 													decorative
 												/>
@@ -552,6 +641,7 @@
 													shape={activeShape}
 													colors={cols}
 													{badge}
+													{mark}
 													size={16}
 													decorative
 												/>
@@ -580,33 +670,62 @@
 											<code>{cols.bg}</code>
 										</label>
 									{/if}
-									<label class="color-chip-input">
-										<input
-											type="color"
-											value={cols.toes}
-											oninput={(e) => updateColor(proj.id, 'toes', e.currentTarget.value)}
-										/>
-										<span>{langStore.current === 'uk' ? 'Пальці' : 'Toes'}</span>
-										<code>{cols.toes}</code>
-									</label>
-									<label class="color-chip-input">
-										<input
-											type="color"
-											value={cols.pad}
-											oninput={(e) => updateColor(proj.id, 'pad', e.currentTarget.value)}
-										/>
-										<span>{langStore.current === 'uk' ? 'Подушка' : 'Pad'}</span>
-										<code>{cols.pad}</code>
-									</label>
-									{#if activeStyle === 'duotone-inner'}
+									{#if mark === 'paw'}
 										<label class="color-chip-input">
 											<input
 												type="color"
-												value={cols.innerFill}
-												oninput={(e) => updateColor(proj.id, 'innerFill', e.currentTarget.value)}
+												value={cols.toes}
+												oninput={(e) => updateColor(proj.id, 'toes', e.currentTarget.value)}
 											/>
-											<span>{langStore.current === 'uk' ? 'Середина' : 'Inner'}</span>
-											<code>{cols.innerFill}</code>
+											<span>{langStore.current === 'uk' ? 'Пальці' : 'Toes'}</span>
+											<code>{cols.toes}</code>
+										</label>
+										<label class="color-chip-input">
+											<input
+												type="color"
+												value={cols.pad}
+												oninput={(e) => updateColor(proj.id, 'pad', e.currentTarget.value)}
+											/>
+											<span>{langStore.current === 'uk' ? 'Подушка' : 'Pad'}</span>
+											<code>{cols.pad}</code>
+										</label>
+										{#if activeStyle === 'duotone-inner'}
+											<label class="color-chip-input">
+												<input
+													type="color"
+													value={cols.innerFill}
+													oninput={(e) => updateColor(proj.id, 'innerFill', e.currentTarget.value)}
+												/>
+												<span>{langStore.current === 'uk' ? 'Середина' : 'Inner'}</span>
+												<code>{cols.innerFill}</code>
+											</label>
+										{/if}
+									{:else}
+										<label class="color-chip-input">
+											<input
+												type="color"
+												value={cols.toes}
+												oninput={(e) => updateSiteIconColor(proj.id, e.currentTarget.value)}
+											/>
+											<span>{langStore.current === 'uk' ? 'Іконка' : 'Icon'}</span>
+											<code>{cols.toes}</code>
+										</label>
+									{/if}
+									{#if markMode === 'site-icon'}
+										<label class="color-chip-input color-chip-select">
+											<span>{langStore.current === 'uk' ? 'Символ' : 'Mark'}</span>
+											<select
+												value={projectMarks[proj.id] ?? proj.defaultMark}
+												onchange={(e) => {
+													projectMarks[proj.id] = e.currentTarget.value as SiteMarkId;
+												}}
+											>
+												{#each SITE_MARK_OPTIONS as opt (opt.id)}
+													<option value={opt.id}>
+														{langStore.current === 'uk' ? opt.labelUk : opt.labelEn}
+													</option>
+												{/each}
+											</select>
 										</label>
 									{/if}
 									{#if useBadges}

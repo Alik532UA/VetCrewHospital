@@ -6,11 +6,13 @@ import {
 	FAVICON_PROJECTS,
 	OUTLINE_PAD_PATH,
 	OUTLINE_TOE_PATHS,
+	SITE_MARK_OPTIONS,
 	SOLID_PAD_PATH,
 	SOLID_TOE_PATHS,
 	buildClientShowcaseVariants,
 	buildFaviconSvg,
-	getFaviconSvgModel
+	getFaviconSvgModel,
+	getSiteMarkPrimitives
 } from './faviconShowcase';
 
 describe('faviconShowcase data & unified SVG model', () => {
@@ -142,5 +144,58 @@ describe('faviconShowcase data & unified SVG model', () => {
 		});
 		expect(duotoneRing).toContain('fill="none" stroke=');
 		expect(duotoneRing).toContain(presetColors.innerFill);
+	});
+
+	it('includes green-gold-icons preset and valid per-site individual marks for all 7 projects', () => {
+		const greenGold = FAVICON_PRESETS.find((p) => p.id === 'green-gold-icons');
+		expect(greenGold).toBeDefined();
+		expect(greenGold?.recommendedMarkMode).toBe('site-icon');
+
+		const markIds = new Set(SITE_MARK_OPTIONS.map((o) => o.id));
+		for (const proj of FAVICON_PROJECTS) {
+			expect(markIds.has(proj.defaultMark)).toBe(true);
+			const palette = greenGold?.colors[proj.id];
+			expect(palette?.bg).toBe('#598F3A');
+			expect(palette?.toes).toBe('#FFB327');
+		}
+
+		const palette = greenGold!.colors['vet-crew-store']!;
+		const nonPawMarks = SITE_MARK_OPTIONS.map((o) => o.id).filter((id) => id !== 'paw');
+		for (const mark of nonPawMarks) {
+			expect(getSiteMarkPrimitives(mark, palette.toes, palette.bg).length).toBeGreaterThan(0);
+			const model = getFaviconSvgModel({
+				style: 'solid',
+				shape: 'squircle',
+				colors: palette,
+				badge: 'none',
+				mark
+			});
+			expect(model.pawLayers).toHaveLength(0);
+			expect(model.siteMarkPrimitives.length).toBeGreaterThan(0);
+
+			const svg = buildFaviconSvg({
+				style: 'solid',
+				shape: 'squircle',
+				colors: palette,
+				badge: 'none',
+				mark
+			});
+			expect(svg).toContain('id="site-mark"');
+			expect(svg).toContain(palette.bg);
+			expect(svg).toContain(palette.toes);
+		}
+
+		// House and Coin contain the 5-part miniature Vet Crew paw (4 toes + pad) + outer shape
+		expect(getSiteMarkPrimitives('house', palette.toes, palette.bg).length).toBe(6);
+		expect(getSiteMarkPrimitives('coin', palette.toes, palette.bg).length).toBe(7);
+
+		// Angular marks (bolt, tshirt, house, siren dome) use rounded line joins for uniform rounded corners
+		for (const angularMark of ['emergency-bolt', 'tshirt', 'house', 'emergency-siren'] as const) {
+			const primitives = getSiteMarkPrimitives(angularMark, palette.toes, palette.bg);
+			const roundedPaths = primitives.filter(
+				(p) => p.tag === 'path' && p.strokeLinejoin === 'round'
+			);
+			expect(roundedPaths.length).toBeGreaterThan(0);
+		}
 	});
 });
