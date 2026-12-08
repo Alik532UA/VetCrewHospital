@@ -51,7 +51,7 @@
 		"vitest": "^4.1.12"
 	},
 	"dependencies": {
-		"@lucide/svelte": "^1.86.0",
+		"@lucide/svelte": "^1.88.0",
 		"qrcode": "^1.5.4"
 	},
 	"imports": {
