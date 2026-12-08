@@ -452,6 +452,8 @@
 		return true;
 	}
 
+	let activePreset = $derived(currentPresets.find((p) => isPresetActive(p)) ?? null);
+
 	function getCurrentColor(group: TargetGroup): string {
 		switch (group) {
 			case 'bgCircle':
@@ -685,7 +687,7 @@
 	<div class="variant-bar">
 		<div class="variant-meta">
 			<span class="variant-label">
-				{langStore.current === 'uk' ? 'Версія логотипу:' : 'Logo Version:'}
+				{langStore.current === 'uk' ? 'Версія логотипу' : 'Logo Version'}
 			</span>
 		</div>
 		<div
@@ -959,12 +961,26 @@
 
 		<!-- Right: Element & Color Controls -->
 		<div class="controls-panel">
-			<!-- 0. Presets Mini-Preview Row (no text label) -->
+			<!-- 0. Presets Mini-Preview Row -->
 			<div
 				class="presets-bar"
 				role="group"
 				aria-label={langStore.current === 'uk' ? 'Швидкі шаблони' : 'Quick Presets'}
 			>
+				<div class="section-head">
+					<span class="control-title">
+						{langStore.current === 'uk' ? 'Швидкі шаблони' : 'Quick Presets'}
+					</span>
+					<span class="preset-active-badge">
+						{activePreset
+							? langStore.current === 'uk'
+								? activePreset.nameUk
+								: activePreset.nameEn
+							: langStore.current === 'uk'
+								? 'Власна палітра'
+								: 'Custom Palette'}
+					</span>
+				</div>
 				<div class="presets-list">
 					{#each currentPresets as p (p.id)}
 						{@const isActive = isPresetActive(p)}
@@ -1059,7 +1075,7 @@
 			<div class="control-row bg-toggle-row">
 				<div class="control-block">
 					<span class="control-title">
-						{langStore.current === 'uk' ? 'Форма підкладки:' : 'Background Style:'}
+						{langStore.current === 'uk' ? 'Форма підкладки' : 'Background Shape'}
 					</span>
 					<div class="toggle-pill-wrap">
 						<button
@@ -1140,100 +1156,110 @@
 				</div>
 
 				<div class="stage-toolbar">
-					<StageBgSwitcher bind:current={previewGrid} />
+					<StageBgSwitcher
+						bind:current={previewGrid}
+						layout="stacked"
+						showText={true}
+						surface="elevated"
+					/>
 				</div>
 			</div>
 
 			<!-- 2. Target Element Selector Tabs -->
-			<div class="element-tabs" class:element-tabs--three={activeVariant === 'vetcrew'}>
-				<button
-					type="button"
-					class="element-tab"
-					class:is-selected={activeGroup === 'bgCircle'}
-					class:is-disabled={bgShape === 'transparent'}
-					onclick={() => {
-						if (bgShape === 'transparent') setShape('circle');
-						selectGroup('bgCircle');
-					}}
-				>
-					<span
-						class="tab-indicator"
-						class:tab-indicator--solid={bgShape === 'solid'}
-						style:background-color={bgShape !== 'transparent' ? bgCircleColor : 'transparent'}
-					></span>
-					<div class="tab-text">
-						<span class="tab-name">
-							{langStore.current === 'uk'
-								? bgShape === 'solid'
-									? 'Суцільний фон'
-									: 'Коло основи'
-								: bgShape === 'solid'
-									? 'Solid Fill'
-									: 'Base Circle'}
-						</span>
-						<code class="tab-hex">
-							{bgShape !== 'transparent'
-								? bgCircleColor
-								: langStore.current === 'uk'
-									? 'Прозоре'
-									: 'None'}
-						</code>
-					</div>
-				</button>
-
-				<button
-					type="button"
-					class="element-tab"
-					class:is-selected={activeGroup === 'paw'}
-					onclick={() => selectGroup('paw')}
-				>
-					<span class="tab-indicator" style:background-color={pawColor}></span>
-					<div class="tab-text">
-						<span class="tab-name">{langStore.current === 'uk' ? 'Лапка' : 'Paw Print'}</span>
-						<code class="tab-hex">{pawColor}</code>
-					</div>
-				</button>
-
-				<button
-					type="button"
-					class="element-tab"
-					class:is-selected={activeGroup === 'vetCrew'}
-					onclick={() => selectGroup('vetCrew')}
-				>
-					<span class="tab-indicator" style:background-color={vetCrewColor}></span>
-					<div class="tab-text">
-						<span class="tab-name">VET CREW</span>
-						<code class="tab-hex">{vetCrewColor}</code>
-					</div>
-				</button>
-
-				{#if activeVariant === 'hospital'}
+			<div class="control-block">
+				<span class="control-title">
+					{langStore.current === 'uk' ? 'Кольори елементів' : 'Element Colors'}
+				</span>
+				<div class="element-tabs" class:element-tabs--three={activeVariant === 'vetcrew'}>
 					<button
 						type="button"
 						class="element-tab"
-						class:is-selected={activeGroup === 'hospital'}
-						onclick={() => selectGroup('hospital')}
+						class:is-selected={activeGroup === 'bgCircle'}
+						class:is-disabled={bgShape === 'transparent'}
+						onclick={() => {
+							if (bgShape === 'transparent') setShape('circle');
+							selectGroup('bgCircle');
+						}}
 					>
-						<span class="tab-indicator" style:background-color={hospitalColor}></span>
+						<span
+							class="tab-indicator"
+							class:tab-indicator--solid={bgShape === 'solid'}
+							style:background-color={bgShape !== 'transparent' ? bgCircleColor : 'transparent'}
+						></span>
 						<div class="tab-text">
-							<span class="tab-name">HOSPITAL</span>
-							<code class="tab-hex">{hospitalColor}</code>
+							<span class="tab-name">
+								{langStore.current === 'uk'
+									? bgShape === 'solid'
+										? 'Суцільний фон'
+										: 'Коло основи'
+									: bgShape === 'solid'
+										? 'Solid Fill'
+										: 'Base Circle'}
+							</span>
+							<code class="tab-hex">
+								{bgShape !== 'transparent'
+									? bgCircleColor
+									: langStore.current === 'uk'
+										? 'Прозоре'
+										: 'None'}
+							</code>
 						</div>
 					</button>
-				{:else if activeVariant === 'emergency'}
+
 					<button
 						type="button"
 						class="element-tab"
-						class:is-selected={activeGroup === 'emergency'}
-						onclick={() => selectGroup('emergency')}
+						class:is-selected={activeGroup === 'paw'}
+						onclick={() => selectGroup('paw')}
 					>
-						<span class="tab-indicator" style:background-color={emergencyColor}></span>
+						<span class="tab-indicator" style:background-color={pawColor}></span>
 						<div class="tab-text">
-							<span class="tab-name">EMERGENCY</span>
-							<code class="tab-hex">{emergencyColor}</code>
+							<span class="tab-name">{langStore.current === 'uk' ? 'Лапка' : 'Paw Print'}</span>
+							<code class="tab-hex">{pawColor}</code>
 						</div>
 					</button>
-				{/if}
+
+					<button
+						type="button"
+						class="element-tab"
+						class:is-selected={activeGroup === 'vetCrew'}
+						onclick={() => selectGroup('vetCrew')}
+					>
+						<span class="tab-indicator" style:background-color={vetCrewColor}></span>
+						<div class="tab-text">
+							<span class="tab-name">VET CREW</span>
+							<code class="tab-hex">{vetCrewColor}</code>
+						</div>
+					</button>
+
+					{#if activeVariant === 'hospital'}
+						<button
+							type="button"
+							class="element-tab"
+							class:is-selected={activeGroup === 'hospital'}
+							onclick={() => selectGroup('hospital')}
+						>
+							<span class="tab-indicator" style:background-color={hospitalColor}></span>
+							<div class="tab-text">
+								<span class="tab-name">HOSPITAL</span>
+								<code class="tab-hex">{hospitalColor}</code>
+							</div>
+						</button>
+					{:else if activeVariant === 'emergency'}
+						<button
+							type="button"
+							class="element-tab"
+							class:is-selected={activeGroup === 'emergency'}
+							onclick={() => selectGroup('emergency')}
+						>
+							<span class="tab-indicator" style:background-color={emergencyColor}></span>
+							<div class="tab-text">
+								<span class="tab-name">EMERGENCY</span>
+								<code class="tab-hex">{emergencyColor}</code>
+							</div>
+						</button>
+					{/if}
+				</div>
 			</div>
 		</div>
 	</div>
@@ -1280,11 +1306,11 @@
 	.variant-toggle-pills {
 		display: inline-flex;
 		align-items: center;
-		padding: 4px;
-		background: var(--panel-bg);
-		border-radius: 12px;
+		padding: 3px;
+		background: var(--studio-pill-track-bg, var(--bg-secondary));
+		border-radius: 10px;
 		border: 1px solid var(--border);
-		gap: 4px;
+		gap: 3px;
 		flex-wrap: wrap;
 	}
 
@@ -1292,59 +1318,80 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		padding: 0.45rem 0.95rem;
-		border-radius: 9px;
+		padding: 0.45rem 0.9rem;
+		border-radius: 7px;
 		font-size: 0.82rem;
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--fg-secondary);
 		background: transparent;
 		border: 1px solid transparent;
 		cursor: pointer;
-		transition: all 0.2s ease;
+		transition: all 0.18s ease;
 		white-space: nowrap;
 	}
 
-	.variant-pill:hover {
+	.variant-pill:hover:not(.is-active) {
 		color: var(--fg-primary);
-		background: rgba(89, 143, 58, 0.08);
+		background: var(--studio-pill-hover-bg, rgba(89, 143, 58, 0.08));
 	}
 
 	.variant-pill.is-active {
-		background: var(--brand-emerald, #13371b);
-		color: #ffffff;
-		border-color: var(--brand-emerald, #13371b);
-		box-shadow: 0 2px 8px rgba(19, 55, 27, 0.22);
-	}
-
-	:global(.dark) .variant-pill.is-active {
-		background: var(--brand-gold, #ffb327);
-		color: #101e14;
-		border-color: var(--brand-gold, #ffb327);
-		box-shadow: 0 2px 8px rgba(255, 179, 39, 0.25);
+		background: var(--studio-pill-active-bg, #ffffff);
+		color: var(--studio-pill-active-fg, #13371b);
+		border-color: transparent;
+		font-weight: 700;
+		box-shadow: var(--studio-pill-active-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
 	}
 
 	.variant-badge {
 		font-size: 0.68rem;
 		padding: 0.12rem 0.4rem;
 		border-radius: 6px;
-		background: rgba(0, 0, 0, 0.08);
+		background: rgba(0, 0, 0, 0.06);
 		color: inherit;
 		font-weight: 600;
 		letter-spacing: 0.02em;
 	}
 
 	.variant-pill.is-active .variant-badge {
-		background: rgba(255, 255, 255, 0.22);
+		background: rgba(19, 55, 27, 0.1);
 	}
 
-	:global(.dark) .variant-pill.is-active .variant-badge {
-		background: rgba(16, 30, 20, 0.18);
+	:global(.dark) .variant-pill.is-active .variant-badge,
+	:global([data-theme='dark']) .variant-pill.is-active .variant-badge {
+		background: rgba(147, 200, 74, 0.16);
 	}
 
 	/* PRESETS BAR (inside controls-panel) */
 	.presets-bar {
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
 		padding-bottom: 1.15rem;
 		border-bottom: 1px solid var(--border);
+	}
+
+	.section-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
+
+	.preset-active-badge {
+		font-size: 0.72rem;
+		font-weight: 600;
+		color: var(--brand-emerald, #13371b);
+		background: rgba(89, 143, 58, 0.12);
+		padding: 0.15rem 0.55rem;
+		border-radius: 999px;
+		white-space: nowrap;
+	}
+
+	:global(.dark) .preset-active-badge {
+		color: var(--brand-gold, #ffb327);
+		background: rgba(255, 179, 39, 0.14);
 	}
 
 	.presets-list {
@@ -1387,19 +1434,14 @@
 		background: #1c261f;
 	}
 
-	.preset-chip:hover {
-		border-color: var(--brand-leaf);
+	.preset-chip:hover:not(.is-active) {
+		border-color: var(--border-hover, rgba(89, 143, 58, 0.45));
 		transform: translateY(-1px);
 	}
 
 	.preset-chip.is-active {
-		border-color: var(--brand-leaf);
-		box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-leaf) 28%, transparent);
-	}
-
-	:global(.dark) .preset-chip.is-active {
-		border-color: var(--brand-gold, #ffb327);
-		box-shadow: 0 0 0 2px rgba(255, 179, 39, 0.3);
+		border-color: var(--studio-choice-active-border, var(--brand-leaf));
+		box-shadow: var(--studio-choice-active-ring);
 	}
 
 	/* WORKSPACE */
@@ -1429,10 +1471,8 @@
 	}
 
 	.stage-toolbar {
-		display: flex;
-		align-items: center;
-		justify-content: flex-start;
-		gap: 0.5rem;
+		width: 100%;
+		min-width: 0;
 	}
 
 	.stage-actions {
@@ -1525,49 +1565,62 @@
 	/* TOGGLE ROW */
 	.control-row {
 		display: flex;
-		align-items: center;
-		justify-content: space-between;
+		flex-direction: column;
+		align-items: stretch;
 		gap: 1rem;
 		padding-bottom: 1.25rem;
 		border-bottom: 1px solid var(--border);
-		flex-wrap: wrap;
 	}
 
 	.control-block {
 		display: flex;
 		flex-direction: column;
 		gap: 0.45rem;
+		width: 100%;
+		min-width: 0;
 	}
 
 	.control-title {
-		font-size: 0.95rem;
+		font-size: 0.78rem;
 		font-weight: 700;
-		color: var(--fg-primary);
+		color: var(--fg-secondary);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
 	}
 
 	.toggle-pill-wrap {
-		display: inline-flex;
-		align-items: center;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 3px;
 		padding: 3px;
-		background: var(--bg-secondary);
+		background: var(--studio-pill-track-bg, var(--bg-secondary));
 		border-radius: 10px;
 		border: 1px solid var(--border);
-		max-width: 100%;
+		width: 100%;
+		box-sizing: border-box;
 	}
 
 	.pill-btn {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.35rem;
-		padding: 0.45rem 0.85rem;
-		border-radius: 8px;
-		font-size: 0.82rem;
-		font-weight: 700;
+		justify-content: center;
+		gap: 0.38rem;
+		padding: 0.48rem 0.65rem;
+		border-radius: 7px;
+		font-size: 0.8rem;
+		font-weight: 600;
 		color: var(--fg-secondary);
 		background: transparent;
+		border: 1px solid transparent;
 		cursor: pointer;
 		white-space: nowrap;
-		transition: all 0.15s ease;
+		min-width: 0;
+		transition: all 0.18s ease;
+	}
+
+	.pill-btn:hover:not(.is-active) {
+		color: var(--fg-primary);
+		background: var(--studio-pill-hover-bg, rgba(89, 143, 58, 0.08));
 	}
 
 	.pill-icon {
@@ -1575,22 +1628,19 @@
 		vertical-align: middle;
 		flex-shrink: 0;
 		opacity: 0.75;
-		transition: all 0.15s ease;
+		transition: all 0.18s ease;
 	}
 
 	.pill-btn.is-active {
-		background: var(--panel-bg);
-		color: var(--fg-primary);
-		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+		background: var(--studio-pill-active-bg, #ffffff);
+		color: var(--studio-pill-active-fg, #13371b);
+		font-weight: 700;
+		box-shadow: var(--studio-pill-active-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
 	}
 
 	.pill-btn.is-active .pill-icon {
-		color: var(--brand-emerald, #13371b);
+		color: var(--studio-pill-active-fg, #13371b);
 		opacity: 1;
-	}
-
-	:global(.dark) .pill-btn.is-active .pill-icon {
-		color: var(--brand-gold, #ffb327);
 	}
 
 	/* ELEMENT TABS */
@@ -1622,10 +1672,15 @@
 		min-width: 0;
 	}
 
+	.element-tab:hover:not(.is-selected):not(.is-disabled) {
+		border-color: var(--border-hover, rgba(89, 143, 58, 0.45));
+		transform: translateY(-1px);
+	}
+
 	.element-tab.is-selected {
-		border-color: var(--brand-leaf);
+		border-color: var(--studio-choice-active-border, var(--brand-leaf));
 		background: var(--panel-bg);
-		box-shadow: 0 4px 16px rgba(89, 143, 58, 0.12);
+		box-shadow: var(--studio-choice-active-ring);
 	}
 
 	.element-tab.is-disabled {

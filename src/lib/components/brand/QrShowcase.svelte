@@ -1365,10 +1365,10 @@
 
 	.toggle-pill-wrap {
 		display: flex;
-		gap: 0.4rem;
-		background: var(--panel-bg);
-		padding: 0.35rem;
-		border-radius: 12px;
+		gap: 3px;
+		background: var(--studio-pill-track-bg, var(--bg-secondary));
+		padding: 3px;
+		border-radius: 10px;
 		border: 1px solid var(--border);
 	}
 
@@ -1376,33 +1376,28 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		padding: 0.5rem 0.95rem;
+		padding: 0.48rem 0.9rem;
 		border: 1px solid transparent;
-		border-radius: 8px;
+		border-radius: 7px;
 		background: transparent;
 		color: var(--fg-secondary);
-		font-size: 0.84rem;
+		font-size: 0.82rem;
 		font-weight: 600;
 		cursor: pointer;
-		transition: all 0.2s ease;
+		transition: all 0.18s ease;
 	}
 
-	.pill-btn:hover {
+	.pill-btn:hover:not(.is-active) {
 		color: var(--fg-primary);
-		background: var(--bg-secondary);
+		background: var(--studio-pill-hover-bg, rgba(89, 143, 58, 0.08));
 	}
 
 	.pill-btn.is-active {
-		background: var(--panel-bg);
-		color: var(--brand-emerald);
-		border-color: var(--brand-leaf);
-		box-shadow: 0 2px 8px rgba(89, 143, 58, 0.18);
-	}
-
-	:global(.dark) .pill-btn.is-active {
-		color: var(--brand-gold);
-		border-color: var(--brand-gold);
-		box-shadow: 0 2px 8px rgba(255, 179, 39, 0.15);
+		background: var(--studio-pill-active-bg, #ffffff);
+		color: var(--studio-pill-active-fg, #13371b);
+		font-weight: 700;
+		border-color: transparent;
+		box-shadow: var(--studio-pill-active-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
 	}
 
 	.pill-icon {
@@ -1980,38 +1975,37 @@
 	}
 
 	.subvariant-pills {
-		display: flex;
+		display: inline-flex;
 		flex-wrap: wrap;
-		gap: 0.3rem;
+		gap: 3px;
+		padding: 3px;
+		background: var(--studio-pill-track-bg, var(--bg-secondary));
+		border: 1px solid var(--border);
+		border-radius: 9px;
 	}
 
 	.sub-pill {
 		padding: 0.25rem 0.55rem;
 		border-radius: 6px;
-		border: 1px solid var(--border);
-		background: var(--bg-secondary);
+		border: 1px solid transparent;
+		background: transparent;
 		color: var(--fg-secondary);
 		font-size: 0.72rem;
 		font-weight: 600;
 		cursor: pointer;
-		transition: all 0.16s ease;
+		transition: all 0.18s ease;
 	}
 
-	.sub-pill:hover {
+	.sub-pill:hover:not(.is-active) {
 		color: var(--fg-primary);
-		border-color: var(--border-hover);
+		background: var(--studio-pill-hover-bg, rgba(89, 143, 58, 0.08));
 	}
 
 	.sub-pill.is-active {
-		background: var(--brand-emerald, #13371b);
-		color: #ffffff;
-		border-color: var(--brand-emerald, #13371b);
-	}
-
-	:global(.dark) .sub-pill.is-active {
-		background: var(--brand-emerald, #13371b);
-		color: #ffffff;
-		border-color: var(--brand-leaf, #598f3a);
+		background: var(--studio-pill-active-bg, #ffffff);
+		color: var(--studio-pill-active-fg, #13371b);
+		font-weight: 700;
+		box-shadow: var(--studio-pill-active-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
 	}
 
 	/* ACTIONS */

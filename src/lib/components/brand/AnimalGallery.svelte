@@ -828,9 +828,9 @@
 		display: inline-flex;
 		align-items: center;
 		padding: 3px;
-		background: var(--panel-bg);
+		background: var(--studio-pill-track-bg, var(--bg-secondary));
 		border: 1px solid var(--border);
-		border-radius: 999px;
+		border-radius: 10px;
 		gap: 3px;
 	}
 
@@ -844,31 +844,32 @@
 		color: var(--fg-secondary);
 		background: transparent;
 		border: none;
-		border-radius: 999px;
+		border-radius: 7px;
 		cursor: pointer;
 		transition: all 0.18s ease;
 		white-space: nowrap;
 	}
 
-	.style-toggle-btn:hover {
+	.style-toggle-btn:hover:not(.is-active) {
 		color: var(--fg-primary);
+		background: var(--studio-pill-hover-bg, rgba(89, 143, 58, 0.08));
 	}
 
 	.style-toggle-btn.is-active {
-		background: var(--brand-leaf);
-		color: #ffffff;
-		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
-	}
-
-	:global([data-theme='dark']) .style-toggle-btn.is-active {
-		background: var(--brand-gold);
-		color: #13371b;
+		background: var(--studio-pill-active-bg, #ffffff);
+		color: var(--studio-pill-active-fg, #13371b);
+		font-weight: 700;
+		box-shadow: var(--studio-pill-active-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
 	}
 
 	.category-chips {
-		display: flex;
+		display: inline-flex;
 		align-items: center;
-		gap: 0.4rem;
+		gap: 3px;
+		padding: 3px;
+		background: var(--studio-pill-track-bg, var(--bg-secondary));
+		border: 1px solid var(--border);
+		border-radius: 10px;
 		flex-wrap: wrap;
 	}
 
@@ -876,32 +877,28 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.45rem;
-		padding: 0.35rem 0.75rem;
-		border-radius: 20px;
-		background: var(--panel-bg);
-		border: 1px solid var(--border);
+		padding: 0.35rem 0.7rem;
+		border-radius: 7px;
+		background: transparent;
+		border: 1px solid transparent;
 		color: var(--fg-secondary);
 		font-size: 0.78rem;
 		font-weight: 600;
 		cursor: pointer;
-		transition: all 0.2s ease;
+		transition: all 0.18s ease;
 	}
 
-	.filter-chip:hover {
-		border-color: var(--border-hover);
+	.filter-chip:hover:not(.is-active) {
+		background: var(--studio-pill-hover-bg, rgba(89, 143, 58, 0.08));
 		color: var(--fg-primary);
 	}
 
 	.filter-chip.is-active {
-		border-color: var(--brand-leaf);
-		background: rgba(89, 143, 58, 0.14);
-		color: var(--brand-leaf);
-	}
-
-	:global([data-theme='dark']) .filter-chip.is-active {
-		border-color: var(--brand-gold);
-		background: rgba(255, 179, 39, 0.15);
-		color: var(--brand-gold);
+		border-color: transparent;
+		background: var(--studio-pill-active-bg, #ffffff);
+		color: var(--studio-pill-active-fg, #13371b);
+		font-weight: 700;
+		box-shadow: var(--studio-pill-active-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
 	}
 
 	.chip-count {

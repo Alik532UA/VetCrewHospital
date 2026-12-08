@@ -445,10 +445,10 @@
 	/* Category Filter Tabs */
 	.category-tabs {
 		display: flex;
-		gap: 0.35rem;
-		background: var(--bg-secondary);
-		padding: 0.25rem;
-		border-radius: 8px;
+		gap: 3px;
+		background: var(--studio-pill-track-bg, var(--bg-secondary));
+		padding: 3px;
+		border-radius: 9px;
 		border: 1px solid var(--border);
 	}
 
@@ -457,24 +457,26 @@
 		background: transparent;
 		border: none;
 		color: var(--fg-secondary);
-		font-size: 0.7rem;
+		font-size: 0.72rem;
 		font-weight: 600;
-		padding: 0.3rem 0.4rem;
+		padding: 0.32rem 0.4rem;
 		border-radius: 6px;
 		cursor: pointer;
-		transition: all 0.15s;
+		transition: all 0.18s ease;
 		white-space: nowrap;
 		text-align: center;
 	}
 
-	.cat-tab-btn:hover {
+	.cat-tab-btn:hover:not(.is-active) {
 		color: var(--fg-primary);
+		background: var(--studio-pill-hover-bg, rgba(89, 143, 58, 0.08));
 	}
 
 	.cat-tab-btn.is-active {
-		background: var(--brand-leaf, #598f3a);
-		color: #ffffff;
-		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+		background: var(--studio-pill-active-bg, #ffffff);
+		color: var(--studio-pill-active-fg, #13371b);
+		font-weight: 700;
+		box-shadow: var(--studio-pill-active-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
 	}
 
 	/* Gallery Grid */
@@ -535,9 +537,9 @@
 	}
 
 	.shape-tile-btn.is-selected {
-		border-color: var(--brand-leaf, #598f3a);
-		background: rgba(89, 143, 58, 0.16);
-		box-shadow: 0 0 0 1px var(--brand-leaf, #598f3a);
+		border-color: var(--studio-choice-active-border, var(--brand-leaf, #598f3a));
+		background: var(--panel-bg);
+		box-shadow: var(--studio-choice-active-ring, 0 0 0 2px rgba(89, 143, 58, 0.24));
 	}
 
 	.tile-preview-stage {

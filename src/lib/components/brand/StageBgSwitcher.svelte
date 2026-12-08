@@ -19,13 +19,19 @@
 		label?: boolean;
 		compact?: boolean;
 		mode?: 'standard' | 'oracal';
+		layout?: 'inline' | 'stacked';
+		showText?: boolean;
+		surface?: 'emerald' | 'elevated';
 	}
 
 	let {
 		current = $bindable('checker'),
 		label = true,
 		compact = false,
-		mode = 'standard'
+		mode = 'standard',
+		layout = 'inline',
+		showText = false,
+		surface = 'emerald'
 	}: Props = $props();
 
 	interface StageThemeItem {
@@ -169,12 +175,21 @@
 	class="bg-switch-group"
 	class:is-compact={compact}
 	class:is-oracal-mode={mode === 'oracal'}
+	class:is-stacked={layout === 'stacked'}
+	class:is-elevated={surface === 'elevated'}
+	class:has-text={showText}
 	role="group"
 	aria-label={langStore.current === 'uk' ? 'Тло прев’ю' : 'Preview background'}
 >
 	{#if label}
 		<span class="bg-switch-label">
-			{langStore.current === 'uk' ? 'Тло прев’ю:' : 'Preview Bg:'}
+			{langStore.current === 'uk'
+				? layout === 'stacked'
+					? 'Тло прев’ю'
+					: 'Тло прев’ю:'
+				: layout === 'stacked'
+					? 'Preview Background'
+					: 'Preview Bg:'}
 		</span>
 	{/if}
 
@@ -250,6 +265,9 @@
 						<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
 					</svg>
 				{/if}
+				{#if showText}
+					<span class="theme-btn-text">{langStore.current === 'uk' ? t.labelUk : t.labelEn}</span>
+				{/if}
 			</button>
 		{/each}
 	</div>
@@ -265,12 +283,25 @@
 		min-width: 0;
 	}
 
+	.bg-switch-group.is-stacked {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.45rem;
+		width: 100%;
+	}
+
 	.bg-switch-label {
 		font-size: 0.78rem;
 		font-weight: 700;
 		color: var(--fg-secondary);
 		white-space: nowrap;
 		letter-spacing: 0.02em;
+	}
+
+	.is-stacked .bg-switch-label {
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
 	}
 
 	.bg-switch-track {
@@ -284,6 +315,17 @@
 		flex-wrap: wrap;
 		max-width: 100%;
 		min-width: 0;
+	}
+
+	.is-stacked .bg-switch-track {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 3px;
+		padding: 3px;
+		background: var(--studio-pill-track-bg, var(--bg-secondary));
+		border-radius: 10px;
+		width: 100%;
+		box-sizing: border-box;
 	}
 
 	.theme-btn {
@@ -302,6 +344,23 @@
 		flex-shrink: 0;
 	}
 
+	.has-text .theme-btn {
+		width: 100%;
+		height: auto;
+		min-width: 0;
+		padding: 0.48rem 0.5rem;
+		gap: 0.35rem;
+		border-radius: 7px;
+		font-size: 0.8rem;
+		font-weight: 700;
+	}
+
+	.theme-btn-text {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
 	.is-compact .theme-btn {
 		width: 26px;
 		height: 26px;
@@ -313,6 +372,12 @@
 		border-color: var(--border-hover);
 	}
 
+	.is-elevated .theme-btn:hover:not(.is-active) {
+		color: var(--fg-primary);
+		background: var(--studio-pill-hover-bg, rgba(89, 143, 58, 0.08));
+		border-color: transparent;
+	}
+
 	.theme-btn.is-active {
 		background: var(--brand-emerald, #13371b);
 		color: #ffffff;
@@ -320,11 +385,33 @@
 		box-shadow: 0 2px 6px rgba(19, 55, 27, 0.25);
 	}
 
+	.is-elevated .theme-btn.is-active {
+		background: var(--studio-pill-active-bg, var(--panel-bg));
+		color: var(--studio-pill-active-fg, #13371b);
+		border-color: transparent;
+		box-shadow: var(--studio-pill-active-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
+	}
+
+	.is-elevated .theme-btn.is-active svg {
+		color: var(--studio-pill-active-fg, #13371b);
+	}
+
 	:global([data-theme='dark']) .theme-btn.is-active {
 		background: var(--brand-gold, #ffb327);
 		color: #101e14;
 		border-color: var(--brand-gold, #ffb327);
 		box-shadow: 0 2px 6px rgba(255, 179, 39, 0.25);
+	}
+
+	:global([data-theme='dark']) .is-elevated .theme-btn.is-active {
+		background: var(--studio-pill-active-bg, #1e3a24);
+		color: var(--studio-pill-active-fg, #93c84a);
+		border-color: transparent;
+		box-shadow: var(--studio-pill-active-shadow, 0 1px 4px rgba(0, 0, 0, 0.4));
+	}
+
+	:global([data-theme='dark']) .is-elevated .theme-btn.is-active svg {
+		color: var(--studio-pill-active-fg, #93c84a);
 	}
 
 	.swatch-emerald {
@@ -371,8 +458,18 @@
 		box-shadow: 0 0 0 1px #ffffff;
 	}
 
+	.is-elevated .theme-btn.is-active .swatch-emerald {
+		border-color: #598f3a;
+		box-shadow: 0 0 0 2px rgba(89, 143, 58, 0.28);
+	}
+
 	:global([data-theme='dark']) .theme-btn.is-active .swatch-emerald {
 		border-color: #101e14;
 		box-shadow: 0 0 0 1px #101e14;
+	}
+
+	:global([data-theme='dark']) .is-elevated .theme-btn.is-active .swatch-emerald {
+		border-color: var(--brand-gold, #ffb327);
+		box-shadow: 0 0 0 2px rgba(255, 179, 39, 0.28);
 	}
 </style>

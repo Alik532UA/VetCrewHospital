@@ -414,31 +414,16 @@
 		transition: all 0.18s ease;
 	}
 
-	.test-font-btn:hover {
-		color: var(--brand-leaf, #598f3a);
-		border-color: var(--brand-leaf, #598f3a);
-		background: rgba(89, 143, 58, 0.08);
-		transform: translateY(-1px);
+	.test-font-btn:hover:not(.is-active) {
+		color: var(--fg-primary);
+		background: var(--studio-pill-hover-bg, rgba(89, 143, 58, 0.08));
 	}
 
 	.test-font-btn.is-active {
-		background: var(--brand-leaf, #598f3a);
-		color: #ffffff;
-		border-color: var(--brand-leaf, #598f3a);
-		box-shadow: 0 2px 6px rgba(89, 143, 58, 0.25);
-	}
-
-	:global([data-theme='dark']) .test-font-btn:hover {
-		color: var(--brand-gold, #ffb327);
-		border-color: var(--brand-gold, #ffb327);
-		background: rgba(255, 179, 39, 0.08);
-	}
-
-	:global([data-theme='dark']) .test-font-btn.is-active {
-		background: var(--brand-gold, #ffb327);
-		color: #101e14;
-		border-color: var(--brand-gold, #ffb327);
-		box-shadow: 0 2px 6px rgba(255, 179, 39, 0.25);
+		background: var(--studio-pill-active-bg, #ffffff);
+		color: var(--studio-pill-active-fg, #13371b);
+		border-color: var(--border);
+		box-shadow: var(--studio-pill-active-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
 	}
 
 	.download-font-btn {
@@ -504,11 +489,11 @@
 	.tester-font-tabs {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.35rem;
+		gap: 3px;
 		padding: 3px;
-		background: var(--bg-secondary);
+		background: var(--studio-pill-track-bg, var(--bg-secondary));
 		border: 1px solid var(--border);
-		border-radius: 12px;
+		border-radius: 10px;
 		flex-wrap: wrap;
 	}
 
@@ -516,32 +501,28 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.45rem;
-		padding: 0.45rem 0.85rem;
-		border-radius: 9px;
+		padding: 0.42rem 0.85rem;
+		border-radius: 7px;
 		font-size: 0.82rem;
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--fg-secondary);
 		background: transparent;
 		border: 1px solid transparent;
 		cursor: pointer;
-		transition: all 0.15s ease;
+		transition: all 0.18s ease;
 	}
 
-	.tester-tab:hover {
+	.tester-tab:hover:not(.is-active) {
 		color: var(--fg-primary);
+		background: var(--studio-pill-hover-bg, rgba(89, 143, 58, 0.08));
 	}
 
 	.tester-tab.is-active {
-		background: var(--panel-bg);
-		color: var(--brand-leaf, #598f3a);
-		border-color: var(--border);
-		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-	}
-
-	:global([data-theme='dark']) .tester-tab.is-active {
-		background: var(--bg-primary);
-		color: var(--brand-gold, #ffb327);
-		border-color: rgba(255, 179, 39, 0.35);
+		background: var(--studio-pill-active-bg, #ffffff);
+		color: var(--studio-pill-active-fg, #13371b);
+		font-weight: 700;
+		border-color: transparent;
+		box-shadow: var(--studio-pill-active-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
 	}
 
 	.tab-font-indicator {
@@ -565,15 +546,15 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 3px;
-		padding: 2px;
-		background: var(--bg-secondary);
+		padding: 3px;
+		background: var(--studio-pill-track-bg, var(--bg-secondary));
 		border: 1px solid var(--border);
-		border-radius: 8px;
+		border-radius: 9px;
 	}
 
 	.size-preset-btn {
 		font-size: 0.72rem;
-		font-weight: 700;
+		font-weight: 600;
 		font-variant-numeric: tabular-nums;
 		padding: 0.25rem 0.5rem;
 		border-radius: 6px;
@@ -581,22 +562,19 @@
 		background: transparent;
 		color: var(--fg-secondary);
 		cursor: pointer;
-		transition: all 0.15s ease;
+		transition: all 0.18s ease;
 	}
 
-	.size-preset-btn:hover {
+	.size-preset-btn:hover:not(.is-active) {
 		color: var(--fg-primary);
+		background: var(--studio-pill-hover-bg, rgba(89, 143, 58, 0.08));
 	}
 
 	.size-preset-btn.is-active {
-		background: var(--panel-bg);
-		color: var(--brand-leaf, #598f3a);
-		font-weight: 800;
-		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-	}
-
-	:global([data-theme='dark']) .size-preset-btn.is-active {
-		color: var(--brand-gold, #ffb327);
+		background: var(--studio-pill-active-bg, #ffffff);
+		color: var(--studio-pill-active-fg, #13371b);
+		font-weight: 700;
+		box-shadow: var(--studio-pill-active-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
 	}
 
 	.size-slider-wrap {

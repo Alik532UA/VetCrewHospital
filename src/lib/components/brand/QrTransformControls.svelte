@@ -486,15 +486,16 @@
 		font-size: 0.65rem;
 	}
 
-	.angle-step-btn:hover {
+	.angle-step-btn:hover:not(.is-active) {
 		color: var(--fg-primary);
-		background: var(--bg-secondary);
+		background: var(--studio-pill-hover-bg, rgba(89, 143, 58, 0.08));
 	}
 
 	.angle-step-btn.is-active {
-		background: var(--brand-leaf, #598f3a);
-		color: #ffffff;
-		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+		background: var(--studio-pill-active-bg, #ffffff);
+		color: var(--studio-pill-active-fg, #13371b);
+		font-weight: 700;
+		box-shadow: var(--studio-pill-active-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
 	}
 
 	.flip-btn {
@@ -790,33 +791,37 @@
 	.quick-pills-cluster {
 		display: inline-flex;
 		gap: 2px;
+		padding: 2px;
+		background: var(--studio-pill-track-bg, var(--bg-secondary));
+		border: 1px solid var(--border);
+		border-radius: 6px;
 		flex-shrink: 0;
 	}
 
 	.quick-micro-pill {
-		background: var(--bg-secondary);
-		border: 1px solid var(--border);
+		background: transparent;
+		border: 1px solid transparent;
 		border-radius: 4px;
 		color: var(--fg-secondary);
 		font-size: 0.61rem;
 		font-weight: 600;
-		padding: 0.1rem 0.28rem;
+		padding: 0.12rem 0.3rem;
 		cursor: pointer;
 		line-height: 1;
-		transition: all 0.12s ease;
+		transition: all 0.15s ease;
 		white-space: nowrap;
 	}
 
-	.quick-micro-pill:hover {
-		background: var(--panel-bg);
-		border-color: var(--border-hover);
+	.quick-micro-pill:hover:not(.is-active) {
+		background: var(--studio-pill-hover-bg, rgba(89, 143, 58, 0.08));
 		color: var(--fg-primary);
 	}
 
 	.quick-micro-pill.is-active {
-		background: var(--brand-leaf, #598f3a);
-		border-color: var(--brand-leaf, #598f3a);
-		color: #ffffff;
+		background: var(--studio-pill-active-bg, #ffffff);
+		color: var(--studio-pill-active-fg, #13371b);
+		font-weight: 700;
+		box-shadow: var(--studio-pill-active-shadow, 0 1px 3px rgba(0, 0, 0, 0.1));
 	}
 
 	.center-reset-btn {
