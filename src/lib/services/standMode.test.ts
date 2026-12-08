@@ -121,7 +121,7 @@ describe('standMode service', () => {
 		expect(standMode.mode).toBe('messengers');
 	});
 
-	it('handleContactClick у режимі adaptive перехоплює лише telegram на ПК, а решту каналів пропускає напряму', async () => {
+	it('handleContactClick у режимі adaptive перехоплює лише phone на ПК, а решту каналів пропускає напряму', async () => {
 		const { standMode } = await import('./standMode.svelte');
 		expect(standMode.mode).toBe('adaptive');
 
@@ -131,36 +131,36 @@ describe('standMode service', () => {
 				stopPropagation: vi.fn()
 			}) as unknown as MouseEvent;
 
-		for (const ch of ['phone', 'instagram', 'map'] as const) {
+		for (const ch of ['telegram', 'instagram', 'map'] as const) {
 			const ev = makeEvent();
 			expect(standMode.handleContactClick(ev, ch)).toBe(false);
 			expect(ev.preventDefault).not.toHaveBeenCalled();
 			expect(standMode.modalOpen).toBe(false);
 		}
 
-		const evTgDesktop = makeEvent();
-		expect(standMode.handleContactClick(evTgDesktop, 'telegram')).toBe(true);
-		expect(evTgDesktop.preventDefault).toHaveBeenCalledTimes(1);
+		const evPhoneDesktop = makeEvent();
+		expect(standMode.handleContactClick(evPhoneDesktop, 'phone')).toBe(true);
+		expect(evPhoneDesktop.preventDefault).toHaveBeenCalledTimes(1);
 		expect(standMode.modalOpen).toBe(true);
 		standMode.closeModal();
 
-		// На мобільному/touch у adaptive навіть Telegram відкривається напряму
+		// На мобільному/touch у adaptive навіть телефон відкривається напряму
 		stubBrowserGlobals(mockStorage, { coarse: true, width: 390 });
-		const evTgMobile = makeEvent();
-		expect(standMode.handleContactClick(evTgMobile, 'telegram')).toBe(false);
-		expect(evTgMobile.preventDefault).not.toHaveBeenCalled();
+		const evPhoneMobile = makeEvent();
+		expect(standMode.handleContactClick(evPhoneMobile, 'phone')).toBe(false);
+		expect(evPhoneMobile.preventDefault).not.toHaveBeenCalled();
 
 		// У режимі messengers усе відкривається напряму
 		stubBrowserGlobals(mockStorage, { coarse: false, width: 1280 });
 		standMode.setMode('messengers');
 		const evMessengers = makeEvent();
-		expect(standMode.handleContactClick(evMessengers, 'telegram')).toBe(false);
+		expect(standMode.handleContactClick(evMessengers, 'phone')).toBe(false);
 		expect(evMessengers.preventDefault).not.toHaveBeenCalled();
 
 		// У режимі стенда (qr) перехоплюються всі канали
 		standMode.setMode('qr');
 		const evStand = makeEvent();
-		expect(standMode.handleContactClick(evStand, 'phone')).toBe(true);
+		expect(standMode.handleContactClick(evStand, 'telegram')).toBe(true);
 		expect(evStand.preventDefault).toHaveBeenCalledTimes(1);
 		expect(standMode.modalOpen).toBe(true);
 

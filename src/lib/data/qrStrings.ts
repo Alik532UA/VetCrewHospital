@@ -4,6 +4,8 @@ import type { ContactMode } from '#lib/services/standMode.svelte.ts';
 export interface QrStrings {
 	title: string;
 	subtitle: string;
+	siteQrLabel: string;
+	phoneQrLabel: string;
 	messengersLabel: string;
 	close: string;
 	modeLabel: string;
@@ -14,7 +16,9 @@ export interface QrStrings {
 const uk: QrStrings = {
 	title: 'Відкрити на іншому пристрої',
 	subtitle:
-		'Відскануйте QR-код камерою іншого пристрою, щоб відкрити сайт і зв’язатися з госпіталем у зручному каналі',
+		'Відскануйте QR-код камерою іншого пристрою, щоб відкрити сайт або одразу зателефонувати до госпіталю',
+	siteQrLabel: 'Сайт',
+	phoneQrLabel: 'Телефон',
 	messengersLabel: 'Або зв’яжіться із цього пристрою',
 	close: 'Закрити',
 	modeLabel: 'Режим кнопок зв’язку',
@@ -26,7 +30,7 @@ const uk: QrStrings = {
 	modeHints: {
 		messengers: 'На всіх пристроях усі канали зв’язку відкриваються напряму',
 		adaptive:
-			'На комп’ютері QR-код відкривається при натисканні на Telegram «Написати», інші кнопки ведуть напряму',
+			'На комп’ютері QR-код відкривається при натисканні на «Подзвонити», інші кнопки ведуть напряму',
 		qr: 'На всіх пристроях усі кнопки відкривають QR-код (режим стенда)'
 	}
 };
@@ -34,7 +38,9 @@ const uk: QrStrings = {
 const en: QrStrings = {
 	title: 'Open on another device',
 	subtitle:
-		'Scan the QR code with another device’s camera to open the site and contact the hospital via your preferred channel',
+		'Scan a QR code with another device’s camera to open the website or call the hospital directly',
+	siteQrLabel: 'Website',
+	phoneQrLabel: 'Phone',
 	messengersLabel: 'Or contact from this device',
 	close: 'Close',
 	modeLabel: 'Contact buttons mode',
@@ -45,7 +51,7 @@ const en: QrStrings = {
 	},
 	modeHints: {
 		messengers: 'All contact channels open directly on every device',
-		adaptive: 'On desktop, clicking Telegram “Message” opens QR while other channels open directly',
+		adaptive: 'On desktop, clicking “Call” opens QR while other channels open directly',
 		qr: 'All contact buttons open the QR code on every device (demo stand mode)'
 	}
 };

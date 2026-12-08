@@ -22,13 +22,34 @@
 	let namingStage = $state<StageTheme>('checker');
 	let sloganStage = $state<StageTheme>('checker');
 
+	function recolorNamingSvg(svgText: string, color: string): string {
+		if (svgText.includes('<image') && svgText.includes('clippath')) {
+			return svgText
+				.replace(
+					/<g class="st1">[\s\S]*?<\/g>/i,
+					`<rect x="0" y="0" width="1377.12" height="236.49" fill="${color}" />`
+				)
+				.replace(
+					/<g class="st2">[\s\S]*?<\/g>/i,
+					`<rect x="0" y="0" width="1377.12" height="236.49" fill="${color}" />`
+				);
+		}
+		return svgText.replace(/fill:\s*#[0-9a-fA-F]{3,6}/g, `fill: ${color}`);
+	}
+
 	async function downloadNamingSvg(url: string, filename: string) {
-		await downloadSvgUrl(url, filename, getStageBgColor(namingStage));
+		await downloadSvgUrl(
+			url,
+			filename,
+			getStageBgColor(namingStage),
+			activeNamingColor ? (svg) => recolorNamingSvg(svg, activeNamingColor!) : undefined
+		);
 	}
 	// Active section and color states for universal right-side color palette
 	let activeSection = $state<string>('palette');
 	let activeLogoColor = $state<string>('#13371B');
 	let activeLogoElementName = $state<string>('');
+	let activeNamingColor = $state<string | null>(null);
 	let activeButterflyColor = $state<string>('#FFB327');
 	let activeAnimalColor = $state<string | null>(null);
 	let activeSignColor = $state<string | null>(null);
@@ -38,6 +59,8 @@
 		switch (activeSection) {
 			case 'logo-studio':
 				return activeLogoColor;
+			case 'naming':
+				return activeNamingColor;
 			case 'slogan':
 				return activeButterflyColor;
 			case 'animals':
@@ -53,6 +76,9 @@
 		switch (activeSection) {
 			case 'logo-studio':
 				activeLogoColor = hex;
+				break;
+			case 'naming':
+				activeNamingColor = hex === 'default' ? null : hex;
 				break;
 			case 'slogan':
 				activeButterflyColor = hex;
@@ -460,11 +486,21 @@
 						<!-- Ukrainian Wordmark -->
 						<div class="branding-card">
 							<div class="branding-preview-stage stage--{namingStage}">
-								<img
-									src={asset('brand/naming/vet-crew-hospital-ua.svg')}
-									alt="ВЕТ КРЮ ХОСПІТАЛ"
-									class="branding-svg-img"
-								/>
+								{#if activeNamingColor}
+									<div
+										class="branding-svg-masked"
+										role="img"
+										aria-label="ВЕТ КРЮ ХОСПІТАЛ"
+										style:--naming-color={activeNamingColor}
+										style:--naming-mask="url('{asset('brand/naming/vet-crew-hospital-ua.svg')}')"
+									></div>
+								{:else}
+									<img
+										src={asset('brand/naming/vet-crew-hospital-ua.svg')}
+										alt="ВЕТ КРЮ ХОСПІТАЛ"
+										class="branding-svg-img"
+									/>
+								{/if}
 							</div>
 							<div class="branding-info">
 								<h3 class="branding-title">
@@ -500,7 +536,9 @@
 												asset('brand/naming/vet-crew-hospital-ua.svg'),
 												`vet-crew-hospital-ua-${res.label}.png`,
 												res.px,
-												undefined,
+												activeNamingColor
+													? (svg) => recolorNamingSvg(svg, activeNamingColor!)
+													: undefined,
 												getStageBgColor(namingStage)
 											)}
 										btnClass="download-brand-btn"
@@ -512,11 +550,21 @@
 						<!-- Sub-brand: Shop -->
 						<div class="branding-card">
 							<div class="branding-preview-stage stage--{namingStage}">
-								<img
-									src={asset('brand/subbrands/vet-crew-shop.svg')}
-									alt="VET CREW SHOP"
-									class="branding-svg-img"
-								/>
+								{#if activeNamingColor}
+									<div
+										class="branding-svg-masked"
+										role="img"
+										aria-label="VET CREW SHOP"
+										style:--naming-color={activeNamingColor}
+										style:--naming-mask="url('{asset('brand/subbrands/vet-crew-shop.svg')}')"
+									></div>
+								{:else}
+									<img
+										src={asset('brand/subbrands/vet-crew-shop.svg')}
+										alt="VET CREW SHOP"
+										class="branding-svg-img"
+									/>
+								{/if}
 							</div>
 							<div class="branding-info">
 								<h3 class="branding-title">VET CREW SHOP</h3>
@@ -550,7 +598,9 @@
 												asset('brand/subbrands/vet-crew-shop.svg'),
 												`vet-crew-shop-${res.label}.png`,
 												res.px,
-												undefined,
+												activeNamingColor
+													? (svg) => recolorNamingSvg(svg, activeNamingColor!)
+													: undefined,
 												getStageBgColor(namingStage)
 											)}
 										btnClass="download-brand-btn"
@@ -945,6 +995,22 @@
 
 	:global([data-theme='dark']) .branding-svg-img {
 		filter: brightness(1.2) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+	}
+
+	.branding-svg-masked {
+		width: 90%;
+		height: 90%;
+		background-color: var(--naming-color);
+		-webkit-mask-image: var(--naming-mask);
+		mask-image: var(--naming-mask);
+		-webkit-mask-size: contain;
+		mask-size: contain;
+		-webkit-mask-repeat: no-repeat;
+		mask-repeat: no-repeat;
+		-webkit-mask-position: center;
+		mask-position: center;
+		filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.08));
+		transition: background-color 0.2s ease;
 	}
 
 	.branding-info {

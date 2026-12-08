@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('QR-система та режим стенда', () => {
-	test('в основному меню 4 канали без кнопки QR, а натискання на Telegram відкриває QR на ПК', async ({
+	test('в основному меню 4 канали без кнопки QR, а натискання на Телефон відкриває QR на ПК', async ({
 		page
 	}) => {
 		await page.goto('/');
@@ -9,19 +9,20 @@ test.describe('QR-система та режим стенда', () => {
 		await expect(page.getByTestId('qr-open-btn')).toHaveCount(0);
 		await expect(page.locator('.contact-links .link-item')).toHaveCount(4);
 
-		const tgLink = page.locator('.contact-links a[href*="t.me/VetCrewHospital"]');
-		await expect(tgLink).toBeVisible();
-		await tgLink.click();
+		const phoneLink = page.locator('.contact-links a[href^="tel:+380775010101"]');
+		await expect(phoneLink).toBeVisible();
+		await phoneLink.click();
 
 		const overlay = page.getByTestId('qr-modal-overlay');
 		await expect(overlay).toBeVisible();
 		await expect(page.getByTestId('qr-code-container').locator('img')).toBeVisible();
+		await expect(page.getByTestId('qr-phone-code-container').locator('img')).toBeVisible();
 
 		await page.keyboard.press('Escape');
 		await expect(overlay).toBeHidden();
 	});
 
-	test('у режимі Авто (adaptive) телефон/Instagram/карта ведуть напряму, ?stand=messengers знімає перехоплення Telegram, а ?stand=qr перехоплює всі', async ({
+	test('у режимі Авто (adaptive) Telegram/Instagram/карта ведуть напряму, ?stand=messengers знімає перехоплення Телефону, а ?stand=qr перехоплює всі', async ({
 		page
 	}) => {
 		await page.goto('/');
@@ -43,7 +44,7 @@ test.describe('QR-система та режим стенда', () => {
 			});
 		});
 
-		await page.locator('.contact-links a[href^="tel:+380775010101"]').click();
+		await page.locator('.contact-links a.channel-telegram').click();
 		await page.locator('.contact-links a[href*="instagram.com/vet.crew.hospital"]').click();
 		await page.locator('.contact-links a[href*="maps.app.goo.gl"]').click();
 		await expect(page.getByTestId('qr-modal-overlay')).toBeHidden();
@@ -57,26 +58,26 @@ test.describe('QR-система та режим стенда', () => {
 		);
 		expect(recorded.map((r) => r.prevented)).toEqual([false, false, false]);
 
-		// ?stand=messengers знімає перехоплення навіть із Telegram
+		// ?stand=messengers знімає перехоплення навіть із Телефону
 		await page.goto('/?stand=messengers');
 		await page.evaluate(() => {
-			(window as unknown as Record<string, unknown>).__tgPrevented = null;
+			(window as unknown as Record<string, unknown>).__phonePrevented = null;
 			document.addEventListener('click', (e) => {
-				const link = (e.target as HTMLElement | null)?.closest('a.channel-telegram');
+				const link = (e.target as HTMLElement | null)?.closest('a[href^="tel:+380775010101"]');
 				if (!link) return;
-				(window as unknown as Record<string, unknown>).__tgPrevented = e.defaultPrevented;
+				(window as unknown as Record<string, unknown>).__phonePrevented = e.defaultPrevented;
 				e.preventDefault();
 			});
 		});
-		await page.locator('.contact-links a.channel-telegram').click();
+		await page.locator('.contact-links a[href^="tel:+380775010101"]').click();
 		expect(
-			await page.evaluate(() => (window as unknown as Record<string, unknown>).__tgPrevented)
+			await page.evaluate(() => (window as unknown as Record<string, unknown>).__phonePrevented)
 		).toBe(false);
 		await expect(page.getByTestId('qr-modal-overlay')).toBeHidden();
 
-		// ?stand=qr перехоплює всі канали, включно з телефоном
+		// ?stand=qr перехоплює всі канали, включно з Telegram
 		await page.goto('/?stand=qr');
-		await page.locator('.contact-links a[href^="tel:+380775010101"]').click();
+		await page.locator('.contact-links a.channel-telegram').click();
 		await expect(page.getByTestId('qr-modal-overlay')).toBeVisible();
 		await page.getByTestId('qr-modal-close-btn').click();
 		await expect(page.getByTestId('qr-modal-overlay')).toBeHidden();

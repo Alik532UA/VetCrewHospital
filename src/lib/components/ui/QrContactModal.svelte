@@ -15,24 +15,32 @@
 	const qrStrings = $derived(getQrStrings(langStore.current));
 
 	let qrDataUrl = $state('');
+	let phoneQrDataUrl = $state('');
 	let showStandMenu = $state(false);
 	let holdTimer: ReturnType<typeof setTimeout> | undefined;
 
 	onMount(async () => {
 		const targetUrl = buildQrTargetUrl(window.location.href);
+		const qrOpts = {
+			type: 'svg' as const,
+			margin: 2,
+			width: 180,
+			color: {
+				dark: '#111827',
+				light: '#ffffff'
+			}
+		};
+
 		try {
-			const svg = await QRCode.toString(targetUrl, {
-				type: 'svg',
-				margin: 2,
-				width: 220,
-				color: {
-					dark: '#111827',
-					light: '#ffffff'
-				}
-			});
-			qrDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+			const [siteSvg, phoneSvg] = await Promise.all([
+				QRCode.toString(targetUrl, qrOpts),
+				QRCode.toString('tel:+380775010101', qrOpts)
+			]);
+			qrDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(siteSvg)}`;
+			phoneQrDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(phoneSvg)}`;
 		} catch {
 			qrDataUrl = '';
+			phoneQrDataUrl = '';
 		}
 	});
 
@@ -93,27 +101,61 @@
 		<!-- Прихований жест для адміністратора стенда: затискання на QR відкриває/закриває перемикач режиму;
 		     для відвідувачів рамка QR не є інтерактивним контролом, тому ролі немає свідомо
 		     (адміністративний перемикач також дублюється через ?stand=messengers|adaptive|qr). -->
-		<!-- svelte-ignore a11y_no_static_element_interactions -->
-		<div
-			class="qr-frame"
-			data-testid="qr-code-container"
-			onpointerdown={handleQrPointerDown}
-			onpointerup={clearHoldTimer}
-			onpointerleave={clearHoldTimer}
-			onpointercancel={clearHoldTimer}
-			oncontextmenu={(e) => e.preventDefault()}
-		>
-			{#if qrDataUrl}
-				<img
-					src={qrDataUrl}
-					alt={qrStrings.title}
-					class="qr-image"
-					width="200"
-					height="200"
-					loading="eager"
-					decoding="async"
-				/>
-			{/if}
+		<div class="qr-pair">
+			<div class="qr-item">
+				<!-- svelte-ignore a11y_no_static_element_interactions -->
+				<div
+					class="qr-frame"
+					data-testid="qr-code-container"
+					onpointerdown={handleQrPointerDown}
+					onpointerup={clearHoldTimer}
+					onpointerleave={clearHoldTimer}
+					onpointercancel={clearHoldTimer}
+					oncontextmenu={(e) => e.preventDefault()}
+				>
+					{#if qrDataUrl}
+						<img
+							src={qrDataUrl}
+							alt={qrStrings.siteQrLabel}
+							class="qr-image"
+							width="168"
+							height="168"
+							loading="eager"
+							decoding="async"
+						/>
+					{/if}
+				</div>
+				<span class="qr-item-label">{qrStrings.siteQrLabel}</span>
+			</div>
+
+			<div class="qr-item">
+				<!-- svelte-ignore a11y_no_static_element_interactions -->
+				<div
+					class="qr-frame"
+					data-testid="qr-phone-code-container"
+					onpointerdown={handleQrPointerDown}
+					onpointerup={clearHoldTimer}
+					onpointerleave={clearHoldTimer}
+					onpointercancel={clearHoldTimer}
+					oncontextmenu={(e) => e.preventDefault()}
+				>
+					{#if phoneQrDataUrl}
+						<img
+							src={phoneQrDataUrl}
+							alt={qrStrings.phoneQrLabel}
+							class="qr-image"
+							width="168"
+							height="168"
+							loading="eager"
+							decoding="async"
+						/>
+					{/if}
+				</div>
+				<span class="qr-item-label">
+					{qrStrings.phoneQrLabel}
+					<span class="qr-item-sub">+380 77 501 01 01</span>
+				</span>
+			</div>
 		</div>
 
 		{#if showStandMenu}
@@ -240,7 +282,7 @@
 
 	.qr-card {
 		position: relative;
-		width: min(100%, 390px);
+		width: min(100%, 440px);
 		padding: 28px 24px 24px;
 		border-radius: 24px;
 		background: var(--panel-bg, rgba(14, 24, 16, 0.92));
@@ -286,11 +328,27 @@
 		color: var(--text-secondary);
 	}
 
+	.qr-pair {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 14px;
+		width: 100%;
+	}
+
+	.qr-item {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		min-width: 0;
+	}
+
 	.qr-frame {
-		width: 220px;
-		height: 220px;
-		padding: 10px;
-		border-radius: 18px;
+		width: 100%;
+		max-width: 176px;
+		aspect-ratio: 1;
+		padding: 8px;
+		border-radius: 16px;
 		background: #ffffff;
 		display: flex;
 		align-items: center;
@@ -300,6 +358,30 @@
 		-webkit-touch-callout: none;
 		touch-action: none;
 		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+		box-sizing: border-box;
+	}
+
+	.qr-item-label {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 2px;
+		font-size: 0.88rem;
+		font-weight: 700;
+		color: var(--text-primary);
+	}
+
+	.qr-item-sub {
+		font-size: 0.74rem;
+		font-weight: 600;
+		color: var(--text-secondary);
+		font-variant-numeric: tabular-nums;
+	}
+
+	@media (max-width: 380px) {
+		.qr-pair {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 
 	.qr-frame .qr-image {

@@ -29,7 +29,7 @@
 	}: Props = $props();
 
 	// Sections where BrandColorNav is active and provides universal color control
-	const COLOR_SECTIONS = ['logo-studio', 'slogan', 'animals', 'door-signs'];
+	const COLOR_SECTIONS = ['logo-studio', 'naming', 'slogan', 'animals', 'door-signs'];
 
 	let isVisible = $state(false);
 	let detectedSection = $state<string>('door-signs');
@@ -150,7 +150,7 @@
 
 	let activeHex = $derived(
 		selectedColor ??
-			(currentSection === 'door-signs' && isSteleActive
+			(currentSection === 'naming' || (currentSection === 'door-signs' && isSteleActive)
 				? null
 				: themeStore.current === 'dark'
 					? '#93C84A'
@@ -207,6 +207,10 @@
 					: activeTargetName
 						? `Color: ${activeTargetName}`
 						: 'Logo Color';
+			case 'naming':
+				return langStore.current === 'uk'
+					? 'Колір назви та суббрендів'
+					: 'Naming & Sub-brands Color';
 			case 'slogan':
 				return langStore.current === 'uk' ? 'Колір метелика' : 'Butterfly Color';
 			case 'animals':
@@ -278,7 +282,12 @@
 							? langStore.current === 'uk'
 								? 'Прозорий'
 								: 'Transparent'
-							: (activeHex ?? '')}
+							: (activeHex ??
+								(currentSection === 'naming'
+									? langStore.current === 'uk'
+										? '2 базові кольори'
+										: '2 base colors'
+									: ''))}
 					</strong>
 				</span>
 			</span>
@@ -550,6 +559,48 @@
 				</div>
 			{:else}
 				<div class="color-nav-flow-group" transition:fade={{ duration: 500 }}>
+					{#if currentSection === 'naming'}
+						{@const isDefaultDual = selectedColor === null}
+						<button
+							type="button"
+							class="color-btn color-btn--dual-default"
+							class:is-active={isDefaultDual}
+							style:background="linear-gradient(135deg, #13371B 50%, #598F3A 50%)"
+							onclick={() => handleSelect('default')}
+							title={langStore.current === 'uk'
+								? 'За замовчуванням (2 базові кольори)'
+								: 'Default (2 base colors)'}
+							aria-label={langStore.current === 'uk'
+								? 'За замовчуванням (2 базові кольори)'
+								: 'Default (2 base colors)'}
+							aria-pressed={isDefaultDual}
+						>
+							{#if isDefaultDual}
+								<svg
+									width="14"
+									height="14"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="#ffffff"
+									stroke-width="3"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<polyline points="20 6 9 17 4 12"></polyline>
+								</svg>
+							{/if}
+
+							<span class="color-tooltip" role="tooltip">
+								<span class="tooltip-text">
+									{langStore.current === 'uk' ? 'За замовчуванням' : 'Default'}
+								</span>
+								<span class="tooltip-hex">#13371B + #598F3A</span>
+							</span>
+						</button>
+						<div class="color-nav-divider" role="separator"></div>
+					{/if}
+
 					<!-- Primary brand color swatches -->
 					{#each primaryColors as c (c.hex)}
 						{@const isActive = activeHex ? activeHex.toUpperCase() === c.hex.toUpperCase() : false}
