@@ -3,6 +3,7 @@
 	import { langStore } from '#lib/lang.svelte.ts';
 	import logoPaths from '#lib/assets/logo-paths.json';
 	import vetcrewLogoPaths from '#lib/assets/vetcrew-logo-paths.json';
+	import emergencyLogoPaths from '#lib/assets/emergency-logo-paths.json';
 	import { logService } from '#lib/services/logService.svelte.ts';
 	import { getStageBgColor } from '#lib/utils/exportPng.ts';
 	import StageBgSwitcher, { type StageTheme } from '#lib/components/brand/StageBgSwitcher.svelte';
@@ -23,14 +24,26 @@
 
 	let { brandColors: _brandColors = [], externalColor, onElementChange }: Props = $props();
 
-	type LogoVariant = 'hospital' | 'vetcrew';
+	type LogoVariant = 'hospital' | 'vetcrew' | 'emergency';
 	type BgShape = 'circle' | 'solid' | 'transparent';
 
 	// Active logo variant state
 	let activeVariant = $state<LogoVariant>('hospital');
 
-	// Presets for Hospital Logo
-	const PRESETS_HOSPITAL = [
+	interface LogoPreset {
+		id: string;
+		nameUk: string;
+		nameEn: string;
+		bgShape: BgShape;
+		bgCircle: string;
+		paw: string;
+		vetCrew: string;
+		hospital?: string;
+		emergency?: string;
+	}
+
+	// Presets for Hospital Logo (10 presets in 1 row)
+	const PRESETS_HOSPITAL: LogoPreset[] = [
 		{
 			id: 'canonical',
 			nameUk: 'Канонічний',
@@ -52,6 +65,46 @@
 			hospital: '#598F3A'
 		},
 		{
+			id: 'light-theme',
+			nameUk: 'Світла емблема',
+			nameEn: 'Light Emblem',
+			bgShape: 'circle' as BgShape,
+			bgCircle: '#598F3A',
+			paw: '#FFB327',
+			vetCrew: '#E5E5E5',
+			hospital: '#FFB327'
+		},
+		{
+			id: 'solid-leaf',
+			nameUk: 'Суцільний зелений',
+			nameEn: 'Solid Leaf',
+			bgShape: 'solid' as BgShape,
+			bgCircle: '#598F3A',
+			paw: '#FFB327',
+			vetCrew: '#FFFFFF',
+			hospital: '#13371B'
+		},
+		{
+			id: 'clean-white',
+			nameUk: 'Світле коло',
+			nameEn: 'White Circle',
+			bgShape: 'circle' as BgShape,
+			bgCircle: '#FFFFFF',
+			paw: '#13371B',
+			vetCrew: '#598F3A',
+			hospital: '#FFB327'
+		},
+		{
+			id: 'obsidian-gold',
+			nameUk: 'Графіт + Золото',
+			nameEn: 'Obsidian & Gold',
+			bgShape: 'circle' as BgShape,
+			bgCircle: '#262626',
+			paw: '#FFFFFF',
+			vetCrew: '#FFB327',
+			hospital: '#93C84A'
+		},
+		{
 			id: 'transparent-gold',
 			nameUk: 'Без тла (Золотий)',
 			nameEn: 'Transparent (Gold)',
@@ -62,13 +115,13 @@
 			hospital: '#598F3A'
 		},
 		{
-			id: 'light-theme',
-			nameUk: 'Світла емблема',
-			nameEn: 'Light Emblem',
-			bgShape: 'circle' as BgShape,
-			bgCircle: '#598F3A',
-			paw: '#FFB327',
-			vetCrew: '#E5E5E5',
+			id: 'transparent-leaf',
+			nameUk: 'Без тла (Зелений)',
+			nameEn: 'Transparent (Green)',
+			bgShape: 'transparent' as BgShape,
+			bgCircle: '#13371B',
+			paw: '#598F3A',
+			vetCrew: '#13371B',
 			hospital: '#FFB327'
 		},
 		{
@@ -93,12 +146,30 @@
 		}
 	];
 
-	// Presets for Core VetCrew Logo (without Hospital)
-	const PRESETS_VETCREW = [
+	// Presets for Core VetCrew Logo (10 presets in 1 row)
+	const PRESETS_VETCREW: LogoPreset[] = [
 		{
 			id: 'canonical',
 			nameUk: 'Канонічний',
 			nameEn: 'Canonical',
+			bgShape: 'circle' as BgShape,
+			bgCircle: '#598F3A',
+			paw: '#FFB327',
+			vetCrew: '#E5E5E5'
+		},
+		{
+			id: 'solid-leaf',
+			nameUk: 'Суцільний зелений',
+			nameEn: 'Solid Leaf',
+			bgShape: 'solid' as BgShape,
+			bgCircle: '#598F3A',
+			paw: '#FFB327',
+			vetCrew: '#FFFFFF'
+		},
+		{
+			id: 'dark-emblem',
+			nameUk: 'Темна емблема',
+			nameEn: 'Dark Emblem',
 			bgShape: 'circle' as BgShape,
 			bgCircle: '#13371B',
 			paw: '#FFFFFF',
@@ -114,6 +185,33 @@
 			vetCrew: '#FFB327'
 		},
 		{
+			id: 'clean-white',
+			nameUk: 'Світле коло',
+			nameEn: 'White Circle',
+			bgShape: 'circle' as BgShape,
+			bgCircle: '#FFFFFF',
+			paw: '#598F3A',
+			vetCrew: '#13371B'
+		},
+		{
+			id: 'gold-badge',
+			nameUk: 'Золотий бренд',
+			nameEn: 'Gold Badge',
+			bgShape: 'circle' as BgShape,
+			bgCircle: '#FFB327',
+			paw: '#13371B',
+			vetCrew: '#FFFFFF'
+		},
+		{
+			id: 'obsidian',
+			nameUk: 'Графітовий',
+			nameEn: 'Obsidian',
+			bgShape: 'circle' as BgShape,
+			bgCircle: '#262626',
+			paw: '#FFB327',
+			vetCrew: '#FFFFFF'
+		},
+		{
 			id: 'transparent-gold',
 			nameUk: 'Без тла (Золотий)',
 			nameEn: 'Transparent (Gold)',
@@ -121,15 +219,6 @@
 			bgCircle: '#13371B',
 			paw: '#13371B',
 			vetCrew: '#FFB327'
-		},
-		{
-			id: 'light-theme',
-			nameUk: 'Світла емблема',
-			nameEn: 'Light Emblem',
-			bgShape: 'circle' as BgShape,
-			bgCircle: '#598F3A',
-			paw: '#FFB327',
-			vetCrew: '#E5E5E5'
 		},
 		{
 			id: 'monochrome-white',
@@ -151,17 +240,128 @@
 		}
 	];
 
+	// Presets for Emergency Logo (10 presets in 1 row)
+	const PRESETS_EMERGENCY: LogoPreset[] = [
+		{
+			id: 'canonical',
+			nameUk: 'Канонічний',
+			nameEn: 'Canonical',
+			bgShape: 'circle' as BgShape,
+			bgCircle: '#000000',
+			paw: '#FFFFFF',
+			vetCrew: '#FFFFFF',
+			emergency: '#E51919'
+		},
+		{
+			id: 'solid-black',
+			nameUk: 'Суцільний чорний',
+			nameEn: 'Solid Black',
+			bgShape: 'solid' as BgShape,
+			bgCircle: '#000000',
+			paw: '#FFFFFF',
+			vetCrew: '#FFFFFF',
+			emergency: '#E51919'
+		},
+		{
+			id: 'crimson-badge',
+			nameUk: 'Екстрений червоний',
+			nameEn: 'Emergency Crimson',
+			bgShape: 'circle' as BgShape,
+			bgCircle: '#66100A',
+			paw: '#FFFFFF',
+			vetCrew: '#FFB327',
+			emergency: '#FFFFFF'
+		},
+		{
+			id: 'solid-crimson',
+			nameUk: 'Суцільний червоний',
+			nameEn: 'Solid Crimson',
+			bgShape: 'solid' as BgShape,
+			bgCircle: '#66100A',
+			paw: '#FFFFFF',
+			vetCrew: '#FFFFFF',
+			emergency: '#FFB327'
+		},
+		{
+			id: 'emerald-gold',
+			nameUk: 'Смарагд + Золото',
+			nameEn: 'Emerald & Gold',
+			bgShape: 'circle' as BgShape,
+			bgCircle: '#13371B',
+			paw: '#FFFFFF',
+			vetCrew: '#FFB327',
+			emergency: '#FFB327'
+		},
+		{
+			id: 'emerald-red',
+			nameUk: 'Смарагд + Червоний',
+			nameEn: 'Emerald & Red',
+			bgShape: 'circle' as BgShape,
+			bgCircle: '#13371B',
+			paw: '#FFFFFF',
+			vetCrew: '#FFB327',
+			emergency: '#E51919'
+		},
+		{
+			id: 'clean-white',
+			nameUk: 'Світле коло',
+			nameEn: 'White Circle',
+			bgShape: 'circle' as BgShape,
+			bgCircle: '#FFFFFF',
+			paw: '#000000',
+			vetCrew: '#13371B',
+			emergency: '#E51919'
+		},
+		{
+			id: 'transparent-gold',
+			nameUk: 'Без тла (Золотий)',
+			nameEn: 'Transparent (Gold)',
+			bgShape: 'transparent' as BgShape,
+			bgCircle: '#13371B',
+			paw: '#13371B',
+			vetCrew: '#FFB327',
+			emergency: '#E51919'
+		},
+		{
+			id: 'monochrome-white',
+			nameUk: 'Монохром (Білий)',
+			nameEn: 'Monochrome (White)',
+			bgShape: 'transparent' as BgShape,
+			bgCircle: '#13371B',
+			paw: '#FFFFFF',
+			vetCrew: '#FFFFFF',
+			emergency: '#FFFFFF'
+		},
+		{
+			id: 'monochrome-dark',
+			nameUk: 'Монохром (Темний)',
+			nameEn: 'Monochrome (Dark)',
+			bgShape: 'transparent' as BgShape,
+			bgCircle: '#13371B',
+			paw: '#262626',
+			vetCrew: '#262626',
+			emergency: '#262626'
+		}
+	];
+
 	// Active configuration state
 	let bgShape = $state<BgShape>('circle');
 	let bgCircleColor = $state('#13371B');
 	let pawColor = $state('#FFFFFF');
 	let vetCrewColor = $state('#FFB327');
 	let hospitalColor = $state('#598F3A');
+	let emergencyColor = $state('#FFB327');
 
-	let currentPresets = $derived(activeVariant === 'hospital' ? PRESETS_HOSPITAL : PRESETS_VETCREW);
+	let currentPresets = $derived(
+		activeVariant === 'hospital'
+			? PRESETS_HOSPITAL
+			: activeVariant === 'emergency'
+				? PRESETS_EMERGENCY
+				: PRESETS_VETCREW
+	);
 
 	// Active group for color palette selection
-	type TargetGroup = 'bgCircle' | 'paw' | 'vetCrew' | 'hospital';
+	type TargetGroup = 'bgCircle' | 'paw' | 'vetCrew' | 'hospital' | 'emergency';
 	let activeGroup = $state<TargetGroup>('bgCircle');
 
 	// Preview background switcher (defaults to transparent checkerboard)
@@ -183,6 +383,8 @@
 				return '«VET CREW»';
 			case 'hospital':
 				return '«HOSPITAL»';
+			case 'emergency':
+				return '«EMERGENCY»';
 		}
 	}
 
@@ -197,8 +399,18 @@
 
 	function setVariant(v: LogoVariant) {
 		activeVariant = v;
-		if (v === 'vetcrew' && activeGroup === 'hospital') {
+		const presets =
+			v === 'hospital' ? PRESETS_HOSPITAL : v === 'emergency' ? PRESETS_EMERGENCY : PRESETS_VETCREW;
+		const canonical = presets[0];
+		if (canonical) {
+			applyPreset(canonical);
+		}
+		if (v === 'vetcrew' && (activeGroup === 'hospital' || activeGroup === 'emergency')) {
 			activeGroup = 'paw';
+		} else if (v === 'hospital' && activeGroup === 'emergency') {
+			activeGroup = 'hospital';
+		} else if (v === 'emergency' && activeGroup === 'hospital') {
+			activeGroup = 'emergency';
 		}
 		notifyElementChange();
 	}
@@ -211,25 +423,31 @@
 		notifyElementChange();
 	}
 
-	function applyPreset(p: (typeof PRESETS_HOSPITAL)[0] | (typeof PRESETS_VETCREW)[0]) {
+	function applyPreset(p: LogoPreset) {
 		bgShape = p.bgShape;
 		bgCircleColor = p.bgCircle;
 		pawColor = p.paw;
 		vetCrewColor = p.vetCrew;
-		if ('hospital' in p) {
+		if (p.hospital !== undefined) {
 			hospitalColor = p.hospital;
+		}
+		if (p.emergency !== undefined) {
+			emergencyColor = p.emergency;
 		}
 		notifyElementChange();
 	}
 
-	function isPresetActive(p: (typeof PRESETS_HOSPITAL)[0] | (typeof PRESETS_VETCREW)[0]): boolean {
+	function isPresetActive(p: LogoPreset): boolean {
 		if (bgShape !== p.bgShape) return false;
 		if (p.bgShape !== 'transparent' && bgCircleColor.toLowerCase() !== p.bgCircle.toLowerCase())
 			return false;
 		if (pawColor.toLowerCase() !== p.paw.toLowerCase()) return false;
 		if (vetCrewColor.toLowerCase() !== p.vetCrew.toLowerCase()) return false;
-		if (activeVariant === 'hospital' && 'hospital' in p) {
+		if (activeVariant === 'hospital' && p.hospital !== undefined) {
 			if (hospitalColor.toLowerCase() !== p.hospital.toLowerCase()) return false;
+		}
+		if (activeVariant === 'emergency' && p.emergency !== undefined) {
+			if (emergencyColor.toLowerCase() !== p.emergency.toLowerCase()) return false;
 		}
 		return true;
 	}
@@ -244,6 +462,8 @@
 				return vetCrewColor;
 			case 'hospital':
 				return hospitalColor;
+			case 'emergency':
+				return emergencyColor;
 		}
 	}
 
@@ -260,6 +480,9 @@
 				break;
 			case 'hospital':
 				hospitalColor = hex;
+				break;
+			case 'emergency':
+				emergencyColor = hex;
 				break;
 		}
 	}
@@ -309,6 +532,31 @@
     <path id="text-hospital" fill="${hospitalColor}" d="${logoPaths['text-hospital'].d}"/>
   </g>
 </svg>`;
+		} else if (activeVariant === 'emergency') {
+			const bgElement =
+				bgShape === 'circle'
+					? `<circle id="bg-circle" cx="485.31" cy="485.31" r="461.76" fill="${bgCircleColor}"/>`
+					: bgShape === 'solid'
+						? `<rect id="bg-solid" x="0" y="0" width="970.62" height="970.62" rx="36" fill="${bgCircleColor}"/>`
+						: stageBg
+							? `<rect id="stage-bg" x="0" y="0" width="970.62" height="970.62" fill="${stageBg}"/>`
+							: '';
+
+			return `<svg id="vet-crew-emergency-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970.62 970.62" width="970.62" height="970.62">
+  <title>Vet Crew Emergency Logo</title>
+  ${bgElement}
+  <g id="logo-content" transform="translate(0, 6.15)">
+    <g id="paw" fill="${pawColor}">
+      <path id="paw-toe-right" d="${emergencyLogoPaths['paw-toe-right'].d}"/>
+      <path id="paw-toe-center-right" d="${emergencyLogoPaths['paw-toe-center-right'].d}"/>
+      <path id="paw-toe-center-left" d="${emergencyLogoPaths['paw-toe-center-left'].d}"/>
+      <path id="paw-toe-left" d="${emergencyLogoPaths['paw-toe-left'].d}"/>
+      <path id="paw-pad" d="${emergencyLogoPaths['paw-pad'].d}"/>
+    </g>
+    <path id="text-vet-crew" fill="${vetCrewColor}" d="${emergencyLogoPaths['text-vet-crew'].d}"/>
+    <path id="text-emergency" transform="translate(480, 772) scale(1.08) translate(-510, -775)" fill="${emergencyColor}" d="${emergencyLogoPaths['text-emergency'].d}"/>
+  </g>
+</svg>`;
 		} else {
 			const bgElement =
 				bgShape === 'circle'
@@ -341,7 +589,12 @@
 		const url = URL.createObjectURL(blob);
 		const link = document.createElement('a');
 		link.href = url;
-		const prefix = activeVariant === 'hospital' ? 'VetCrewHospital' : 'VetCrew';
+		const prefix =
+			activeVariant === 'hospital'
+				? 'VetCrewHospital'
+				: activeVariant === 'emergency'
+					? 'VetCrewEmergency'
+					: 'VetCrew';
 		const suffix =
 			bgShape === 'circle'
 				? 'badge'
@@ -399,7 +652,12 @@
 				const pngUrl = URL.createObjectURL(pngBlob);
 				const link = document.createElement('a');
 				link.href = pngUrl;
-				const prefix = activeVariant === 'hospital' ? 'VetCrewHospital' : 'VetCrew';
+				const prefix =
+					activeVariant === 'hospital'
+						? 'VetCrewHospital'
+						: activeVariant === 'emergency'
+							? 'VetCrewEmergency'
+							: 'VetCrew';
 				const suffix =
 					bgShape === 'circle'
 						? 'badge'
@@ -480,29 +738,31 @@
 				<span>{langStore.current === 'uk' ? 'Vet Crew (Основний)' : 'Vet Crew (Primary)'}</span>
 				<span class="variant-badge">{langStore.current === 'uk' ? 'Бренд' : 'Brand'}</span>
 			</button>
-		</div>
-	</div>
 
-	<!-- Top: Presets Toolbar -->
-	<div class="presets-bar">
-		<span class="bar-label">{langStore.current === 'uk' ? 'Швидкі шаблони:' : 'Presets:'}</span>
-		<div class="presets-list">
-			{#each currentPresets as p (p.id)}
-				{@const isActive = isPresetActive(p)}
-				<button
-					type="button"
-					class="preset-chip"
-					class:is-active={isActive}
-					onclick={() => applyPreset(p)}
+			<button
+				type="button"
+				role="tab"
+				aria-selected={activeVariant === 'emergency'}
+				class="variant-pill"
+				class:is-active={activeVariant === 'emergency'}
+				onclick={() => setVariant('emergency')}
+			>
+				<svg
+					width="15"
+					height="15"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
 				>
-					<span
-						class="preset-dot"
-						class:preset-dot--solid={p.bgShape === 'solid'}
-						style:background-color={p.bgShape !== 'transparent' ? p.bgCircle : p.paw}
-					></span>
-					<span>{langStore.current === 'uk' ? p.nameUk : p.nameEn}</span>
-				</button>
-			{/each}
+					<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+				</svg>
+				<span>Vet Crew Emergency</span>
+				<span class="variant-badge">{langStore.current === 'uk' ? 'Екстрена' : 'Emergency'}</span>
+			</button>
 		</div>
 	</div>
 
@@ -510,10 +770,6 @@
 	<div class="customizer-workspace">
 		<!-- Left: Visual Preview Stage -->
 		<div class="preview-stage-wrap">
-			<div class="stage-toolbar">
-				<StageBgSwitcher bind:current={previewGrid} />
-			</div>
-
 			<!-- Live SVG Viewport -->
 			<div class="stage-viewport stage--{previewGrid}">
 				{#if activeVariant === 'hospital'}
@@ -556,6 +812,58 @@
 							></path>
 
 							<path id="live-text-hospital" fill={hospitalColor} d={logoPaths['text-hospital'].d}
+							></path>
+						</g>
+					</svg>
+				{:else if activeVariant === 'emergency'}
+					<svg
+						id="interactive-custom-logo-emergency"
+						viewBox="0 0 970.62 970.62"
+						class="custom-svg-render"
+						width="280"
+						height="280"
+					>
+						{#if bgShape === 'circle'}
+							<circle id="live-bg-circle-em" cx="485.31" cy="485.31" r="461.76" fill={bgCircleColor}
+							></circle>
+						{:else if bgShape === 'solid'}
+							<rect
+								id="live-bg-solid-em"
+								x="0"
+								y="0"
+								width="970.62"
+								height="970.62"
+								rx="36"
+								fill={bgCircleColor}
+							></rect>
+						{/if}
+
+						<g id="live-emergency-content" transform="translate(0, 6.15)">
+							<g id="live-paw-em" fill={pawColor}>
+								<path id="live-paw-toe-right-em" d={emergencyLogoPaths['paw-toe-right'].d}></path>
+								<path
+									id="live-paw-toe-center-right-em"
+									d={emergencyLogoPaths['paw-toe-center-right'].d}
+								></path>
+								<path
+									id="live-paw-toe-center-left-em"
+									d={emergencyLogoPaths['paw-toe-center-left'].d}
+								></path>
+								<path id="live-paw-toe-left-em" d={emergencyLogoPaths['paw-toe-left'].d}></path>
+								<path id="live-paw-pad-em" d={emergencyLogoPaths['paw-pad'].d}></path>
+							</g>
+
+							<path
+								id="live-text-vet-crew-em"
+								fill={vetCrewColor}
+								d={emergencyLogoPaths['text-vet-crew'].d}
+							></path>
+
+							<path
+								id="live-text-emergency-em"
+								transform="translate(480, 772) scale(1.08) translate(-510, -775)"
+								fill={emergencyColor}
+								d={emergencyLogoPaths['text-emergency'].d}
 							></path>
 						</g>
 					</svg>
@@ -651,88 +959,188 @@
 
 		<!-- Right: Element & Color Controls -->
 		<div class="controls-panel">
-			<!-- 1. Background Shape 3-Way Selector -->
+			<!-- 0. Presets Mini-Preview Row (no text label) -->
+			<div
+				class="presets-bar"
+				role="group"
+				aria-label={langStore.current === 'uk' ? 'Швидкі шаблони' : 'Quick Presets'}
+			>
+				<div class="presets-list">
+					{#each currentPresets as p (p.id)}
+						{@const isActive = isPresetActive(p)}
+						{@const presetTitle = langStore.current === 'uk' ? p.nameUk : p.nameEn}
+						<button
+							type="button"
+							class="preset-chip"
+							class:is-active={isActive}
+							class:preset-chip--checker={(p.bgShape === 'transparent' ||
+								p.bgCircle.toUpperCase() === '#FFFFFF') &&
+								p.id !== 'monochrome-white'}
+							class:preset-chip--dark-stage={p.id === 'monochrome-white'}
+							onclick={() => applyPreset(p)}
+							title={presetTitle}
+							aria-label={presetTitle}
+							aria-pressed={isActive}
+						>
+							{#if activeVariant === 'hospital'}
+								<svg viewBox="0 0 970.62 970.62" width="38" height="38" aria-hidden="true">
+									{#if p.bgShape === 'circle'}
+										<circle cx="485.31" cy="485.31" r="461.76" fill={p.bgCircle}></circle>
+									{:else if p.bgShape === 'solid'}
+										<rect x="0" y="0" width="970.62" height="970.62" rx="96" fill={p.bgCircle}
+										></rect>
+									{/if}
+									<g transform="translate(0, 6.15)">
+										<g fill={p.paw}>
+											<path d={logoPaths['paw-toe-right'].d}></path>
+											<path d={logoPaths['paw-toe-center-right'].d}></path>
+											<path d={logoPaths['paw-toe-center-left'].d}></path>
+											<path d={logoPaths['paw-toe-left'].d}></path>
+											<path d={logoPaths['paw-pad'].d}></path>
+										</g>
+										<path fill={p.vetCrew} d={logoPaths['text-vet-crew'].d}></path>
+										<path fill={p.hospital ?? hospitalColor} d={logoPaths['text-hospital'].d}
+										></path>
+									</g>
+								</svg>
+							{:else if activeVariant === 'emergency'}
+								<svg viewBox="0 0 970.62 970.62" width="38" height="38" aria-hidden="true">
+									{#if p.bgShape === 'circle'}
+										<circle cx="485.31" cy="485.31" r="461.76" fill={p.bgCircle}></circle>
+									{:else if p.bgShape === 'solid'}
+										<rect x="0" y="0" width="970.62" height="970.62" rx="96" fill={p.bgCircle}
+										></rect>
+									{/if}
+									<g transform="translate(0, 6.15)">
+										<g fill={p.paw}>
+											<path d={emergencyLogoPaths['paw-toe-right'].d}></path>
+											<path d={emergencyLogoPaths['paw-toe-center-right'].d}></path>
+											<path d={emergencyLogoPaths['paw-toe-center-left'].d}></path>
+											<path d={emergencyLogoPaths['paw-toe-left'].d}></path>
+											<path d={emergencyLogoPaths['paw-pad'].d}></path>
+										</g>
+										<path fill={p.vetCrew} d={emergencyLogoPaths['text-vet-crew'].d}></path>
+										<path
+											transform="translate(480, 772) scale(1.08) translate(-510, -775)"
+											fill={p.emergency ?? emergencyColor}
+											d={emergencyLogoPaths['text-emergency'].d}
+										></path>
+									</g>
+								</svg>
+							{:else}
+								<svg viewBox="0 0 4096 4096" width="38" height="38" aria-hidden="true">
+									{#if p.bgShape === 'circle'}
+										<circle cx="2048" cy="2048" r="1948.6" fill={p.bgCircle}></circle>
+									{:else if p.bgShape === 'solid'}
+										<rect x="0" y="0" width="4096" height="4096" rx="400" fill={p.bgCircle}></rect>
+									{/if}
+									<g fill={p.paw}>
+										<path fill-rule="evenodd" d={vetcrewLogoPaths.paths['paw-toe-left']}></path>
+										<path fill-rule="evenodd" d={vetcrewLogoPaths.paths['paw-toe-center-left']}
+										></path>
+										<path fill-rule="evenodd" d={vetcrewLogoPaths.paths['paw-toe-center-right']}
+										></path>
+										<path fill-rule="evenodd" d={vetcrewLogoPaths.paths['paw-toe-right']}></path>
+										<path fill-rule="evenodd" d={vetcrewLogoPaths.paths['paw-pad']}></path>
+									</g>
+									<path
+										fill-rule="evenodd"
+										fill={p.vetCrew}
+										d={vetcrewLogoPaths.paths['text-vet-crew']}
+									></path>
+								</svg>
+							{/if}
+						</button>
+					{/each}
+				</div>
+			</div>
+
+			<!-- 1. Background Shape & Preview Stage Switcher -->
 			<div class="control-row bg-toggle-row">
-				<div class="row-meta">
+				<div class="control-block">
 					<span class="control-title">
 						{langStore.current === 'uk' ? 'Форма підкладки:' : 'Background Style:'}
 					</span>
-				</div>
-				<div class="toggle-pill-wrap">
-					<button
-						type="button"
-						class="pill-btn"
-						class:is-active={bgShape === 'circle'}
-						onclick={() => {
-							setShape('circle');
-							selectGroup('bgCircle');
-						}}
-						title={langStore.current === 'uk' ? 'Канонічна кругла емблема' : 'Round emblem badge'}
-					>
-						<svg
-							width="13"
-							height="13"
-							viewBox="0 0 24 24"
-							fill="currentColor"
-							class="pill-icon"
-							aria-hidden="true"
+					<div class="toggle-pill-wrap">
+						<button
+							type="button"
+							class="pill-btn"
+							class:is-active={bgShape === 'circle'}
+							onclick={() => {
+								setShape('circle');
+								selectGroup('bgCircle');
+							}}
+							title={langStore.current === 'uk' ? 'Канонічна кругла емблема' : 'Round emblem badge'}
 						>
-							<circle cx="12" cy="12" r="9"></circle>
-						</svg>
+							<svg
+								width="13"
+								height="13"
+								viewBox="0 0 24 24"
+								fill="currentColor"
+								class="pill-icon"
+								aria-hidden="true"
+							>
+								<circle cx="12" cy="12" r="9"></circle>
+							</svg>
 
-						<span>{langStore.current === 'uk' ? 'Кругла' : 'Circle'}</span>
-					</button>
-					<button
-						type="button"
-						class="pill-btn"
-						class:is-active={bgShape === 'solid'}
-						onclick={() => {
-							setShape('solid');
-							selectGroup('bgCircle');
-						}}
-						title={langStore.current === 'uk'
-							? 'Суцільна заливка артборду'
-							: 'Full solid canvas fill'}
-					>
-						<svg
-							width="13"
-							height="13"
-							viewBox="0 0 24 24"
-							fill="currentColor"
-							class="pill-icon"
-							aria-hidden="true"
+							<span>{langStore.current === 'uk' ? 'Кругла' : 'Circle'}</span>
+						</button>
+						<button
+							type="button"
+							class="pill-btn"
+							class:is-active={bgShape === 'solid'}
+							onclick={() => {
+								setShape('solid');
+								selectGroup('bgCircle');
+							}}
+							title={langStore.current === 'uk'
+								? 'Суцільна заливка артборду'
+								: 'Full solid canvas fill'}
 						>
-							<rect x="3" y="3" width="18" height="18" rx="4"></rect>
-						</svg>
-						<span>{langStore.current === 'uk' ? 'Суцільна' : 'Solid'}</span>
-					</button>
-					<button
-						type="button"
-						class="pill-btn"
-						class:is-active={bgShape === 'transparent'}
-						onclick={() => setShape('transparent')}
-						title={langStore.current === 'uk'
-							? 'Без підкладки (прозорий фон)'
-							: 'Transparent without fill'}
-					>
-						<svg
-							width="13"
-							height="13"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2.5"
-							stroke-dasharray="3.5 2.5"
-							stroke-linecap="round"
-							class="pill-icon"
-							aria-hidden="true"
+							<svg
+								width="13"
+								height="13"
+								viewBox="0 0 24 24"
+								fill="currentColor"
+								class="pill-icon"
+								aria-hidden="true"
+							>
+								<rect x="3" y="3" width="18" height="18" rx="4"></rect>
+							</svg>
+							<span>{langStore.current === 'uk' ? 'Суцільна' : 'Solid'}</span>
+						</button>
+						<button
+							type="button"
+							class="pill-btn"
+							class:is-active={bgShape === 'transparent'}
+							onclick={() => setShape('transparent')}
+							title={langStore.current === 'uk'
+								? 'Без підкладки (прозорий фон)'
+								: 'Transparent without fill'}
 						>
-							<circle cx="12" cy="12" r="8.75"></circle>
-						</svg>
-						<span>
-							{langStore.current === 'uk' ? 'Без фону' : 'No Fill'}
-						</span>
-					</button>
+							<svg
+								width="13"
+								height="13"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.5"
+								stroke-dasharray="3.5 2.5"
+								stroke-linecap="round"
+								class="pill-icon"
+								aria-hidden="true"
+							>
+								<circle cx="12" cy="12" r="8.75"></circle>
+							</svg>
+							<span>
+								{langStore.current === 'uk' ? 'Без фону' : 'No Fill'}
+							</span>
+						</button>
+					</div>
+				</div>
+
+				<div class="stage-toolbar">
+					<StageBgSwitcher bind:current={previewGrid} />
 				</div>
 			</div>
 
@@ -810,6 +1218,19 @@
 						<div class="tab-text">
 							<span class="tab-name">HOSPITAL</span>
 							<code class="tab-hex">{hospitalColor}</code>
+						</div>
+					</button>
+				{:else if activeVariant === 'emergency'}
+					<button
+						type="button"
+						class="element-tab"
+						class:is-selected={activeGroup === 'emergency'}
+						onclick={() => selectGroup('emergency')}
+					>
+						<span class="tab-indicator" style:background-color={emergencyColor}></span>
+						<div class="tab-text">
+							<span class="tab-name">EMERGENCY</span>
+							<code class="tab-hex">{emergencyColor}</code>
 						</div>
 					</button>
 				{/if}
@@ -920,46 +1341,50 @@
 		background: rgba(16, 30, 20, 0.18);
 	}
 
-	/* PRESETS BAR */
+	/* PRESETS BAR (inside controls-panel) */
 	.presets-bar {
-		display: flex;
-		align-items: center;
-		gap: 0.85rem;
-		flex-wrap: wrap;
-		padding: 0.85rem 1.25rem;
-		background: var(--bg-secondary);
-		border-radius: 14px;
-		border: 1px solid var(--border);
-	}
-
-	.bar-label {
-		font-size: 0.82rem;
-		font-weight: 700;
-		color: var(--fg-secondary);
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
+		padding-bottom: 1.15rem;
+		border-bottom: 1px solid var(--border);
 	}
 
 	.presets-list {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 6px;
 		flex-wrap: wrap;
 	}
 
 	.preset-chip {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.45rem;
-		padding: 0.35rem 0.75rem;
-		border-radius: 20px;
-		background: var(--panel-bg);
-		border: 1px solid var(--border);
-		color: var(--fg-primary);
-		font-size: 0.8rem;
-		font-weight: 600;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		padding: 3px;
+		border-radius: 10px;
+		background: var(--bg-secondary);
+		border: 2px solid var(--border);
 		cursor: pointer;
 		transition: all 0.2s ease;
+	}
+
+	.preset-chip--checker {
+		background-color: #f9fafb;
+		background-image:
+			linear-gradient(45deg, #e5e7eb 25%, transparent 25%),
+			linear-gradient(-45deg, #e5e7eb 25%, transparent 25%),
+			linear-gradient(45deg, transparent 75%, #e5e7eb 75%),
+			linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+		background-size: 12px 12px;
+		background-position:
+			0 0,
+			0 6px,
+			6px -6px,
+			-6px 0;
+	}
+
+	.preset-chip--dark-stage {
+		background: #1c261f;
 	}
 
 	.preset-chip:hover {
@@ -969,19 +1394,12 @@
 
 	.preset-chip.is-active {
 		border-color: var(--brand-leaf);
-		background: rgba(89, 143, 58, 0.12);
-		color: var(--brand-leaf);
+		box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-leaf) 28%, transparent);
 	}
 
-	.preset-dot {
-		width: 10px;
-		height: 10px;
-		border-radius: 50%;
-		border: 1px solid rgba(0, 0, 0, 0.15);
-	}
-
-	.preset-dot--solid {
-		border-radius: 2px;
+	:global(.dark) .preset-chip.is-active {
+		border-color: var(--brand-gold, #ffb327);
+		box-shadow: 0 0 0 2px rgba(255, 179, 39, 0.3);
 	}
 
 	/* WORKSPACE */
@@ -1115,10 +1533,10 @@
 		flex-wrap: wrap;
 	}
 
-	.row-meta {
+	.control-block {
 		display: flex;
 		flex-direction: column;
-		gap: 0.15rem;
+		gap: 0.45rem;
 	}
 
 	.control-title {
