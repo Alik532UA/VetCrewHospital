@@ -1763,7 +1763,7 @@
 	.qr-services-grid {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 1.25rem;
+		gap: 0.9rem;
 	}
 
 	.qr-card {
@@ -2292,13 +2292,13 @@
 	}
 
 	/* RESPONSIVE LAYOUT BREAKPOINTS */
-	@media (max-width: 1200px) {
+	@media (max-width: 860px) {
 		.qr-services-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
-	@container (max-width: 1200px) {
+	@container (max-width: 860px) {
 		.qr-services-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
