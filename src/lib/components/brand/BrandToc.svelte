@@ -1,9 +1,9 @@
-<script lang="ts">
-	import { themeStore } from '#lib/theme.svelte.ts';
-	import SectionToc, { type SectionTocItem } from '#lib/components/brand/SectionToc.svelte';
+<script module lang="ts">
+	import type { SectionTocItem } from '#lib/components/brand/SectionToc.svelte';
 
-	interface TocSection extends SectionTocItem {
+	export interface TocSection extends SectionTocItem {
 		iconType:
+			| 'overview'
 			| 'palette'
 			| 'paw'
 			| 'naming'
@@ -18,6 +18,13 @@
 	}
 
 	export const SECTIONS: TocSection[] = [
+		{
+			id: 'sections-overview',
+			num: '00',
+			titleUk: 'Розділи брендбуку',
+			titleEn: 'BrandBook Sections',
+			iconType: 'overview'
+		},
 		{
 			id: 'palette',
 			num: '01',
@@ -90,12 +97,17 @@
 			iconType: 'card'
 		}
 	];
+</script>
+
+<script lang="ts">
+	import { themeStore } from '#lib/theme.svelte.ts';
+	import SectionToc from '#lib/components/brand/SectionToc.svelte';
 
 	interface Props {
 		activeId?: string;
 	}
 
-	let { activeId = $bindable('palette') }: Props = $props();
+	let { activeId = $bindable('sections-overview') }: Props = $props();
 </script>
 
 <SectionToc
@@ -105,7 +117,24 @@
 	navLabelEn="BrandBook Contents"
 >
 	{#snippet icon(s)}
-		{#if s.iconType === 'palette'}
+		{#if s.iconType === 'overview'}
+			<svg
+				width="20"
+				height="20"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<rect width="7" height="7" x="3" y="3" rx="1.5" />
+				<rect width="7" height="7" x="14" y="3" rx="1.5" />
+				<rect width="7" height="7" x="3" y="14" rx="1.5" />
+				<rect width="7" height="7" x="14" y="14" rx="1.5" />
+			</svg>
+		{:else if s.iconType === 'palette'}
 			<svg
 				width="21"
 				height="21"
