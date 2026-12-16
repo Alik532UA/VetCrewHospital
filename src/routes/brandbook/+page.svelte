@@ -497,7 +497,7 @@
 													</g>
 													<path fill="#FFFFFF" d={emergencyLogoPaths['text-vet-crew'].d} />
 													<path
-														transform="translate(480, 772) scale(1.08) translate(-510, -775)"
+														transform="translate(474, 758) scale(1.08) translate(-510, -775)"
 														fill="#E51919"
 														d={emergencyLogoPaths['text-emergency'].d}
 													/>

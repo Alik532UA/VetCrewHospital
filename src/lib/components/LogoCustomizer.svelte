@@ -556,7 +556,7 @@
       <path id="paw-pad" d="${emergencyLogoPaths['paw-pad'].d}"/>
     </g>
     <path id="text-vet-crew" fill="${vetCrewColor}" d="${emergencyLogoPaths['text-vet-crew'].d}"/>
-    <path id="text-emergency" transform="translate(480, 772) scale(1.08) translate(-510, -775)" fill="${emergencyColor}" d="${emergencyLogoPaths['text-emergency'].d}"/>
+    <path id="text-emergency" transform="translate(474, 758) scale(1.08) translate(-510, -775)" fill="${emergencyColor}" d="${emergencyLogoPaths['text-emergency'].d}"/>
   </g>
 </svg>`;
 		} else {
@@ -863,7 +863,7 @@
 
 							<path
 								id="live-text-emergency-em"
-								transform="translate(480, 772) scale(1.08) translate(-510, -775)"
+								transform="translate(474, 758) scale(1.08) translate(-510, -775)"
 								fill={emergencyColor}
 								d={emergencyLogoPaths['text-emergency'].d}
 							></path>
@@ -1037,7 +1037,7 @@
 										</g>
 										<path fill={p.vetCrew} d={emergencyLogoPaths['text-vet-crew'].d}></path>
 										<path
-											transform="translate(480, 772) scale(1.08) translate(-510, -775)"
+											transform="translate(474, 758) scale(1.08) translate(-510, -775)"
 											fill={p.emergency ?? emergencyColor}
 											d={emergencyLogoPaths['text-emergency'].d}
 										></path>
