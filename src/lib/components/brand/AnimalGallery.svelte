@@ -1054,7 +1054,6 @@
 		border-radius: 999px;
 		background: rgba(0, 0, 0, 0.68);
 		backdrop-filter: blur(6px);
-		-webkit-backdrop-filter: blur(6px);
 		color: #ffffff;
 		font-size: 0.62rem;
 		font-weight: 700;
@@ -1175,7 +1174,6 @@
 		z-index: 10050;
 		background: rgba(0, 0, 0, 0.82);
 		backdrop-filter: blur(14px);
-		-webkit-backdrop-filter: blur(14px);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -1202,7 +1200,6 @@
 		height: min(88dvh, 800px);
 		box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
 		backdrop-filter: blur(24px);
-		-webkit-backdrop-filter: blur(24px);
 		display: flex;
 		flex-direction: column;
 		overflow: hidden;
@@ -1388,7 +1385,6 @@
 		background: var(--panel-bg);
 		border: 1px solid var(--border);
 		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
 		color: var(--fg-primary);
 		display: flex;
 		align-items: center;

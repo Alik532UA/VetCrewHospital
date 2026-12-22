@@ -335,7 +335,6 @@
 		gap: var(--toc-gap);
 		background: var(--panel-bg);
 		backdrop-filter: blur(14px);
-		-webkit-backdrop-filter: blur(14px);
 		padding: var(--toc-pad);
 		border-radius: calc(var(--toc-btn-size) * 0.4 + 4px);
 		border: 1px solid var(--border);

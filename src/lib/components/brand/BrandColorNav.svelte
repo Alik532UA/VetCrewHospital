@@ -787,7 +787,6 @@
 		gap: 0.55rem;
 		background: var(--panel-bg);
 		backdrop-filter: blur(14px);
-		-webkit-backdrop-filter: blur(14px);
 		padding: 0.55rem;
 		border-radius: 18px;
 		border: 1px solid var(--border);

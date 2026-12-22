@@ -475,7 +475,6 @@
 		border: 1.5px solid var(--border);
 		border-radius: 18px;
 		backdrop-filter: blur(14px);
-		-webkit-backdrop-filter: blur(14px);
 	}
 
 	.tester-toolbar {

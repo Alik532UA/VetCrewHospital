@@ -90,7 +90,6 @@ body:has(.favicon-page) {
 	font-weight: 700;
 	cursor: pointer;
 	backdrop-filter: blur(12px);
-	-webkit-backdrop-filter: blur(12px);
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 	transition: all 0.2s ease;
 }
@@ -122,7 +121,6 @@ body:has(.favicon-page) {
 	border: 1px solid var(--border);
 	width: fit-content;
 	backdrop-filter: blur(12px);
-	-webkit-backdrop-filter: blur(12px);
 	transition: all 0.25s ease;
 }
 
@@ -216,7 +214,6 @@ body:has(.favicon-page) {
 	border-radius: 1.75rem;
 	padding: 2.25rem;
 	backdrop-filter: blur(20px) saturate(180%);
-	-webkit-backdrop-filter: blur(20px) saturate(180%);
 	box-shadow: var(--panel-shadow);
 	display: flex;
 	flex-direction: column;

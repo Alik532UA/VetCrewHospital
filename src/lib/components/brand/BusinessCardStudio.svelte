@@ -798,7 +798,6 @@
 	.card-mockup-outer.is-frosted {
 		background: rgba(255, 255, 255, 0.28);
 		backdrop-filter: blur(8px) saturate(135%);
-		-webkit-backdrop-filter: blur(8px) saturate(135%);
 		border: 1.5px solid rgba(255, 255, 255, 0.65);
 		box-shadow:
 			0 28px 60px -12px rgba(0, 0, 0, 0.28),

@@ -276,7 +276,6 @@
 		justify-content: center;
 		padding: 20px;
 		background: rgba(0, 0, 0, 0.55);
-		-webkit-backdrop-filter: blur(8px);
 		backdrop-filter: blur(8px);
 	}
 
@@ -287,7 +286,6 @@
 		border-radius: 24px;
 		background: var(--panel-bg, rgba(14, 24, 16, 0.92));
 		backdrop-filter: blur(20px) saturate(180%);
-		-webkit-backdrop-filter: blur(20px) saturate(180%);
 		border: 1px solid var(--panel-border, rgba(255, 255, 255, 0.16));
 		color: var(--text-primary);
 		display: flex;

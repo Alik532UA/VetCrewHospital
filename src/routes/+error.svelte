@@ -277,7 +277,6 @@
 		font-weight: 600;
 		transition: all 0.2s ease;
 		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
 	}
 
 	.ctrl-btn:hover {
@@ -314,7 +313,6 @@
 		width: 100%;
 		text-align: center;
 		backdrop-filter: blur(16px);
-		-webkit-backdrop-filter: blur(16px);
 	}
 
 	.status-pill {

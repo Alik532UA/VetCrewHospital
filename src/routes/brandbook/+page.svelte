@@ -1133,7 +1133,6 @@
 		border-radius: 1.25rem;
 		padding: 1rem 1.25rem;
 		backdrop-filter: blur(16px);
-		-webkit-backdrop-filter: blur(16px);
 	}
 
 	.quick-sections-head {
