@@ -221,6 +221,12 @@
 <JsonLd schema={hospitalSchema} />
 
 <main id="main-content" tabindex="-1" class="page-container state-{scrollState}">
+	<h1 class="visually-hidden">
+		{langStore.current === 'uk'
+			? 'Vet Crew Hospital — центр лікування екзотичних та диких тварин в Одесі'
+			: 'Vet Crew Hospital — care center for exotic and wild animals in Odesa'}
+	</h1>
+
 	<!-- Central Hero SVG Logo with dynamic cursor reactivity -->
 	<section class="hero-center state-{scrollState}" aria-label="Vet Crew Hospital">
 		<VetCrewLogo />
