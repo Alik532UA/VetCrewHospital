@@ -678,7 +678,7 @@
 		border: 1.5px solid var(--border);
 		background: var(--bg-secondary);
 		color: var(--fg-primary);
-		font-size: 0.95rem;
+		font-size: 1rem;
 		font-weight: 500;
 		outline: none;
 		transition: all 0.2s ease;

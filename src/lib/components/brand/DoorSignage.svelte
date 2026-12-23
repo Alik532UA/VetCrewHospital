@@ -1699,14 +1699,14 @@
 	}
 
 	.angle-num-input {
-		width: 48px;
+		width: 60px;
 		height: 28px;
 		padding: 0 12px 0 6px;
 		border-radius: 6px;
 		border: 1px solid var(--border);
 		background: var(--bg-secondary);
 		color: var(--fg-primary);
-		font-size: 0.8rem;
+		font-size: 1rem;
 		font-weight: 700;
 		font-family: monospace;
 		text-align: right;

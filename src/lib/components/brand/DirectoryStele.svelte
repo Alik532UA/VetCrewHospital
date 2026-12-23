@@ -2246,10 +2246,10 @@
 	}
 
 	.num-input {
-		width: 48px;
+		width: 60px;
 		border: none;
 		background: transparent;
-		font-size: 0.85rem;
+		font-size: 1rem;
 		font-weight: 700;
 		color: var(--text-primary);
 		text-align: right;

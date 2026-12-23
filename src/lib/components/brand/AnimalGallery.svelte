@@ -932,7 +932,7 @@
 		border: 1px solid var(--border);
 		background: var(--panel-bg);
 		color: var(--fg-primary);
-		font-size: 0.8rem;
+		font-size: 1rem;
 		outline: none;
 		transition: border-color 0.2s ease;
 	}
