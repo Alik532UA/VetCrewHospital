@@ -7,9 +7,13 @@
 	import {
 		CARD_DIMENSIONS,
 		CARD_INFO,
+		CORNER_RADIUS_MM,
+		UNITS_PER_MM,
 		generateCardSvg,
 		EMBLEM_VARIANTS,
+		type CardCorners,
 		type CardFormat,
+		type CardLayout,
 		type CardMaterial,
 		type CardSide,
 		type FrostedInk,
@@ -20,6 +24,8 @@
 	// Studio States
 	let material = $state<CardMaterial>('frosted');
 	let format = $state<CardFormat>('standard');
+	let layout = $state<CardLayout>('single');
+	let corners = $state<CardCorners>('rounded');
 	let side = $state<CardSide>('front');
 	let frostedInk = $state<FrostedInk>('dark');
 	let solidTheme = $state<SolidTheme>('dark');
@@ -31,19 +37,34 @@
 	// Derived dimension & aspect ratio
 	let currentDim = $derived(CARD_DIMENSIONS[format]);
 
-	// In double-sided mode, side can be front or back.
-	// In frosted or single-sided mode, side is always 'back' (which holds the full contact grid).
-	let effectiveSide = $derived.by<CardSide>(() => {
-		if (material === 'double') return side;
-		return 'back';
+	const LAYOUT_OPTIONS: { id: CardLayout; nameUk: string; nameEn: string }[] = [
+		{ id: 'single', nameUk: 'Одна', nameEn: 'One' },
+		{ id: 'split', nameUk: 'Дві: лого / інфо', nameEn: 'Two: logo / info' },
+		{ id: 'classic', nameUk: 'Дві: лого з обох боків', nameEn: 'Two: logo on both' }
+	];
+
+	let isTwoSided = $derived(layout !== 'single');
+
+	// Percentages keep the preview radius true to the printed millimetres at any width
+	let previewRadius = $derived.by(() => {
+		if (corners === 'sharp') return '0';
+		const radius = CORNER_RADIUS_MM * UNITS_PER_MM;
+		return `${(radius / currentDim.widthUnits) * 100}% / ${(radius / currentDim.heightUnits) * 100}%`;
 	});
+
+	function selectLayout(next: CardLayout) {
+		layout = next;
+		side = 'front';
+	}
 
 	// Generated SVG string (1:1 source for preview & export)
 	let activeSvg = $derived(
 		generateCardSvg({
 			format,
 			material,
-			side: effectiveSide,
+			layout,
+			corners,
+			side,
 			frostedInk,
 			solidTheme,
 			emblemVariant,
@@ -60,12 +81,12 @@
 
 	// Filename generator
 	function getExportFilename(ext: 'svg' | 'png', resLabel?: string): string {
-		const matName = material === 'frosted' ? 'frosted-acrylic' : material;
-		const sideName = material === 'double' ? `-${side}` : '';
+		const matName = material === 'frosted' ? 'frosted-acrylic' : 'cardstock';
+		const sideName = isTwoSided ? `-${layout}-${side}` : '-single';
 		const inkName = material === 'frosted' ? `-${frostedInk}-ink` : `-${solidTheme}`;
 		const emblemPart = `-emblem-${emblemVariant}`;
 		const resPart = resLabel ? `-${resLabel}` : '';
-		return `vet-crew-card-${matName}${inkName}${emblemPart}-${format}${sideName}${resPart}.${ext}`;
+		return `vet-crew-card-${matName}${inkName}${emblemPart}-${format}${sideName}-${corners}${resPart}.${ext}`;
 	}
 
 	async function downloadCurrentSvg() {
@@ -103,11 +124,12 @@
 			<span class="group-label">
 				{langStore.current === 'uk' ? 'Матеріал візитки:' : 'Card Material:'}
 			</span>
-			<div class="pill-tabs" role="tablist">
+			<div class="pill-tabs">
 				<button
 					type="button"
 					class="pill-tab"
 					class:active={material === 'frosted'}
+					aria-pressed={material === 'frosted'}
 					onclick={() => {
 						material = 'frosted';
 						stageTheme = 'checker'; // Best for showing transparent acrylic
@@ -129,8 +151,9 @@
 				<button
 					type="button"
 					class="pill-tab"
-					class:active={material === 'double'}
-					onclick={() => (material = 'double')}
+					class:active={material === 'solid'}
+					aria-pressed={material === 'solid'}
+					onclick={() => (material = 'solid')}
 				>
 					<svg
 						width="15"
@@ -141,27 +164,58 @@
 						stroke-width="2"
 					>
 						<rect x="2" y="5" width="20" height="14" rx="2"></rect>
-						<path d="M12 5v14"></path>
 					</svg>
-					<span>{langStore.current === 'uk' ? 'Двостороння' : 'Double-Sided'}</span>
+					<span>{langStore.current === 'uk' ? 'Картон' : 'Cardstock'}</span>
+				</button>
+			</div>
+		</div>
+
+		<!-- Sides / Layout -->
+		<div class="toolbar-group">
+			<span class="group-label">
+				{langStore.current === 'uk' ? 'Сторони:' : 'Sides:'}
+			</span>
+			<div class="pill-tabs">
+				{#each LAYOUT_OPTIONS as option (option.id)}
+					<button
+						type="button"
+						class="pill-tab"
+						class:active={layout === option.id}
+						aria-pressed={layout === option.id}
+						onclick={() => selectLayout(option.id)}
+					>
+						<span>{langStore.current === 'uk' ? option.nameUk : option.nameEn}</span>
+					</button>
+				{/each}
+			</div>
+		</div>
+
+		<!-- Corner Shape -->
+		<div class="toolbar-group">
+			<span class="group-label">
+				{langStore.current === 'uk' ? 'Кути:' : 'Corners:'}
+			</span>
+			<div class="pill-tabs">
+				<button
+					type="button"
+					class="pill-tab"
+					class:active={corners === 'rounded'}
+					aria-pressed={corners === 'rounded'}
+					onclick={() => (corners = 'rounded')}
+				>
+					<span>
+						{langStore.current === 'uk' ? 'Закруглені' : 'Rounded'} ({CORNER_RADIUS_MM}
+						{langStore.current === 'uk' ? 'мм' : 'mm'})
+					</span>
 				</button>
 				<button
 					type="button"
 					class="pill-tab"
-					class:active={material === 'single'}
-					onclick={() => (material = 'single')}
+					class:active={corners === 'sharp'}
+					aria-pressed={corners === 'sharp'}
+					onclick={() => (corners = 'sharp')}
 				>
-					<svg
-						width="15"
-						height="15"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-					>
-						<rect x="2" y="5" width="20" height="14" rx="2"></rect>
-					</svg>
-					<span>{langStore.current === 'uk' ? 'Одностороння' : 'Single-Sided'}</span>
+					<span>{langStore.current === 'uk' ? 'Гострі' : 'Sharp'}</span>
 				</button>
 			</div>
 		</div>
@@ -298,7 +352,7 @@
 	</div>
 
 	<!-- SUB-HEADER FOR DOUBLE-SIDED: SIDE SWITCHER TABS -->
-	{#if material === 'double'}
+	{#if isTwoSided}
 		<div class="side-selector-bar">
 			<div class="side-switch-btn-wrap">
 				<button
@@ -349,35 +403,36 @@
 				</button>
 			</div>
 			<span class="side-hint">
-				{langStore.current === 'uk'
-					? side === 'front'
-						? 'Лицьова: лаконічний фірмовий логотип та слоган'
-						: 'Зворот: телефон +380 77 501 01 01, QR-код Telegram та адреса'
-					: side === 'front'
-						? 'Front: Minimalist hospital logo & brand slogan'
-						: 'Back: Emergency phone, Telegram QR code, and address'}
+				{#if side === 'back'}
+					{langStore.current === 'uk'
+						? 'Зворот: телефон, QR-код Telegram, адреса та сайт'
+						: 'Back: phone, Telegram QR code, address and website'}
+				{:else if layout === 'split'}
+					{langStore.current === 'uk' ? 'Лицьова: тільки логотип' : 'Front: logo only'}
+				{:else}
+					{langStore.current === 'uk'
+						? 'Лицьова: логотип, сайт та адреса'
+						: 'Front: logo, website and address'}
+				{/if}
+				{#if material === 'frosted'}
+					<strong class="side-warning">
+						{langStore.current === 'uk'
+							? 'На прозорому пластику друк може просвічувати з іншого боку.'
+							: 'On clear plastic the print may show through from the other side.'}
+					</strong>
+				{/if}
 			</span>
 		</div>
 	{/if}
 
 	<!-- INTERACTIVE STAGE PREVIEW -->
 	<div class="preview-stage stage--{stageTheme}">
-		<!-- Decorative stage label -->
-		<div class="stage-tag">
-			<span>{currentDim.nameUk}</span>
-			{#if material === 'frosted'}
-				<span class="tag-badge frosted-badge">
-					{langStore.current === 'uk' ? 'Прозорий акрил' : 'Frosted Plastic'}
-				</span>
-			{/if}
-		</div>
-
 		<!-- Physical card mockup container -->
 		<div
 			class="card-mockup-outer"
 			class:is-frosted={material === 'frosted'}
 			class:is-white-ink={material === 'frosted' && frostedInk === 'white'}
-			style="aspect-ratio: {currentDim.aspectRatio};"
+			style="aspect-ratio: {currentDim.aspectRatio}; border-radius: {previewRadius};"
 		>
 			<!-- Frosted Glare Layer (Acrylic Light Sheen) -->
 			{#if material === 'frosted'}
@@ -534,6 +589,7 @@
 	.toolbar-group {
 		display: flex;
 		align-items: center;
+		flex-wrap: wrap;
 		gap: 0.55rem;
 	}
 
@@ -546,6 +602,7 @@
 
 	.pill-tabs {
 		display: inline-flex;
+		flex-wrap: wrap;
 		align-items: center;
 		background: var(--color-surface-variant, #f3f4f6);
 		border-radius: 8px;
@@ -640,6 +697,7 @@
 
 	.side-switch-btn-wrap {
 		display: inline-flex;
+		flex-wrap: wrap;
 		gap: 0.5rem;
 	}
 
@@ -679,6 +737,16 @@
 	.side-hint {
 		font-size: 0.8rem;
 		color: var(--color-text-muted, #6b7280);
+	}
+
+	.side-warning {
+		display: block;
+		color: #92400e;
+		font-weight: 600;
+	}
+
+	:global([data-theme='dark']) .side-warning {
+		color: #fbbf24;
 	}
 
 	/* PREVIEW STAGE */
@@ -731,52 +799,11 @@
 		background: #13371b;
 	}
 
-	.stage-tag {
-		position: absolute;
-		top: 1rem;
-		left: 1rem;
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		font-size: 0.75rem;
-		font-weight: 600;
-		color: #4b5563;
-		background: rgba(255, 255, 255, 0.85);
-		backdrop-filter: blur(8px);
-		padding: 0.25rem 0.65rem;
-		border-radius: 6px;
-		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-	}
-
-	:global([data-theme='dark']) .stage-tag {
-		background: rgba(0, 0, 0, 0.65);
-		color: #9ca3af;
-	}
-
-	.tag-badge {
-		font-size: 0.7rem;
-		padding: 0.15rem 0.4rem;
-		border-radius: 4px;
-		font-weight: 700;
-		text-transform: uppercase;
-	}
-
-	.frosted-badge {
-		background: #e0f2fe;
-		color: #0369a1;
-	}
-
-	:global([data-theme='dark']) .frosted-badge {
-		background: rgba(14, 165, 233, 0.2);
-		color: #38bdf8;
-	}
-
 	/* CARD MOCKUP CONTAINER */
 	.card-mockup-outer {
 		position: relative;
 		width: 100%;
 		max-width: 580px;
-		border-radius: 12px;
 		box-shadow:
 			0 20px 45px -10px rgba(0, 0, 0, 0.35),
 			0 10px 20px -5px rgba(0, 0, 0, 0.2),
@@ -824,7 +851,7 @@
 	.frosted-stack-accent {
 		position: absolute;
 		inset: 0;
-		border-radius: 12px;
+		border-radius: inherit;
 		background: rgba(255, 255, 255, 0.04);
 		pointer-events: none;
 		z-index: 0;

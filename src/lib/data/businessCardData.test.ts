@@ -84,7 +84,8 @@ describe('Business Card Data & Generator (ADR 0003)', () => {
 
 	it('генерує валідний SVG для двосторонньої візитки (лице та зворот)', () => {
 		const front = generateCardSvg({
-			material: 'double',
+			material: 'solid',
+			layout: 'classic',
 			side: 'front',
 			solidTheme: 'dark',
 			lang: 'uk'
@@ -101,7 +102,8 @@ describe('Business Card Data & Generator (ADR 0003)', () => {
 		expect(front).not.toContain('telegram-qr-modules');
 
 		const back = generateCardSvg({
-			material: 'double',
+			material: 'solid',
+			layout: 'classic',
 			side: 'back',
 			solidTheme: 'dark',
 			lang: 'uk'
@@ -118,7 +120,7 @@ describe('Business Card Data & Generator (ADR 0003)', () => {
 
 	it('генерує валідний SVG для односторонньої картки (solid)', () => {
 		const singleDark = generateCardSvg({
-			material: 'single',
+			material: 'solid',
 			solidTheme: 'dark',
 			lang: 'uk'
 		});
@@ -132,7 +134,7 @@ describe('Business Card Data & Generator (ADR 0003)', () => {
 		expect(singleDark).not.toContain('>Telegram<');
 
 		const singleLight = generateCardSvg({
-			material: 'single',
+			material: 'solid',
 			solidTheme: 'light',
 			lang: 'en'
 		});
@@ -140,6 +142,41 @@ describe('Business Card Data & Generator (ADR 0003)', () => {
 		expect(singleLight).toContain('4 Maystrova St');
 		expect(singleLight).not.toContain('Mon–Fri');
 		expect(singleLight).not.toContain('VETERINARY HOSPITAL');
+	});
+
+	it('двостороння «лого / інфо»: на лицьовій лише емблема, на звороті решта без емблеми', () => {
+		for (const format of ['standard', 'euro'] as const) {
+			const front = generateCardSvg({ layout: 'split', side: 'front', format });
+			expect(front).toContain('id="animal-silhouettes"');
+			expect(front).not.toContain('<text');
+			expect(front).not.toContain('telegram-qr-modules');
+
+			const back = generateCardSvg({ layout: 'split', side: 'back', format });
+			expect(back).not.toContain('id="animal-silhouettes"');
+			expect(back).toContain('telegram-qr-modules');
+			expect(back).toContain('Запис у Telegram');
+			expect(back).toContain(CARD_INFO.phoneDisplay);
+			expect(back).toContain(CARD_INFO.addressUk);
+			expect(back).toContain(CARD_INFO.website);
+		}
+	});
+
+	it('кути опціональні: закруглені 3 мм за замовчуванням або гострі, і лінія обрізу повторює форму', () => {
+		const rounded = generateCardSvg({ material: 'solid', showBleed: true });
+		expect(rounded).toContain('fill="#13371B" rx="30"');
+		expect(rounded).toContain('rx="30" fill="none" stroke="#2563EB"');
+
+		const sharp = generateCardSvg({ material: 'solid', corners: 'sharp', showBleed: true });
+		expect(sharp).toContain('fill="#13371B" rx="0"');
+		expect(sharp).toContain('rx="0" fill="none" stroke="#2563EB"');
+	});
+
+	it('на темній картці лого зберігає класичні кольори: біла подушечка та темніший HOSPITAL', () => {
+		const card = generateCardSvg({ material: 'solid', solidTheme: 'dark', layout: 'split' });
+		expect(card).toContain('id="paw-pad" fill="#FFFFFF"');
+		expect(card).toContain('id="text-vet-crew" fill="#FFB327"');
+		expect(card).toContain('id="text-hospital" fill="#598F3A"');
+		expect(card).toContain('id="text-subtitle" fill="#598F3A"');
 	});
 
 	it('включає лінії під обріз та безпечну зону при showBleed: true', () => {

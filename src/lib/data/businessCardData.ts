@@ -5,6 +5,7 @@
 import { renderTelegramQrModules, TELEGRAM_QR_VIEWBOX } from './telegramQrData';
 import {
 	renderEmblemAnimals,
+	DEFAULT_EMBLEM_COLORS,
 	EMBLEM_ANIMALS_VIEWBOX,
 	type EmblemAnimalsColors,
 	type EmblemVariantId
@@ -14,7 +15,14 @@ export type { EmblemVariantId, EmblemVariantInfo } from './emblemAnimalsData';
 export { EMBLEM_VARIANTS } from './emblemAnimalsData';
 
 export type CardFormat = 'standard' | 'euro';
-export type CardMaterial = 'frosted' | 'double' | 'single';
+export type CardMaterial = 'frosted' | 'solid';
+/**
+ * single — one side with everything;
+ * split — front: logo only, back: all other info;
+ * classic — front: logo + website + address, back: everything incl. logo.
+ */
+export type CardLayout = 'single' | 'split' | 'classic';
+export type CardCorners = 'rounded' | 'sharp';
 export type CardSide = 'front' | 'back';
 export type FrostedInk = 'dark' | 'white' | 'brand';
 export type SolidTheme = 'dark' | 'light';
@@ -56,6 +64,8 @@ export const CARD_DIMENSIONS: Record<CardFormat, CardDimension> = {
 
 export const BLEED_MARGIN_MM = 2; // 2mm bleed under die-cut
 export const SAFE_MARGIN_MM = 4; // 4mm inner safe margin
+export const CORNER_RADIUS_MM = 3; // die-cut radius for rounded corners
+export const UNITS_PER_MM = 10; // SVG viewBox units in one millimetre
 
 export interface CardInfoText {
 	clinicName: string;
@@ -114,6 +124,9 @@ export const CARD_CONTACT_ICONS = {
 export interface CardRenderOptions {
 	format?: CardFormat;
 	material?: CardMaterial;
+	layout?: CardLayout;
+	corners?: CardCorners;
+	/** Ignored for the single-sided layout */
 	side?: CardSide;
 	frostedInk?: FrostedInk;
 	solidTheme?: SolidTheme;
@@ -129,6 +142,8 @@ export interface CardRenderOptions {
 export function generateCardSvg(options: CardRenderOptions = {}): string {
 	const format = options.format ?? 'standard';
 	const material = options.material ?? 'frosted';
+	const layout = options.layout ?? 'single';
+	const corners = options.corners ?? 'rounded';
 	const side = options.side ?? 'front';
 	const frostedInk = options.frostedInk ?? 'dark';
 	const solidTheme = options.solidTheme ?? 'dark';
@@ -141,7 +156,7 @@ export function generateCardSvg(options: CardRenderOptions = {}): string {
 	const h = dim.heightUnits;
 
 	const isFrosted = material === 'frosted';
-	const isDoubleFront = material === 'double' && side === 'front';
+	const cornerRadius = corners === 'rounded' ? CORNER_RADIUS_MM * UNITS_PER_MM : 0;
 
 	// Determine palette colors
 	let bgFill: string;
@@ -212,15 +227,12 @@ export function generateCardSvg(options: CardRenderOptions = {}): string {
 			websiteColor = '#93C84A';
 			qrBadgeBg = '#0D2613';
 			qrPlaneFill = '#FFFFFF';
+			// Classic emblem colours; only what would vanish on the dark green card differs
 			emblemColors = {
+				...DEFAULT_EMBLEM_COLORS,
 				circleBg: '#0D2613',
-				paw: '#FFFFFF',
-				pad: '#FFB327',
-				vetCrew: '#FFB327',
-				hospital: '#93C84A',
 				animals: '#FFFFFF',
-				title: '#FFFFFF',
-				subtitle: '#93C84A'
+				title: '#FFFFFF'
 			};
 		} else {
 			bgFill = '#FFFFFF';
@@ -251,7 +263,67 @@ export function generateCardSvg(options: CardRenderOptions = {}): string {
 
 	let content: string;
 
-	if (isDoubleFront) {
+	if (layout === 'split' && side === 'front') {
+		// FRONT of the logo / info card: nothing but the emblem, as large as the safe area allows
+		const logoSize = h - SAFE_MARGIN_MM * UNITS_PER_MM * 2;
+		content = `
+    <!-- FRONT: EMBLEM ONLY -->
+    <svg x="${(w - logoSize) / 2}" y="${(h - logoSize) / 2}" width="${logoSize}" height="${logoSize}" viewBox="${EMBLEM_ANIMALS_VIEWBOX}">
+      ${renderEmblemAnimals(emblemColors, emblemVariant)}
+    </svg>
+    `;
+	} else if (layout === 'split') {
+		// BACK of the logo / info card: contacts on the left, Telegram QR on the right
+		const isEuro = format === 'euro';
+		const contactX = isEuro ? 52 : 60;
+		const rowGap = isEuro ? 70 : 66;
+		const phoneY = h / 2 - rowGap + 10;
+		const dividerX = isEuro ? 484 : 522;
+		const dividerHw = 1.5;
+		const dividerY1 = isEuro ? 75 : 65;
+		const dividerY2 = h - dividerY1;
+		const dividerH = dividerY2 - dividerY1;
+		const qrSize = 280;
+		const qrCenterX = isEuro ? 653 : 708;
+		const pillW = 280;
+		const pillH = 44;
+		const qrY = (h - qrSize - 14 - pillH) / 2;
+
+		const contactRow = (y: number, icon: string, color: string, size: number, text: string) => `
+    <g transform="translate(${contactX}, ${y})">
+      <g transform="translate(0, -23) scale(1.35)" fill="none" stroke="${color === primaryInk ? contactIconColor : color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        ${icon}
+      </g>
+      <text x="46" y="0" font-family="'Montserrat', sans-serif" font-weight="700" font-size="${size}" letter-spacing="0.3" fill="${color}">
+        ${text}
+      </text>
+    </g>`;
+
+		content = `
+    <!-- BACK: CONTACTS -->
+    ${contactRow(phoneY, CARD_CONTACT_ICONS.phone, primaryInk, isEuro ? 29 : 31, CARD_INFO.phoneDisplay)}
+    ${contactRow(phoneY + rowGap, CARD_CONTACT_ICONS.pin, primaryInk, isEuro ? 22 : 23, addressText)}
+    ${contactRow(phoneY + rowGap * 2, CARD_CONTACT_ICONS.globe, websiteColor, isEuro ? 23 : 24, CARD_INFO.website)}
+
+    <!-- CENTER VERTICAL DIVIDER -->
+    <path d="M ${dividerX} ${dividerY1} C ${dividerX - dividerHw} ${dividerY1 + dividerH * 0.28}, ${dividerX - dividerHw} ${dividerY2 - dividerH * 0.28}, ${dividerX} ${dividerY2} C ${dividerX + dividerHw} ${dividerY2 - dividerH * 0.28}, ${dividerX + dividerHw} ${dividerY1 + dividerH * 0.28}, ${dividerX} ${dividerY1} Z" fill="${dividerColor}" opacity="0.65" />
+
+    <!-- BACK: TELEGRAM QR CODE + BOOKING PILL -->
+    <g transform="translate(${qrCenterX - qrSize / 2}, ${qrY})">
+      <svg x="0" y="0" width="${qrSize}" height="${qrSize}" viewBox="${TELEGRAM_QR_VIEWBOX}" fill="${primaryInk}" color="${primaryInk}">
+        <g class="telegram-qr-modules">
+          ${renderTelegramQrModules(centerBg, primaryInk, qrBadgeBg, qrPlaneFill)}
+        </g>
+      </svg>
+    </g>
+    <g transform="translate(${qrCenterX - pillW / 2}, ${qrY + qrSize + 14})">
+      <rect width="${pillW}" height="${pillH}" rx="${pillH / 2}" fill="${pillBg}" />
+      <text x="${pillW / 2}" y="29" text-anchor="middle" font-family="'Montserrat', sans-serif" font-weight="700" font-size="20" fill="${pillTextColor}" letter-spacing="0.3" data-handle="${CARD_INFO.qrCaptionUk}">
+        ${bookingLabel}
+      </text>
+    </g>
+    `;
+	} else if (layout === 'classic' && side === 'front') {
 		// FRONT of Double-Sided card: Centered Official Emblem with Animal Silhouettes & Treatment Center Titles
 		const isEuro = format === 'euro';
 		const centerLogoSize = isEuro ? 390 : 360;
@@ -275,7 +347,7 @@ export function generateCardSvg(options: CardRenderOptions = {}): string {
     </text>
     `;
 	} else {
-		// ALL-IN-ONE LAYOUT (Frosted Acrylic, Single-Sided, or Back of Double-Sided)
+		// ALL-IN-ONE LAYOUT (Single-Sided, or Back of the classic Double-Sided)
 		// Left: Full Official Emblem with Animal Silhouettes & Treatment Center Titles
 		// Middle: Thin Vertical Divider Line
 		// Right: Telegram QR + Pill Badge "Запис у Telegram" + Phone + Address + Website
@@ -384,13 +456,13 @@ export function generateCardSvg(options: CardRenderOptions = {}): string {
 	// Bleed & Safe margin visual guides (only when showBleed is active)
 	let bleedGuides = '';
 	if (showBleed) {
-		const safeMargin = 40; // 4mm
+		const safeMargin = SAFE_MARGIN_MM * UNITS_PER_MM;
 		bleedGuides = `
     <!-- BLEED & TRIM MARGIN GUIDES (PRINT READY) -->
     <rect x="${safeMargin}" y="${safeMargin}" width="${w - safeMargin * 2}" height="${h - safeMargin * 2}" fill="none" stroke="#E11D48" stroke-width="1" stroke-dasharray="4,4" opacity="0.6" />
-    <rect x="0" y="0" width="${w}" height="${h}" fill="none" stroke="#2563EB" stroke-width="1.5" opacity="0.8" />
+    <rect x="0" y="0" width="${w}" height="${h}" rx="${cornerRadius}" fill="none" stroke="#2563EB" stroke-width="1.5" opacity="0.8" />
     <text x="${safeMargin + 6}" y="${safeMargin - 10}" font-family="monospace" font-size="9" fill="#E11D48" opacity="0.8">SAFE AREA (4mm)</text>
-    <text x="6" y="${h - 8}" font-family="monospace" font-size="9" fill="#2563EB" opacity="0.8">CUT LINE (${dim.widthMm}x${dim.heightMm}mm)</text>
+    <text x="${cornerRadius + 6}" y="${h - 8}" font-family="monospace" font-size="9" fill="#2563EB" opacity="0.8">CUT LINE (${dim.widthMm}x${dim.heightMm}mm)</text>
     `;
 	}
 
@@ -402,7 +474,7 @@ export function generateCardSvg(options: CardRenderOptions = {}): string {
     </style>
   </defs>
   <!-- BACKGROUND -->
-  ${bgFill !== 'none' ? `<rect width="${w}" height="${h}" fill="${bgFill}" rx="${isFrosted ? 18 : 0}" />` : ''}
+  ${bgFill !== 'none' ? `<rect width="${w}" height="${h}" fill="${bgFill}" rx="${cornerRadius}" />` : ''}
   
   <!-- CARD BODY -->
   ${content}

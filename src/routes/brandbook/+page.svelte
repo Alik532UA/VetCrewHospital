@@ -111,7 +111,8 @@
 	let previewCardDataUrl = $derived.by(() => {
 		const svg = generateCardSvg({
 			format: 'standard',
-			material: 'double',
+			material: 'solid',
+			layout: 'classic',
 			side: 'back',
 			frostedInk: themeStore.current === 'dark' ? 'white' : 'dark',
 			solidTheme: themeStore.current === 'dark' ? 'dark' : 'light',
