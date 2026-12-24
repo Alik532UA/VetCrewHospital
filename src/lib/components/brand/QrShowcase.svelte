@@ -2,6 +2,7 @@
 	import { asset } from '$app/paths';
 	import type { AssetPath } from '$app/types';
 	import { langStore } from '#lib/lang.svelte.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
 	import { QrDesign } from '#lib/controllers/qrDesign.svelte.ts';
 	import { readTokenFromUrl } from '#lib/utils/configToken.ts';
 	import { parseQrConfig } from '#lib/data/qrShowcase.ts';
@@ -20,8 +21,10 @@
 	async function loadForeground(file: string): Promise<string> {
 		try {
 			const res = await fetch(asset(`brand/qr/${file}` as AssetPath));
+			if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
 			return extractSvgInner(await res.text());
-		} catch {
+		} catch (err) {
+			logService.warn('brand', 'Failed to fetch QR graphics', err);
 			return '';
 		}
 	}
