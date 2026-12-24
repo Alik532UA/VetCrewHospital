@@ -268,16 +268,12 @@
 </div>
 
 <style>
-	/* WORKSPACE LAYOUT */
-
 	@media (max-width: 720px) {
 		.stele-preview-stage {
 			padding: 1rem 0.5rem;
 			min-height: 420px;
 		}
 	}
-
-	/* STAGE COLUMN */
 
 	.stele-preview-stage {
 		display: flex;
@@ -368,8 +364,6 @@
 			stroke-dashoffset: -28;
 		}
 	}
-
-	/* UNIFIED PHYSICAL DIMENSION & ORACAL LAYERS BAR */
 
 	.stele-preview-stage.is-active-target {
 		outline: 2px dashed #22c55e;

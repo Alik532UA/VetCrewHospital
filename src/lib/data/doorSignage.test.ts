@@ -221,7 +221,7 @@ describe('Door Signage & Navigation Elements Integrity', () => {
 		expect(animalCode).toContain('.animal-card:has(.png-dropdown-wrap.is-open)');
 
 		const qrCode = fs.readFileSync(
-			path.resolve('src/lib/components/brand/QrShowcase.svelte'),
+			path.resolve('src/lib/components/brand/qr/QrDownloadButtons.svelte'),
 			'utf8'
 		);
 		expect(qrCode).toContain('PngDownloadBtn');

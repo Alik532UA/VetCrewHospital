@@ -464,8 +464,6 @@
 		color: #598f3a;
 	}
 
-	/* WORKSPACE LAYOUT */
-
 	@media (max-width: 720px) {
 		.stele-top-actions {
 			width: 100%;

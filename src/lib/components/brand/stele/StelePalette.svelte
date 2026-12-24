@@ -140,8 +140,6 @@
 </div>
 
 <style>
-	/* CONTROLS SIDEBAR */
-
 	.control-card {
 		display: flex;
 		flex-direction: column;

@@ -30,8 +30,6 @@
 </div>
 
 <style>
-	/* CONTROLS SIDEBAR */
-
 	.val-pill {
 		font-size: 0.78rem;
 		font-weight: 700;
