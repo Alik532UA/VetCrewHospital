@@ -378,6 +378,9 @@ describe('Door Signage & Navigation Elements Integrity', () => {
 		expect(steleCode).toContain('downloadSvg');
 		expect(steleCode).toContain('downloadPng');
 		expect(steleCode).toContain('PNG_RESOLUTIONS');
+		// CSP connect-src 'self' блокує fetch(blob:), тож PNG робиться прямо з рядка SVG
+		expect(steleCode).toContain('downloadSvgAsPng(');
+		expect(steleCode).not.toContain('downloadUrlAsPng');
 
 		// Integrated into DoorSignage
 		const doorSignCode = fs.readFileSync(

@@ -2,7 +2,7 @@
 	import { browser } from '$app/env';
 	import { langStore } from '#lib/lang.svelte.ts';
 	import { logService } from '#lib/services/logService.svelte.ts';
-	import { downloadUrlAsPng } from '#lib/utils/exportPng.ts';
+	import { downloadSvgAsPng } from '#lib/utils/exportPng.ts';
 	import { portal } from '#lib/utils/portal.ts';
 	import StageBgSwitcher from '#lib/components/brand/StageBgSwitcher.svelte';
 	import IosToggle from '#lib/components/IosToggle.svelte';
@@ -416,13 +416,9 @@
 		isDownloading = true;
 		isPngMenuOpen = false;
 		try {
-			const svgContent = generateSteleSvg(steleConfig);
-			const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
-			const url = URL.createObjectURL(blob);
 			const filename = `VetCrew - Стела напрямків (${width}x${height}мм, ${res.label}).png`;
 
-			await downloadUrlAsPng(url, filename, res.px, (text) => text);
-			URL.revokeObjectURL(url);
+			await downloadSvgAsPng(generateSteleSvg(steleConfig), filename, res.px);
 		} catch (err) {
 			logService.error('brand', 'Download Stele PNG failed', err);
 		} finally {
