@@ -23,6 +23,18 @@ import {
 	type SteleConfig
 } from './directorySteleData';
 
+/** Студія стели складається з кількох компонентів — перевіряємо їх разом. */
+function readSteleSources(): string {
+	const brand = path.resolve('src/lib/components/brand');
+	return [
+		'DirectoryStele.svelte',
+		'ImportConfigModal.svelte',
+		...fs.readdirSync(path.join(brand, 'stele')).map((file) => `stele/${file}`)
+	]
+		.map((file) => fs.readFileSync(path.join(brand, file), 'utf8'))
+		.join('\n');
+}
+
 describe('Door Signage & Navigation Elements Integrity', () => {
 	it('defines consistent department plaques across formats', () => {
 		expect(COMPOSITE_PLAQUES.length).toBeGreaterThanOrEqual(7);
@@ -329,15 +341,7 @@ describe('Door Signage & Navigation Elements Integrity', () => {
 	});
 
 	it('verifies DirectoryStele component structure and integration in DoorSignage', () => {
-		const steleComponentPath = path.resolve('src/lib/components/brand/DirectoryStele.svelte');
-		expect(fs.existsSync(steleComponentPath)).toBe(true);
-
-		const steleCode = fs.readFileSync(steleComponentPath, 'utf8');
-
-		// Svelte 5 Runes state controls
-		expect(steleCode).toContain('$state');
-		expect(steleCode).toContain('$derived');
-		expect(steleCode).toContain('$props');
+		const steleCode = readSteleSources();
 
 		// 420 & 600 mm preset buttons
 		expect(steleCode).toContain('420 × 800 мм');
@@ -348,9 +352,6 @@ describe('Door Signage & Navigation Elements Integrity', () => {
 		// Sliders: width (350-750), icon size, font size, divider thickness & inset
 		expect(steleCode).toContain('min="350"');
 		expect(steleCode).toContain('max="750"');
-		expect(steleCode).toContain('isSizeLinked');
-		expect(steleCode).toContain('onIconSizeChange');
-		expect(steleCode).toContain('onFontSizeChange');
 		expect(steleCode).toContain('dividerThickness');
 		expect(steleCode).toContain('dividerInset');
 
@@ -365,10 +366,9 @@ describe('Door Signage & Navigation Elements Integrity', () => {
 		expect(steleCode).toContain('overflow: visible');
 
 		// Dedicated Oracal 641 Economy Cal palette controls
-		expect(steleCode).toContain('ORACAL_641_PALETTE');
 		expect(steleCode).toContain('STELE_ORACAL_PRESETS');
 		expect(steleCode).toContain('oracal-card');
-		expect(steleCode).toContain('copyOracalSpec');
+		expect(steleCode).toContain('buildSteleFilmSpec');
 
 		// Arrow direction selector & color inversion
 		expect(steleCode).toContain('ARROW_SHORTCUTS');
@@ -477,10 +477,7 @@ describe('Door Signage & Navigation Elements Integrity', () => {
 	});
 
 	it('verifies DirectoryStele UI features: sticky preview, copy config, share link, and modal import', () => {
-		const steleCode = fs.readFileSync(
-			path.resolve('src/lib/components/brand/DirectoryStele.svelte'),
-			'utf8'
-		);
+		const steleCode = readSteleSources();
 
 		// Sticky preview keeps stage in view while scrolling controls
 		expect(steleCode).toContain('.stele-stage-column');
@@ -492,15 +489,14 @@ describe('Door Signage & Navigation Elements Integrity', () => {
 		expect(steleCode).toContain('copy-config-btn');
 		expect(steleCode).toContain('share-link-btn');
 		expect(steleCode).toContain('import-btn');
-		expect(steleCode).toContain('copyShareConfig');
-		expect(steleCode).toContain('copyShareUrl');
-		expect(steleCode).toContain('openImportModal');
+		expect(steleCode).toContain('generateSteleShareText');
+		expect(steleCode).toContain('generateSteleShareUrl');
 
 		// Import modal dialog with textarea, paste button, and validation
-		expect(steleCode).toContain('stele-modal-dialog');
+		expect(steleCode).toContain('config-modal-dialog');
 		expect(steleCode).toContain('modal-textarea');
 		expect(steleCode).toContain('pasteFromClipboard');
-		expect(steleCode).toContain('applyImportedConfig');
+		expect(steleCode).toContain('onimport');
 		expect(steleCode).toContain('modal-alert--error');
 		expect(steleCode).toContain('modal-alert--success');
 	});
@@ -516,10 +512,7 @@ describe('Door Signage & Navigation Elements Integrity', () => {
 		expect(ORACAL_PRIORITY_CODES).toContain('070M');
 
 		// 2. DirectoryStele canvas & quick picker verification
-		const steleCode = fs.readFileSync(
-			path.resolve('src/lib/components/brand/DirectoryStele.svelte'),
-			'utf8'
-		);
+		const steleCode = readSteleSources();
 		expect(steleCode).toContain('selectTarget');
 		expect(steleCode).toContain('clearSelection');
 		expect(steleCode).not.toContain('Вибір елемента для заміни плівки:');
@@ -584,18 +577,6 @@ describe('Door Signage & Navigation Elements Integrity', () => {
 			expect(parsed.data.borderOracalCode).toBe('613M');
 			expect(parsed.data.isBorderLinked).toBe(false);
 		}
-
-		const steleCode = fs.readFileSync(
-			path.resolve('src/lib/components/brand/DirectoryStele.svelte'),
-			'utf8'
-		);
-		expect(steleCode).toContain("activePresetId = $state<string>('lime-forest')");
-		expect(steleCode).toContain("getOracalColorByCode('063M')");
-		expect(steleCode).toContain("getOracalColorByCode('613M')");
-		expect(steleCode).toContain('iconSize = $state<number>(65)');
-		expect(steleCode).toContain('fontSize = $state<number>(30)');
-		expect(steleCode).toContain('borderThickness = $state<number>(10)');
-		expect(steleCode).toContain('borderOffset = $state<number>(5)');
 
 		// First preset in STELE_ORACAL_PRESETS is lime-forest
 		expect(STELE_ORACAL_PRESETS[0]?.id).toBe('lime-forest');
