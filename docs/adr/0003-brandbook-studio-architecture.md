@@ -24,6 +24,10 @@
 3. **Тестування безпеки (SECURITY-v10 & CSP-v10):**
    - Додано `src/security.test.ts` для верифікації чистоти ін'єкцій HTML у Svelte-компонентах та контролю ізоляції префікса сховища `vetcrewhospital_`.
 
+4. **Поділ великих студій (доповнено 2026-12-24):**
+   - `DirectoryStele.svelte`, `QrShowcase.svelte` та `WallpaperStudio.svelte` лишаються тонкими оболонками. Чиста логіка — у `src/lib/data/*Studio.ts`, стан — у класах `src/lib/controllers/*Design.svelte.ts`, частини інтерфейсу зі своїми стилями — у `src/lib/components/brand/{stele,qr,wallpaper}/`.
+   - Синхронізацію спільних кольорів і форм виконують сетери класу, а не `$effect` у компонентах.
+
 ## Статус
 
 Прийнято та реалізовано (2026-11-09).

@@ -89,6 +89,9 @@
 - **QR-генератор бренду (`QrShowcase.svelte`, `QrTransformControls.svelte`)**: векторне налаштування брендових QR-кодів із контролем радіусів, форм та лого-вставок.
 - **Студія фірмової візитки (`BusinessCardStudio.svelte`, `businessCardData.ts`)**: інтерактивна дизайн- та поліграфічна студія для прозорого матового акрилу (frosted acrylic з фізикою скла) та класичних картонних візиток (90×50 мм та 85×55 мм), з вибором кутів (закруглені 3 мм / гострі) та сторін (одна / дві: лого та інфо / дві з лого з обох боків), адаптивний векторний QR Telegram (`telegram-qr.svg`), експорт для друку у векторний SVG та растровий PNG (Print 300 DPI / 4K).
 - **Палітра Oracal 641 (`OracalColorPicker.svelte`, `oracal641Data.ts`)**: сертифіковані виробничі кольори та коди плівок.
+- **Студія шпалер (`WallpaperStudio.svelte`)**: фірмові шпалери для ПК і смартфона (FHD, 2K, 4K) з логотипом, метеликом або твариною, експорт у SVG та PNG.
+- **Будова великих студій**: стела, QR-таблички та шпалери мають однаковий поділ. Обчислення без DOM лежать у `src/lib/data/{steleStudio,qrStudio,wallpaperStudio}.ts`, стан — у класах `src/lib/controllers/{steleDesign,qrDesign,wallpaperDesign}.svelte.ts` (обидва шари мають юніт-тести), а розмітка — у частинах `brand/stele/`, `brand/qr/`, `brand/wallpaper/`, що отримують `design` пропсом. Вікно імпорту `ImportConfigModal.svelte` спільне для стели та QR.
+- **Імпорт конфігурацій**: код від клієнта або з посилання читає лише `src/lib/utils/configToken.ts`, а парсери в `directorySteleData.ts` та `qrShowcase.ts` пропускають тільки відомі значення.
 - **Архітектурні рішення**: [ADR 0003: Brandbook Studio Architecture](docs/adr/0003-brandbook-studio-architecture.md).
 
 ## 5.2 Студія Favicon екосистеми (`/favicon`, `src/lib/components/favicon/`)
@@ -211,13 +214,13 @@
 ## 14. Організація структури коду (PROJECT-STRUCTURE-v10 § 4.1 & § 7)
 
 - **Канонічний розподіл `src/lib/`**:
-  - `src/lib/controllers/`: реактивні класи стану на базі Svelte 5 Runes (`lang.svelte.ts`, `theme.svelte.ts`).
+  - `src/lib/controllers/`: реактивні класи стану на базі Svelte 5 Runes (`lang.svelte.ts`, `theme.svelte.ts`, `steleDesign.svelte.ts`, `qrDesign.svelte.ts`, `wallpaperDesign.svelte.ts`).
   - `src/lib/config/`: системні константи та налаштування середовища (`version.ts`).
   - `src/lib/data/`: статичні масиви даних, реєстри та дизайн-пресети (`typography.ts`, `doorSignage.ts`, `animals.ts`, `qrShowcase.ts`, `departments.ts`, `faviconShowcase.ts` — мультисайтова колекція favicon екосистеми), що винесені з компонентів для збереження чистоти шаблонів та легкої масштабованості.
   - `src/lib/styles/`: спільні стилі дизайн-студій (`studio-shell.css`).
   - `src/lib/security/`: безпека даних та екранування (`jsonLd.ts`).
   - `src/lib/services/`: нереактивні сервіси та адаптери (`storage.ts`, `fullscreen.ts`, `logService.svelte.ts`).
-  - `src/lib/utils/`: чисті допоміжні функції (`exportPng.ts`, `staleBuild.ts`).
+  - `src/lib/utils/`: чисті допоміжні функції (`exportPng.ts`, `staleBuild.ts`, `configToken.ts`).
   - `src/lib/siblings.ts`: навігація між сайтами екосистеми.
 
 ## 15. Опціональні критерії інженерного та продуктового пакетів
