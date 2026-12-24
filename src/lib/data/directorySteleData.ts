@@ -299,6 +299,44 @@ export function getSteleInnerPath(
 	].join(' ');
 }
 
+const DEFAULT_BORDER_OFFSET = 5;
+const DEFAULT_BORDER_THICKNESS = 10;
+
+export interface SteleLayout {
+	/** Верх першого рядка та висота одного рядка. */
+	topY: number;
+	rowH: number;
+	arrowSize: number;
+	arrowScale: number;
+	iconScale: number;
+	iconX: number;
+	textX: number;
+	arrowX: number;
+}
+
+/** Розкладка рядків, спільна для живого прев'ю та файлу для плотера. */
+export function getSteleLayout(config: SteleConfig): SteleLayout {
+	const { width, height, iconSize, sidePadding, verticalPadding } = config;
+	const frame =
+		(config.borderOffset ?? DEFAULT_BORDER_OFFSET) +
+		(config.borderThickness ?? DEFAULT_BORDER_THICKNESS);
+	const topY = Math.round(width * 0.095) + frame + verticalPadding;
+	const bottomY = height - frame - verticalPadding;
+	const arrowSize = Math.max(16, Math.round(iconSize * 0.72));
+	const iconX = frame + sidePadding;
+
+	return {
+		topY,
+		rowH: (bottomY - topY) / STELE_DEPARTMENTS.length,
+		arrowSize,
+		arrowScale: arrowSize / 24,
+		iconScale: iconSize / 1254,
+		iconX,
+		textX: iconX + iconSize + 14,
+		arrowX: width - iconX - arrowSize
+	};
+}
+
 /**
  * Generates a self-contained, valid standalone vector SVG string
  * with exact physical dimensions in millimeters.
@@ -311,29 +349,20 @@ export function generateSteleSvg(config: SteleConfig): string {
 		fontSize,
 		dividerThickness,
 		dividerInset,
-		sidePadding,
-		verticalPadding,
 		arrowAngle,
 		bgColor,
 		fgColor,
 		borderColor
 	} = config;
 
-	const bOffset = config.borderOffset ?? 5;
-	const bThickness = config.borderThickness ?? 10;
+	const bOffset = config.borderOffset ?? DEFAULT_BORDER_OFFSET;
+	const bThickness = config.borderThickness ?? DEFAULT_BORDER_THICKNESS;
 	const textCase = config.textCase ?? 'titlecase';
 	const outerD = getSteleOuterPath(width, height);
 	const innerD = getSteleInnerPath(width, height, bOffset, 22, bThickness);
-	const slantY = Math.round(width * 0.095);
-
-	const topY = slantY + bOffset + bThickness + verticalPadding;
-	const bottomY = height - bOffset - bThickness - verticalPadding;
-	const availH = bottomY - topY;
-	const rowH = availH / 7;
-
-	const arrowSize = Math.max(16, Math.round(iconSize * 0.72));
-	const arrowScale = (arrowSize / 24).toFixed(4);
-	const iconScale = (iconSize / 1254).toFixed(5);
+	const { topY, rowH, arrowSize, iconX, textX, arrowX, ...layout } = getSteleLayout(config);
+	const arrowScale = layout.arrowScale.toFixed(4);
+	const iconScale = layout.iconScale.toFixed(5);
 
 	const bgCode = config.bgOracalCode ? ` [ORACAL 641 ${config.bgOracalCode}]` : '';
 	const fgCode = config.fgOracalCode ? ` [ORACAL 641 ${config.fgOracalCode}]` : '';
@@ -378,10 +407,7 @@ export function generateSteleSvg(config: SteleConfig): string {
 	svg += `  <!-- Department Rows -->\n`;
 	STELE_DEPARTMENTS.forEach((dep, i) => {
 		const cy = topY + (i + 0.5) * rowH;
-		const iconX = bOffset + bThickness + sidePadding;
 		const iconY = cy - iconSize / 2;
-		const textX = iconX + iconSize + 14;
-		const arrowX = width - bOffset - bThickness - sidePadding - arrowSize;
 		const arrowY = cy - arrowSize / 2;
 
 		svg += `  <!-- Row ${i + 1}: ${dep.titleUk} -->\n`;
