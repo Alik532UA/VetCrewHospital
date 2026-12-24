@@ -172,6 +172,13 @@ export class SteleDesign {
 		}
 	}
 
+	/** Тема з перемикача тла: замінює й довільний колір, вибраний раніше з палітри. */
+	setStageTheme(theme: string) {
+		this.stageTheme = theme;
+		this.customStageBg = null;
+		if (this.activeColorTarget === 'stage') this.#syncToParent();
+	}
+
 	applyPreset(preset: SteleOracalPreset) {
 		this.activePresetId = preset.id;
 		this.#setFilms(preset.bgCode, preset.fgCode, preset.borderCode);

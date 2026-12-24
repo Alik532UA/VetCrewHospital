@@ -300,7 +300,10 @@
 	</button>
 
 	<div class="stage-switcher-box">
-		<StageBgSwitcher bind:current={design.stageTheme} mode="oracal" />
+		<StageBgSwitcher
+			bind:current={() => design.stageTheme, (theme) => design.setStageTheme(theme)}
+			mode="oracal"
+		/>
 	</div>
 </div>
 

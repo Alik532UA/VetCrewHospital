@@ -126,6 +126,14 @@ describe('SteleDesign', () => {
 		expect(design.activeStageBgHex).toBeNull();
 	});
 
+	it('перемикач тла замінює довільний колір із палітри', () => {
+		design.selectTarget('stage');
+		design.applyExternalColor('#123456');
+		design.setStageTheme('white');
+		expect(design.activeStageBgHex).toBe('#FFFFFF');
+		expect(shared.customSelectedColor).toBe('#FFFFFF');
+	});
+
 	it('інверсія міняє фон і графіку, пресет повертає пару', () => {
 		design.invertColors();
 		expect([design.bgOracal.code, design.fgOracal.code]).toEqual(['613M', '063M']);
