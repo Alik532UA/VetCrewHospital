@@ -107,6 +107,7 @@ export const STELE_DEPARTMENTS: SteleDepartment[] = [
 export const STELE_ARROW_PATH = 'M6 12H18M18 12L13 7M18 12L13 17';
 
 import { getOracalColorByCode } from './oracal641Data';
+import { clampedNumber, readConfigObject, toBase64 } from '../utils/configToken';
 
 export {
 	ORACAL_641_PALETTE,
@@ -442,26 +443,6 @@ export interface SteleParsedConfig {
 	isBorderLinked: boolean;
 }
 
-function toBase64(str: string): string {
-	if (typeof btoa === 'function') {
-		return btoa(unescape(encodeURIComponent(str)));
-	}
-	if (typeof Buffer !== 'undefined') {
-		return Buffer.from(str, 'utf8').toString('base64');
-	}
-	return '';
-}
-
-function fromBase64(b64: string): string {
-	if (typeof atob === 'function') {
-		return decodeURIComponent(escape(atob(b64)));
-	}
-	if (typeof Buffer !== 'undefined') {
-		return Buffer.from(b64, 'base64').toString('utf8');
-	}
-	return '';
-}
-
 export const DEFAULT_STELE_CONFIG_TOKEN =
 	'VCH1:eyJ2IjoxLCJ3Ijo0MjAsImJ0IjoxMCwiYm8iOjUsInRjIjoidCIsImlzIjo2NSwiZnMiOjMwLCJkdCI6MywiZGkiOjMwLCJzcCI6MjAsInZwIjoxNCwiYWEiOjAsImJnIjoiMDYzTSIsImZnIjoiNjEzTSIsImJjIjoiNjEzTSIsImJsIjowfQ==';
 
@@ -501,57 +482,19 @@ export function serializeSteleConfig(config: SteleConfig, isBorderLinked = true)
 export function parseSteleConfig(
 	input: string
 ): { success: true; data: SteleParsedConfig } | { success: false; error: string } {
-	if (!input || typeof input !== 'string') {
-		return { success: false, error: 'Порожній текст конфігурації.' };
-	}
-
-	let token = input.trim();
-	const urlMatch = token.match(/[?&]stele=([A-Za-z0-9+/=_%-]+)/i);
-	if (urlMatch && urlMatch[1]) {
-		token = decodeURIComponent(urlMatch[1]);
-	}
-
-	const match = token.match(/VCH1:([A-Za-z0-9+/=_-]+)/);
-	let jsonStr: string;
-
-	if (match && match[1]) {
-		try {
-			jsonStr = fromBase64(match[1]);
-		} catch {
-			return {
-				success: false,
-				error: 'Некоректний код конфігурації. Будь ласка, перевірте скопійований текст.'
-			};
-		}
-	} else if (token.startsWith('VCH1:')) {
-		try {
-			jsonStr = fromBase64(token.slice(5));
-		} catch {
-			return {
-				success: false,
-				error: 'Некоректний код конфігурації. Будь ласка, перевірте скопійований текст.'
-			};
-		}
-	} else {
-		jsonStr = token;
-	}
-
-	let obj: Record<string, unknown>;
-	try {
-		obj = JSON.parse(jsonStr);
-	} catch {
+	const read = readConfigObject(input, { prefix: 'VCH1', param: 'stele' });
+	if (!read.ok) {
 		return {
 			success: false,
-			error: 'Некоректний код конфігурації. Будь ласка, перевірте скопійований текст.'
+			error:
+				read.reason === 'empty'
+					? 'Порожній текст конфігурації.'
+					: read.reason === 'unreadable'
+						? 'Некоректний код конфігурації. Будь ласка, перевірте скопійований текст.'
+						: 'Некоректний код конфігурації.'
 		};
 	}
-
-	if (!obj || typeof obj !== 'object') {
-		return {
-			success: false,
-			error: 'Некоректний код конфігурації.'
-		};
-	}
+	const obj = read.value;
 
 	const rawWidth = Number(obj.w ?? obj.width);
 	if (isNaN(rawWidth) || rawWidth < 350 || rawWidth > 750) {
@@ -591,14 +534,15 @@ export function parseSteleConfig(
 		return { success: false, error: 'Втяжка ліній має бути від 0 до 60 мм.' };
 	}
 
-	const sidePadding = Math.max(12, Math.min(40, Number(obj.sp ?? obj.sidePadding ?? 22)));
-	const verticalPadding = Math.max(8, Math.min(30, Number(obj.vp ?? obj.verticalPadding ?? 14)));
-	const arrowAngle = Math.max(0, Math.min(360, Number(obj.aa ?? obj.arrowAngle ?? 0)));
+	const sidePadding = clampedNumber(obj.sp ?? obj.sidePadding, 12, 40, 22);
+	const verticalPadding = clampedNumber(obj.vp ?? obj.verticalPadding, 8, 30, 14);
+	const arrowAngle = clampedNumber(obj.aa ?? obj.arrowAngle, 0, 360, 0);
 
 	const bgOracalCode = String(obj.bg ?? obj.bgOracalCode ?? '068M').trim();
 	const fgOracalCode = String(obj.fg ?? obj.fgOracalCode ?? '060M').trim();
 	const borderOracalCode = String(obj.bc ?? obj.borderOracalCode ?? fgOracalCode).trim();
-	const isBorderLinked = obj.bl === 1 || obj.bl === undefined || obj.isBorderLinked === true;
+	const isBorderLinked =
+		obj.bl === undefined ? obj.isBorderLinked !== false : obj.bl === 1 || obj.bl === true;
 
 	if (!getOracalColorByCode(bgOracalCode)) {
 		return { success: false, error: `Невідомий код плівки фону: "${bgOracalCode}".` };

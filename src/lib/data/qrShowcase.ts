@@ -1,4 +1,7 @@
 import { getQrBgShapeById } from './qrBackgroundShapes';
+import { getOracalColorByCode } from './oracal641Data';
+import { toStageTheme, type StageTheme } from './stageThemes';
+import { readConfigObject, toBase64 } from '../utils/configToken';
 
 export type ServiceId = 'wifi' | 'instagram' | 'reviews' | 'website';
 export type PlaqueId = 'background' | ServiceId;
@@ -63,7 +66,7 @@ export interface QrShowcaseConfig {
 	reviewVariant: ReviewVariant;
 	websiteVariant: WebsiteVariant;
 	withBg: boolean;
-	stageTheme: string;
+	stageTheme: StageTheme;
 	syncFgColors: boolean;
 	sharedFgCode: string;
 	cardBgCodes: Record<PlaqueId, string>;
@@ -78,7 +81,7 @@ export interface QrParsedConfig {
 	reviewVariant: ReviewVariant;
 	websiteVariant: WebsiteVariant;
 	withBg: boolean;
-	stageTheme: string;
+	stageTheme: StageTheme;
 	syncFgColors: boolean;
 	sharedFgCode: string;
 	cardBgCodes: Record<PlaqueId, string>;
@@ -128,20 +131,6 @@ export const DEFAULT_QR_CONFIG: QrShowcaseConfig = {
 		website: { ...DEFAULT_BG_TRANSFORM }
 	}
 };
-
-function toBase64(str: string): string {
-	if (typeof btoa === 'function') {
-		return btoa(unescape(encodeURIComponent(str)));
-	}
-	return Buffer.from(str, 'utf-8').toString('base64');
-}
-
-function fromBase64(b64: string): string {
-	if (typeof atob === 'function') {
-		return decodeURIComponent(escape(atob(b64)));
-	}
-	return Buffer.from(b64, 'base64').toString('utf-8');
-}
 
 /**
  * Builds a dynamic SVG string with background silhouette and foreground elements.
@@ -258,12 +247,17 @@ export function serializeQrConfig(config: QrShowcaseConfig): string {
 	return `VQR1:${toBase64(JSON.stringify(payload))}`;
 }
 
+/** Лише код із каталогу ORACAL 641; решта (не рядок, невідомий код) стає запасним. */
+function toOracalCode(raw: unknown, fallback: string): string {
+	return (typeof raw === 'string' && getOracalColorByCode(raw)?.code) || fallback;
+}
+
 function parseSingleTransform(raw: unknown, fallback: QrBgTransform): QrBgTransform {
 	if (!raw || typeof raw !== 'object') return { ...fallback };
 	const r = raw as Record<string, unknown>;
 	const rawShapeId = typeof r.s === 'string' && r.s.trim() ? r.s.trim() : fallback.shapeId;
 	const shape = getQrBgShapeById(rawShapeId);
-	const rawRotation = typeof r.r === 'number' ? r.r : fallback.rotation;
+	const rawRotation = Number.isFinite(r.r) ? (r.r as number) : fallback.rotation;
 	const rotation = ((Math.round(rawRotation) % 360) + 360) % 360;
 	const flipX =
 		r.f === 1 || r.f === true ? true : r.f === 0 || r.f === false ? false : fallback.flipX;
@@ -302,54 +296,19 @@ function parseSingleTransform(raw: unknown, fallback: QrBgTransform): QrBgTransf
 export function parseQrConfig(
 	input: string
 ): { success: true; data: QrParsedConfig } | { success: false; error: string } {
-	if (!input || typeof input !== 'string') {
-		return { success: false, error: 'Порожній текст конфігурації.' };
-	}
-
-	let token = input.trim();
-	const urlMatch = token.match(/[?&]qr=([A-Za-z0-9+/=_%-]+)/i);
-	if (urlMatch && urlMatch[1]) {
-		token = decodeURIComponent(urlMatch[1]);
-	}
-
-	const match = token.match(/VQR1:([A-Za-z0-9+/=_-]+)/);
-	let jsonStr: string;
-
-	if (match && match[1]) {
-		try {
-			jsonStr = fromBase64(match[1]);
-		} catch {
-			return {
-				success: false,
-				error: 'Некоректний код конфігурації. Будь ласка, перевірте скопійований текст.'
-			};
-		}
-	} else if (token.startsWith('VQR1:')) {
-		try {
-			jsonStr = fromBase64(token.slice(5));
-		} catch {
-			return {
-				success: false,
-				error: 'Некоректний код конфігурації. Будь ласка, перевірте скопійований текст.'
-			};
-		}
-	} else {
-		jsonStr = token;
-	}
-
-	let obj: Record<string, unknown>;
-	try {
-		obj = JSON.parse(jsonStr);
-	} catch {
+	const read = readConfigObject(input, { prefix: 'VQR1', param: 'qr' });
+	if (!read.ok) {
 		return {
 			success: false,
-			error: 'Некоректний код конфігурації. Будь ласка, перевірте скопійований текст.'
+			error:
+				read.reason === 'empty'
+					? 'Порожній текст конфігурації.'
+					: read.reason === 'unreadable'
+						? 'Некоректний код конфігурації. Будь ласка, перевірте скопійований текст.'
+						: 'Некоректна структура конфігурації.'
 		};
 	}
-
-	if (!obj || typeof obj !== 'object') {
-		return { success: false, error: 'Некоректна структура конфігурації.' };
-	}
+	const obj = read.value;
 
 	if (obj.v !== 1) {
 		return { success: false, error: `Непідтримувана версія конфігурації: ${String(obj.v)}.` };
@@ -381,9 +340,9 @@ export function parseQrConfig(
 		: 'v2';
 
 	const withBg = obj.wb === 0 ? false : true;
-	const stageTheme = typeof obj.st === 'string' && obj.st.trim() ? obj.st.trim() : 'checker';
+	const stageTheme = toStageTheme(obj.st);
 	const syncFgColors = obj.sf === 0 ? false : true;
-	const sharedFgCode = typeof obj.fg === 'string' && obj.fg.trim() ? obj.fg.trim() : '060M';
+	const sharedFgCode = toOracalCode(obj.fg, '060M');
 
 	const defaultBgs: Record<PlaqueId, string> = {
 		background: '020M',
@@ -392,21 +351,21 @@ export function parseQrConfig(
 		reviews: '021M',
 		website: '010M'
 	};
-	const rawBgs = (obj.bg && typeof obj.bg === 'object' ? obj.bg : {}) as Record<string, string>;
+	const rawBgs = (obj.bg && typeof obj.bg === 'object' ? obj.bg : {}) as Record<string, unknown>;
 	const cardBgCodes: Record<PlaqueId, string> = {
-		background: rawBgs.background || defaultBgs.background,
-		wifi: rawBgs.wifi || defaultBgs.wifi,
-		instagram: rawBgs.instagram || defaultBgs.instagram,
-		reviews: rawBgs.reviews || defaultBgs.reviews,
-		website: rawBgs.website || defaultBgs.website
+		background: toOracalCode(rawBgs.background, defaultBgs.background),
+		wifi: toOracalCode(rawBgs.wifi, defaultBgs.wifi),
+		instagram: toOracalCode(rawBgs.instagram, defaultBgs.instagram),
+		reviews: toOracalCode(rawBgs.reviews, defaultBgs.reviews),
+		website: toOracalCode(rawBgs.website, defaultBgs.website)
 	};
 
-	const rawFgs = (obj.fgs && typeof obj.fgs === 'object' ? obj.fgs : {}) as Record<string, string>;
+	const rawFgs = (obj.fgs && typeof obj.fgs === 'object' ? obj.fgs : {}) as Record<string, unknown>;
 	const cardFgCodes: Record<ServiceId, string> = {
-		wifi: rawFgs.wifi || sharedFgCode,
-		instagram: rawFgs.instagram || sharedFgCode,
-		reviews: rawFgs.reviews || sharedFgCode,
-		website: rawFgs.website || sharedFgCode
+		wifi: toOracalCode(rawFgs.wifi, sharedFgCode),
+		instagram: toOracalCode(rawFgs.instagram, sharedFgCode),
+		reviews: toOracalCode(rawFgs.reviews, sharedFgCode),
+		website: toOracalCode(rawFgs.website, sharedFgCode)
 	};
 
 	// Parse shape synchronization and transforms (backward compatible with old tokens)

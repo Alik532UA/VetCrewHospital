@@ -1,18 +1,8 @@
 <script lang="ts">
 	import { langStore } from '#lib/lang.svelte.ts';
+	import type { StageTheme as KnownStageTheme } from '#lib/data/stageThemes.ts';
 
-	export type StageTheme =
-		| 'checker'
-		| 'light'
-		| 'emerald'
-		| 'dark'
-		| 'white'
-		| 'grey'
-		| 'grass'
-		| 'forest'
-		| 'yellow'
-		| 'gold'
-		| 'black';
+	export type StageTheme = KnownStageTheme;
 
 	interface Props {
 		current?: string;
