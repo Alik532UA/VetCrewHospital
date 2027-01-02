@@ -25,7 +25,6 @@
 			<!-- REAL-TIME SCALABLE VECTOR CANVAS PREVIEW -->
 			<div class="screen-canvas" style:aspect-ratio={design.device === 'pc' ? '16 / 9' : '9 / 16'}>
 				<!-- Safe SVG embedding for crisp GPU preview -->
-				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 				{@html design.svg}
 			</div>
 

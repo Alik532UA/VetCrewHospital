@@ -28,7 +28,7 @@ const inlineScriptHashes = [
 ].map(
 	(match) =>
 		`sha256-${createHash('sha256')
-			.update((match[1] ?? '').replace(/\r\n/g, '\n'))
+			.update((match[1] ?? '').replace(/\r\n?/g, '\n'))
 			.digest('base64')}` as `sha256-${string}`
 );
 
@@ -55,7 +55,6 @@ export default defineConfig({
 					'font-src': ['self', 'https://fonts.gstatic.com', 'data:'],
 					'img-src': ['self', 'data:', 'blob:', 'https:'],
 					'connect-src': ['self'],
-					'frame-ancestors': ['none'],
 					'base-uri': ['self'],
 					'form-action': ['none']
 				}

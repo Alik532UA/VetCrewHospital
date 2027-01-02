@@ -38,6 +38,10 @@ export default defineConfig(
 	},
 	{
 		rules: {
+			'no-eval': 'error',
+			'no-implied-eval': 'error',
+			'no-new-func': 'error',
+			'no-script-url': 'error',
 			'svelte/no-navigation-without-resolve': 'off',
 			'svelte/prefer-svelte-reactivity': 'error',
 			'svelte/no-inspect': 'error',
@@ -48,6 +52,27 @@ export default defineConfig(
 				'error',
 				{ argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' }
 			]
+		}
+	},
+	{
+		files: ['src/lib/components/JsonLd.svelte'],
+		rules: {
+			// JSON-LD вставляється через jsonLdScript() з екрануванням <, >, &, U+2028, U+2029 (SECURITY-v11 § 5.3)
+			'svelte/no-at-html-tags': 'off'
+		}
+	},
+	{
+		files: ['src/lib/components/ContactLinks.svelte'],
+		rules: {
+			// Статичні SVG-шляхи іконок у вихідному коді; перевіряється HTML_ALLOWLIST у src/security.test.ts (SECURITY-v11 § 5.2)
+			'svelte/no-at-html-tags': 'off'
+		}
+	},
+	{
+		files: ['src/lib/components/brand/wallpaper/WallpaperPreview.svelte'],
+		rules: {
+			// Локально збудований SVG із safeHex() та статичними SVG-ресурсами; перевіряється HTML_ALLOWLIST у src/security.test.ts (SECURITY-v11 § 5.2)
+			'svelte/no-at-html-tags': 'off'
 		}
 	},
 	{

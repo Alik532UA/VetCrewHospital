@@ -81,7 +81,6 @@
 						stroke-linejoin="round"
 						aria-hidden="true"
 					>
-						<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 						{@html item.svg}
 					</svg>
 				</div>
