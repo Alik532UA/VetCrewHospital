@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '../app.css';
-	import { onMount, setContext } from 'svelte';
+	import { onMount } from 'svelte';
 	import { page, updated } from '$app/state';
 	import { beforeNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -11,7 +11,7 @@
 	import { logService } from '#lib/services/logService.svelte.ts';
 	import { standMode } from '#lib/services/standMode.svelte.ts';
 	import { freshLoad } from '#lib/utils/staleBuild.ts';
-	import { HotkeyService } from '#lib/hotkeys/hotkeys.ts';
+	import { HotkeyService, setHotkeys } from '#lib/hotkeys/hotkeys.ts';
 	import { listenForSequences } from '#lib/debug/keySequence.ts';
 	import { createBrandbookSequence } from '#lib/hotkeys/brandbookSequence.ts';
 	import ServiceBadge from '#lib/components/ServiceBadge.svelte';
@@ -54,7 +54,7 @@
 		}
 	});
 
-	setContext('hotkeys', hotkeys);
+	setHotkeys(hotkeys);
 
 	const brandbookSequence = createBrandbookSequence(() => {
 		if (typeof window !== 'undefined' && window.location.pathname.endsWith('/brandbook')) {

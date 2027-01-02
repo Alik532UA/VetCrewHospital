@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getAbortSignal } from 'svelte';
 	import { browser, dev } from '$app/env';
 	import { page } from '$app/state';
 	import { Bug, Check, Copy, EyeOff, RefreshCw, Trash2 } from '@lucide/svelte';
@@ -69,17 +70,18 @@
 
 	$effect(() => {
 		if (!browser) return;
+		const signal = getAbortSignal();
 
 		// 1. Початкова перевірка версії на сервері
-		void fetchServedVersion().then((served) => {
-			if (served) logService.servedVersion = served;
+		void fetchServedVersion(signal).then((served) => {
+			if (!signal.aborted && served) logService.servedVersion = served;
 		});
 
 		// 2. Періодичний фоновий моніторинг оновлень кожні 60 секунд
 		const pollTimer = setInterval(() => {
 			if (navigator.onLine) {
-				void fetchServedVersion().then((served) => {
-					if (served) logService.servedVersion = served;
+				void fetchServedVersion(signal).then((served) => {
+					if (!signal.aborted && served) logService.servedVersion = served;
 				});
 			}
 		}, 60000);

@@ -1,11 +1,9 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { themeStore } from '../theme.svelte';
 	import { langStore } from '../lang.svelte';
 	import { canFullscreen, toggleFullscreen, isFullscreenActive } from '../services/fullscreen';
-	import type { HotkeyService } from '../hotkeys/hotkeys';
-	import { shortcutLetter } from '../hotkeys/hotkeys';
+	import { getHotkeys, shortcutLetter } from '../hotkeys/hotkeys';
 
 	interface Props {
 		isVisible?: boolean;
@@ -13,7 +11,7 @@
 
 	let { isVisible = false }: Props = $props();
 
-	const hotkeys = getContext<HotkeyService | undefined>('hotkeys');
+	const hotkeys = getHotkeys();
 
 	let isSupported = $state(true);
 	let isFullscreen = $state(false);

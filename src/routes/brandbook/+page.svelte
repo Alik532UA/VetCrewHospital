@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getAbortSignal } from 'svelte';
 	import { browser } from '$app/env';
 	import type { AssetPath } from '$app/types';
 	import '#lib/styles/studio-shell.css';
@@ -60,11 +61,12 @@
 
 	$effect(() => {
 		if (!browser) return;
+		const signal = getAbortSignal();
 		const shapeD = getQrBgShapeById(DEFAULT_BG_TRANSFORM.shapeId).d;
 		Promise.all(
 			QR_OVERVIEW_ITEMS.map(async (item) => {
 				try {
-					const res = await fetch(asset(`brand/qr/${item.nobgFile}` as AssetPath));
+					const res = await fetch(asset(`brand/qr/${item.nobgFile}` as AssetPath), { signal });
 					if (!res.ok) return [item.id, ''] as const;
 					const text = await res.text();
 					const inner = text
@@ -89,6 +91,7 @@
 				}
 			})
 		).then((pairs) => {
+			if (signal.aborted) return;
 			const next: Record<string, string> = {};
 			for (const [id, url] of pairs) {
 				if (url) next[id] = url;

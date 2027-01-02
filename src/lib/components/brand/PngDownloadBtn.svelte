@@ -34,8 +34,8 @@
 	let autoAlign = $state<'center' | 'left' | 'right' | null>(null);
 	let effectiveAlign = $derived(autoAlign ?? align);
 
-	// Coordinate closing across all dropdown instances on the page
-	const instanceId = Math.random().toString(36).slice(2, 9);
+	// Hydration-safe unique ID to coordinate closing across all dropdown instances (SVELTE-CORE § 1.7)
+	const instanceId = $props.id();
 	const GLOBAL_PNG_EVENT = 'vetcrew:close-png-menus';
 
 	let currentResolution = $derived(

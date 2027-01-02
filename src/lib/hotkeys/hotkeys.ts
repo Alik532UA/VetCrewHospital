@@ -1,4 +1,5 @@
 // src/lib/hotkeys/hotkeys.ts — канонічна карта та захисти гарячих клавіш (HOTKEYS-v10)
+import { createContext } from 'svelte';
 
 export const KEYMAP: Readonly<Record<string, string>> = {
 	t: 'theme',
@@ -122,3 +123,6 @@ export class HotkeyService {
 		return () => target.removeEventListener('keydown', this.handle as EventListener);
 	}
 }
+
+/** get кидає missing_context, якщо провайдер не поставив контекст вище за деревом (SVELTE-CORE § 3.3). */
+export const [getHotkeys, setHotkeys] = createContext<HotkeyService>();

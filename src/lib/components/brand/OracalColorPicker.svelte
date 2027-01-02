@@ -35,8 +35,8 @@
 	let searchQuery = $state('');
 	let activeCategory = $state<OracalCategory | 'all'>('all');
 
-	// Unique ID coordinate closing across all picker instances
-	const instanceId = Math.random().toString(36).slice(2, 9);
+	// Hydration-safe unique ID to coordinate closing across all picker instances (SVELTE-CORE § 1.7)
+	const instanceId = $props.id();
 	const GLOBAL_PICKER_EVENT = 'vetcrew:close-oracal-pickers';
 
 	function togglePopover(e: MouseEvent) {

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getAbortSignal } from 'svelte';
 	import { asset } from '$app/paths';
 	import type { AssetPath } from '$app/types';
 	import { WallpaperDesign } from '#lib/controllers/wallpaperDesign.svelte.ts';
@@ -25,12 +26,18 @@
 		const key = design.animalKey;
 		if (design.animalSvgs[key]) return;
 
-		fetch(asset(animalFilePath(design.selectedAnimal, design.animalIconStyle) as AssetPath))
+		const signal = getAbortSignal();
+		fetch(asset(animalFilePath(design.selectedAnimal, design.animalIconStyle) as AssetPath), {
+			signal
+		})
 			.then((res) => (res.ok ? res.text() : ''))
 			.then((text) => {
-				if (text) design.addAnimalSvg(key, extractAnimalInner(text));
+				if (!signal.aborted && text) design.addAnimalSvg(key, extractAnimalInner(text));
 			})
-			.catch((e) => logService.warn('brand', 'Failed to fetch animal SVG', e));
+			.catch((e) => {
+				if (signal.aborted) return;
+				logService.warn('brand', 'Failed to fetch animal SVG', e);
+			});
 	});
 </script>
 

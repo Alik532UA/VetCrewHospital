@@ -1,16 +1,15 @@
 <script lang="ts">
 	import { browser } from '$app/env';
-	import { getContext } from 'svelte';
 	import VetCrewLogo from '../lib/components/VetCrewLogo.svelte';
 	import ContactLinks from '../lib/components/ContactLinks.svelte';
 	import HiddenPanel from '../lib/components/HiddenPanel.svelte';
 	import ScrollIndicator from '../lib/components/ScrollIndicator.svelte';
 	import { langStore } from '../lib/lang.svelte';
 	import JsonLd from '../lib/components/JsonLd.svelte';
-	import { HotkeyService, shortcutLetter } from '#lib/hotkeys/hotkeys.ts';
+	import { getHotkeys, shortcutLetter } from '#lib/hotkeys/hotkeys.ts';
 	import { siteUrl } from '#lib/config/site.ts';
 
-	const hotkeys = getContext<HotkeyService | undefined>('hotkeys');
+	const hotkeys = getHotkeys();
 
 	// 3 Scroll States (matching DeviantBlaze architecture):
 	// 1: Standard default (centered logo, clean borderless buttons, labels on hover)
